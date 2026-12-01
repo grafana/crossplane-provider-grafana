@@ -1,0 +1,83 @@
+apiVersion: oncall.grafana.crossplane.io/v1alpha1
+kind: TeamHours
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oncall/v1alpha1/teamhours
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    interval:
+    - friday:
+      - end: "17:00"
+        start: "09:00"
+      monday:
+      - end: "12:00"
+        start: "09:00"
+      - end: "17:00"
+        start: "13:00"
+      name: Business hours
+      thursday:
+      - end: "17:00"
+        start: "09:00"
+      tuesday:
+      - end: "17:00"
+        start: "09:00"
+      wednesday:
+      - end: "17:00"
+        start: "09:00"
+    - name: Weekend coverage
+      saturday:
+      - end: "14:00"
+        start: "10:00"
+    teamId: ${data.grafana_oncall_team.example.id}
+
+---
+
+apiVersion: oncall.grafana.crossplane.io/v1alpha1
+kind: Escalation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oncall/v1alpha1/teamhours
+  labels:
+    testing.upbound.io/example-name: wait_for_team_hours
+  name: wait-for-team-hours
+spec:
+  forProvider:
+    escalationChainSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    position: 0
+    teamSelector:
+      matchLabels:
+        testing.upbound.io/example-name: grafana_oncall_team
+    type: pause_until_team_hours
+
+---
+
+apiVersion: oncall.grafana.crossplane.io/v1alpha1
+kind: EscalationChain
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oncall/v1alpha1/teamhours
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Example chain
+
+---
+
+apiVersion: oss.grafana.crossplane.io/v1alpha1
+kind: Team
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oncall/v1alpha1/teamhours
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Example team

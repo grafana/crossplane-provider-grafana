@@ -1264,6 +1264,11 @@ func (in *SLOInitParameters) DeepCopyInto(out *SLOInitParameters) {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.CustomDashboardUID != nil {
+		in, out := &in.CustomDashboardUID, &out.CustomDashboardUID
+		*out = new(string)
+		**out = **in
+	}
 	if in.Description != nil {
 		in, out := &in.Description, &out.Description
 		*out = new(string)
@@ -1446,6 +1451,11 @@ func (in *SLOObservation) DeepCopyInto(out *SLOObservation) {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.CustomDashboardUID != nil {
+		in, out := &in.CustomDashboardUID, &out.CustomDashboardUID
+		*out = new(string)
+		**out = **in
+	}
 	if in.Description != nil {
 		in, out := &in.Description, &out.Description
 		*out = new(string)
@@ -1525,6 +1535,11 @@ func (in *SLOParameters) DeepCopyInto(out *SLOParameters) {
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
+	}
+	if in.CustomDashboardUID != nil {
+		in, out := &in.CustomDashboardUID, &out.CustomDashboardUID
+		*out = new(string)
+		**out = **in
 	}
 	if in.Description != nil {
 		in, out := &in.Description, &out.Description

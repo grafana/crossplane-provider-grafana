@@ -31,6 +31,9 @@ func (tr *MuteTiming) Hub() {}
 func (tr *NotificationPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ReceiverV1Beta1) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *RecordingruleV0Alpha1) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -47,6 +50,9 @@ func (tr *RulesequenceV0Alpha1) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *RulesequenceV1Beta1) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TemplategroupV1Beta1) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TimeintervalV1Beta1) Hub() {}

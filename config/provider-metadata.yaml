@@ -719,6 +719,269 @@ resources:
             value: (String)
             version: (String) The version of the resource.
         importStatements: []
+    grafana_apps_notifications_receiver_v1beta1:
+        subCategory: Alerting
+        description: Manages a Grafana Alerting receiver (contact point) and its integrations. Requires Grafana 13.4.0 or later. This resource replaces grafana_contact_point, which uses the deprecated legacy provisioning API scheduled for removal in Grafana 14. Each integration is identified by its uid, which must be unique across all receivers in the organization. Credentials are sent from the configuration on every update, so a credential that is removed from the configuration is cleared. The API does not return credentials, so they are not recovered by import and must be present in the configuration. Official documentation https://grafana.com/docs/grafana/latest/alerting/configure-notifications/manage-contact-points/
+        name: grafana_apps_notifications_receiver_v1beta1
+        title: grafana_apps_notifications_receiver_v1beta1 Resource - terraform-provider-grafana
+        examples:
+            - name: operations
+              manifest: |-
+                {
+                  "metadata": [
+                    {
+                      "uid": "operations"
+                    }
+                  ],
+                  "spec": [
+                    {
+                      "email_v1": [
+                        {
+                          "addresses": [
+                            "operations@example.com"
+                          ],
+                          "uid": "operations-email"
+                        }
+                      ],
+                      "slack_v1": [
+                        {
+                          "title": "Primary notifications",
+                          "uid": "operations-slack-primary",
+                          "url": "https://example.com/slack-primary-webhook"
+                        },
+                        {
+                          "disable_resolve_message": true,
+                          "uid": "operations-slack-secondary",
+                          "url": "https://example.com/slack-secondary-webhook"
+                        }
+                      ],
+                      "title": "Operations",
+                      "webhook_v1": [
+                        {
+                          "http_config": [
+                            {
+                              "oauth2": [
+                                {
+                                  "client_id": "grafana",
+                                  "client_secret": "replace-me",
+                                  "token_url": "https://example.com/oauth/token"
+                                }
+                              ]
+                            }
+                          ],
+                          "http_method": "POST",
+                          "max_alerts": 10,
+                          "uid": "operations-webhook",
+                          "url": "https://example.com/hook"
+                        }
+                      ]
+                    }
+                  ]
+                }
+            - name: operations
+              manifest: |-
+                {
+                  "metadata": [
+                    {
+                      "uid": "existing-receiver-uid"
+                    }
+                  ],
+                  "spec": [
+                    {
+                      "slack_v1": [
+                        {
+                          "title": "Primary notifications",
+                          "uid": "existing-primary-slack-uid",
+                          "url": "${var.primary_slack_webhook}"
+                        },
+                        {
+                          "disable_resolve_message": true,
+                          "uid": "existing-secondary-slack-uid",
+                          "url": "${var.secondary_slack_webhook}"
+                        }
+                      ],
+                      "title": "Operations"
+                    }
+                  ]
+                }
+              references:
+                spec.slack_v1.url: var.secondary_slack_webhook
+        argumentDocs:
+            access_key: (String, Sensitive) The AWS API access key.
+            addresses: (List of String) You can enter multiple email addresses using a ";", "\n" or  "," separator
+            agent_id: (String) Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#apps create ApiApp
+            alertmanager_v1: (Block List) A Alertmanager integration, using version v1 of its settings. (see below for nested schema)
+            annotations: (Map of String) Annotations of the resource.
+            api_key: (String, Sensitive) API Key
+            api_secret: (String, Sensitive) Your Threema Gateway API secret.
+            api_token: (String, Sensitive) Personal Access Token that is used as a bearer authorization header.
+            api_url: (String) Supported v2 or v3 APIs
+            api_version: (String) The API version to use when contacting the Kafka REST Server. By default v2 will be used.
+            attributes: (Map of String) SNS message attributes
+            authorization_credentials: (String, Sensitive) Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+            authorization_scheme: (String) Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+            auto_close: (Boolean) Automatically close alerts in OpsGenie once the alert goes back to ok. Defaults to true when not set.
+            avatar_url: (String) Avatar URL
+            basic_auth_password: (String, Sensitive) Basic Auth Password
+            basic_auth_user: (String) Basic Auth User
+            broker_url: (String) The URL of the MQTT broker.
+            ca_certificate: (String, Sensitive) Certificate in PEM format to use when verifying the broker's certificate chain.
+            chat_id: (String) Integer Telegram Chat Identifier
+            check: (String) Check name
+            class: (String) The class/type of the event, for example 'ping failure' or 'cpu load'
+            client: (String) The name of the monitoring client that is triggering this event. You can use templates
+            client_certificate: (String, Sensitive) Client certificate in PEM format to use when connecting to the broker.
+            client_id: (String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
+            client_key: (String, Sensitive) Client key in PEM format to use when connecting to the broker.
+            client_secret: (String, Sensitive) Client secret to use when authenticating. Required when the block is set.
+            client_url: (String) The URL of the monitoring client that is triggering this event. You can use templates
+            cluster_id: (String) v3 APIs require a clusterID to be specified.
+            color: (String) Templated color of the slack message
+            component: (String) Component of the source machine that is responsible for the event, for example mysql or eth0
+            corp_id: (String) Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#profile
+            dedup_key_field: (String) Id of the custom field where the deduplication key should be stored. Otherwise, it is added to labels in format 'ALERT($KEY).'
+            description: (String) The description of the Jira issue. You can use templates to customize this field. Maximum length is 32767 characters.
+            details: (String) Custom details to include with the message. You can use template variables.
+            device: (String) Device(s) (optional)
+            dingding_v1: (Block List) A DingDing integration, using version v1 of its settings. (see below for nested schema)
+            disable_notifications: (Boolean) Sends the message silently. Users will receive a notification with no sound.
+            disable_provenance: under spec.
+            disable_resolve_message: (Boolean) Whether to disable sending resolve messages. Defaults to false.
+            disable_web_page_preview: (Boolean) Disables link previews for links in this message
+            discord_v1: (Block List) A Discord integration, using version v1 of its settings. (see below for nested schema)
+            email_v1: (Block List) A Email integration, using version v1 of its settings. (see below for nested schema)
+            endpoint_params: (Map of String) Optional parameters to append to the access token request.
+            endpoint_url: (String) Optionally provide a custom Slack message API endpoint for non-webhook requests, default is https://slack.com/api/chat.postMessage
+            entity: (String) Proxy entity name
+            expire: (Number) How many seconds the alerting or OK notification will continue to be retried.
+            fields: (Map of String) Custom field data to set on the Jira issue.
+            folder_uid: (String) The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+            footer: (String) Templated footer of the slack message
+            for_each: or count configuration.
+            gateway_id: (String) Your 8 character Threema Gateway Basic ID (starting with a *).
+            googlechat_v1: (Block List) A Google Chat integration, using version v1 of its settings. (see below for nested schema)
+            group: (String) Logical grouping of components of a service, for example 'app-stack'
+            handler: (String) Handler
+            header: (String) The header in which the HMAC signature will be included.
+            headers: (Map of String) Optionally provide extra headers to be used in the request.
+            hide_open_button: (Boolean) Hide open URL button
+            hide_version_info: (Boolean) Hide version info
+            hmac_config: (Block, Optional) HMAC signature configuration options (see below for nested schema)
+            http_config: (Block, Optional) Common HTTP client options. (see below for nested schema)
+            http_method: (String) HTTP Method
+            icon_emoji: (String) Provide an emoji to use as the icon for the bot's message. Overrides the icon URL.
+            icon_url: (String) Provide a URL to an image to use as the icon for the bot's message
+            id: (String) The ID of the resource derived from UUID.
+            insecure_skip_verify: (Boolean) Do not verify the broker's certificate chain and host name.
+            integration_key: (String, Sensitive) Integration Key
+            issue_type: (String) The type of the Jira issue (e.g., Bug, Task, Story). You can use templates to customize this field.
+            jira_v1: (Block List) A Jira integration, using version v1 of its settings. (see below for nested schema)
+            kafka_v1: (Block List) A Kafka REST Proxy integration, using version v1 of its settings. (see below for nested schema)
+            labels: (List of String) Labels to assign to the Jira issue. You can use templates to customize this field.
+            manager_identity: (String) Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+            max_alerts: (Number) Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+            mention_channel: (String) Mention whole channel or just active members when notifying
+            mention_groups: (String) Mention one or more groups (comma separated) when notifying in a channel (you can copy this from the group's Slack profile URL)
+            mention_users: (String) Mention one or more users (comma separated) when notifying in a channel, by ID (you can copy this from the user's Slack profile)
+            message: (String) Custom DingDing message. You can use template variables.
+            message_format: (String) If set to 'json', the notification message is the default JSON payload, and the Message field sets only the message field in the payload. If set to 'text', the Message field defines the entire payload. The default is 'json'.
+            message_thread_id: (String) Integer Telegram Message Thread Identifier
+            message_type: (String) Message Type. Usual values are link, actionCard.
+            metadata: (Block, Optional) The metadata of the resource. (see below for nested schema)
+            metadata.uid: to the existing receiver UID.
+            mqtt_v1: (Block List) A MQTT integration, using version v1 of its settings. (see below for nested schema)
+            msg_type: (String) Message Type
+            name: to spec.title, keeping its value unchanged.
+            namespace: (String) Namespace
+            no_proxy: (String) Comma-separated list of addresses that should not use a proxy.
+            oauth2: (Block, Optional) OAuth2 configuration options (see below for nested schema)
+            ok_priority: (Number) OK priority
+            ok_sound: (String) OK sound. Usual values are default, pushover, bike, bugle, cashregister, classical, cosmic, falling, gamelan, incoming, intermission, magic, mechanical, pianobar, siren, spacealarm, tugboat, alien, climb, persistent, echo, updown, none.
+            oncall_v1: (Block List) A Grafana IRM integration, using version v1 of its settings. (see below for nested schema)
+            opsgenie_v1: (Block List) A OpsGenie integration, using version v1 of its settings. (see below for nested schema)
+            options: (Block, Optional) Options for applying the resource. (see below for nested schema)
+            org_id: (Number) The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's org_id for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with stack_id instead). Changing this value forces the resource to be recreated in the new organization.
+            override_priority: (Boolean) Allow the alert priority to be set using the og_priority label. Defaults to true when not set.
+            overwrite: (Boolean) Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+            pagerduty_v1: (Block List) A PagerDuty integration, using version v1 of its settings. (see below for nested schema)
+            parse_mode: (String) Mode for parsing entities in the message text. Default is 'HTML'. Grafana ignores the case of the value.
+            password: (String, Sensitive) Password to use for Jira authentication.
+            payload: (Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
+            phone_number: (String) Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
+            priority: (String) The priority of the Jira issue (e.g., High, Medium, Low). You can use templates to customize this field.
+            profile: (String) Named AWS profile used to authenticate
+            project: (String) The project key associated with the relevant Jira project
+            protect_content: (Boolean) Protects the contents of the sent message from forwarding and saving
+            proxy_config: (Block, Optional) Optional proxy configuration. (see below for nested schema)
+            proxy_connect_header: (Map of String) Optional headers to send to proxies during CONNECT requests.
+            proxy_from_environment: (Boolean) Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+            proxy_url: (String) HTTP proxy server to use to connect to the targets.
+            pushover_v1: (Block List) A Pushover integration, using version v1 of its settings. (see below for nested schema)
+            qos: (String) The quality of service to use when sending the message.
+            recipient: (String) Specify channel, private group, or IM channel (can be an encoded ID or a name) - required unless you provide a webhook
+            recipient_id: (String) The 8 character Threema ID that should receive the alerts.
+            region: (String) The AWS region. If blank, the region from the default credentials chain is used.
+            reopen_duration: (String) Reopen the issue when it is not older than this value in minutes. Otherwise, create a new issue.
+            reopen_transition: (String) Name of the workflow transition to resolve an issue. The target status must not have the category "done". If not set, the issue will not be reopened.
+            resolve_transition: (String) Name of the workflow transition to resolve an issue. The target status must have the category "done". If not set, the issue will not be resolved.
+            responders: (Block List) If the API key belongs to a team, this field is ignored. (see below for nested schema)
+            rest_proxy_url: '(String, Sensitive) Hint: If you are directly using v3 APIs hosted on a Confluent Kafka Server, you must append /kafka to the URL here. Example: https://localhost:8082/kafka'
+            retain: (Boolean) If set to true, the message will be retained by the broker.
+            retry: (Number) How often (in seconds) the Pushover servers will send the same alerting or OK notification to the user.
+            role_arn: (String) AWS Role ARN, an alternative to using AWS API keys
+            room_id: (String) The room ID to send messages to.
+            scopes: (List of String) Optional scopes to request when obtaining an access token.
+            secret: (String, Sensitive) Secret Required when the block is set.
+            secret_key: (String, Sensitive) The AWS API secret key.
+            section_title: (String) Section title for the Teams message. Leave blank for none.
+            send_tags_as: (String) Send the common annotations to Opsgenie as either Extra Properties, Tags or both
+            sensugo_v1: (Block List) A Sensu Go integration, using version v1 of its settings. (see below for nested schema)
+            settings: map, move supported values to their named attributes. Resolve unsupported settings before migrating.
+            severity: (String) Severity of the event. It must be critical, error, warning, info - otherwise, the default is set which is critical. You can use templates
+            sigv4: (Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
+            single_email: (Boolean) Send a single email to all recipients
+            slack: to slack_v1.
+            slack_v1: (Block List) A Slack integration, using version v1 of its settings. (see below for nested schema)
+            sns_v1: 'uses Grafana''s SNS settings rather than the Amazon Managed Grafana settings exposed by the legacy resource. An existing sns block cannot be migrated field by field. See #1775.'
+            sound: (String) Alerting sound. Usual values are default, pushover, bike, bugle, cashregister, classical, cosmic, falling, gamelan, incoming, intermission, magic, mechanical, pianobar, siren, spacealarm, tugboat, alien, climb, persistent, echo, updown, none.
+            source: (String) The unique location of the affected system, preferably a hostname or FQDN. You can use templates
+            spec: (Block, Optional) The spec of the resource. (see below for nested schema)
+            subject: (String) Optional subject. You can use templates to customize this field
+            summary: (String) The summary of the Jira issue. You can use templates to customize this field. Maximum length is 255 characters.
+            target_arn: (String) The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic_arn or phone_number
+            teams_v1: (Block List) A Microsoft Teams integration, using version v1 of its settings. (see below for nested schema)
+            telegram_v1: (Block List) A Telegram integration, using version v1 of its settings. (see below for nested schema)
+            template: (String) Custom payload template. Required when the block is set.
+            text: (String) Body of the slack message
+            threema_v1: (Block List) A Threema Gateway integration, using version v1 of its settings. (see below for nested schema)
+            timestamp_header: (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+            title: (String) The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
+            tls_config: (Block, Optional) TLS configuration options (see below for nested schema)
+            to_user: (String) To User
+            token: (String, Sensitive) Provide a Slack API token (starts with "xoxb") - required unless you provide a webhook
+            token_url: (String) URL for the access token endpoint. Required when the block is set.
+            topic: (String) Topic
+            topic_arn: (String) If you don't specify this value, you must specify a value for the phone_number or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+            type: (String) team, teams, user, escalation, schedule or a template
+            uid: to its existing integration UID.
+            upload_image: (Boolean) Upload an image with the notification. Defaults to true when not set.
+            url: (String) The full URL of the resource.
+            use_discord_username: (Boolean) Use the username configured in Discord's webhook settings. Otherwise, the username will be 'Grafana'
+            use_embed_description: '(Boolean) Show the message inside the embed instead of above it. Note: mentions (@ or <@ID>) in the message will not trigger Discord notifications when this is enabled, as Discord only pings for mentions in the main message content.'
+            user: (String, Sensitive) Username to use for Jira authentication.
+            user_key: (String, Sensitive) User key(s)
+            username: (String) Username
+            uuid: (String) The globally unique identifier of a resource, used by the API for tracking.
+            vars: (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
+            version: (String) The version of the resource.
+            victorops_v1: (Block List) A VictorOps integration, using version v1 of its settings. (see below for nested schema)
+            webex_v1: (Block List) A Cisco Webex Teams integration, using version v1 of its settings. (see below for nested schema)
+            webhook.tls_config: was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
+            webhook_v1: (Block List) A Webhook integration, using version v1 of its settings. (see below for nested schema)
+            wecom_v1: (Block List) A WeCom integration, using version v1 of its settings. (see below for nested schema)
+            wont_fix_resolution: (String) If reopen transition is defined, ignore issues with that resolution.
+        importStatements:
+            - terraform import grafana_apps_notifications_receiver_v1beta1.name "<receiver uid>"
     grafana_apps_notifications_routingtree_v1beta1:
         subCategory: Alerting
         description: Manages the Grafana notification routing tree using the Grafana Alerting Notifications API. The routing tree determines which contact point an alert is routed to, based on its labels. Requires Grafana 13.1+ with the alertingMultiplePolicies feature toggle https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/ enabled. Official documentation https://grafana.com/docs/grafana/latest/alerting/configure-notifications/create-notification-policy/
@@ -852,9 +1115,69 @@ resources:
             value: (String) The label value to match against.
             version: (String) The version of the resource.
         importStatements: []
+    grafana_apps_notifications_templategroup_v1beta1:
+        subCategory: Alerting
+        description: Manages a Grafana Alerting notification template group containing one or more notification templates. Requires Grafana 13.4.0 or later. This resource replaces grafana_message_template, which uses the deprecated legacy provisioning API scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/alerting/configure-notifications/template-notifications/
+        name: grafana_apps_notifications_templategroup_v1beta1
+        title: grafana_apps_notifications_templategroup_v1beta1 Resource - terraform-provider-grafana
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "metadata": [
+                    {
+                      "uid": "my-templates"
+                    }
+                  ],
+                  "spec": [
+                    {
+                      "content": "{{ define \"my_alert_summary\" }}\n{{ .CommonLabels.alertname }}: {{ len .Alerts.Firing }} firing, {{ len .Alerts.Resolved }} resolved\n{{ end }}\n",
+                      "title": "My Templates"
+                    }
+                  ]
+                }
+            - name: greeting
+              manifest: |-
+                {
+                  "metadata": [
+                    {
+                      "uid": "existing-template-group-uid"
+                    }
+                  ],
+                  "spec": [
+                    {
+                      "content": "${trimspace(\u003c\u003c-EOT\n      {{ define \"greeting\" }}Hello{{ end }}\n    EOT\n    )}",
+                      "title": "Greeting"
+                    }
+                  ]
+                }
+        argumentDocs:
+            annotations: (Map of String) Annotations of the resource.
+            content: (String) The notification template definitions, containing one or more Go template define blocks.
+            disable_provenance: under spec.
+            folder_uid: (String) The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+            for_each: or count configuration.
+            id: (String) The ID of the resource derived from UUID.
+            manager_identity: (String) Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+            metadata: (Block, Optional) The metadata of the resource. (see below for nested schema)
+            metadata.uid: to the existing UID.
+            name: to spec.title, keeping its value unchanged.
+            options: (Block, Optional) Options for applying the resource. (see below for nested schema)
+            org_id: (Number) The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's org_id for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with stack_id instead). Changing this value forces the resource to be recreated in the new organization.
+            overwrite: (Boolean) Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+            spec: (Block, Optional) The spec of the resource. (see below for nested schema)
+            spec.title: ', spec.content and spec.disable_provenance match the existing template group.'
+            template: to spec.content.
+            title: (String) The display name of the notification template group.
+            uid: (String) The unique identifier of the resource.
+            url: (String) The full URL of the resource.
+            uuid: (String) The globally unique identifier of a resource, used by the API for tracking.
+            version: (String) The version of the resource.
+        importStatements:
+            - terraform import grafana_apps_notifications_templategroup_v1beta1.name "<template group uid>"
     grafana_apps_notifications_timeinterval_v1beta1:
         subCategory: Alerting
-        description: Manages Grafana Time Intervals. Requires Grafana 13.4.0-41840432882 or later, which accepts a time interval UID set by the client. Grafana 13.3.0 rejects the create call with HTTP 400 - object's metadata.name should be empty.
+        description: Manages Grafana Alerting time intervals, which define when notifications are muted or active. Requires Grafana 13.4.0 or later. This resource replaces grafana_mute_timing, which uses the deprecated legacy provisioning API scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/alerting/configure-notifications/mute-timings/
         name: grafana_apps_notifications_timeinterval_v1beta1
         title: grafana_apps_notifications_timeinterval_v1beta1 Resource - terraform-provider-grafana
         examples:
@@ -885,31 +1208,94 @@ resources:
                     }
                   ]
                 }
+            - name: weekend
+              manifest: |-
+                {
+                  "metadata": [
+                    {
+                      "uid": "existing-time-interval-uid"
+                    }
+                  ],
+                  "spec": [
+                    {
+                      "name": "Weekend",
+                      "time_intervals": [
+                        {
+                          "location": "America/New_York",
+                          "months": [
+                            "1:3",
+                            "december"
+                          ],
+                          "times": [
+                            {
+                              "end_time": "14:17",
+                              "start_time": "04:56"
+                            }
+                          ],
+                          "weekdays": [
+                            "saturday",
+                            "sunday"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              dependencies:
+                grafana_mute_timing.weekend: |-
+                    {
+                      "intervals": [
+                        {
+                          "location": "America/New_York",
+                          "months": [
+                            "1:3",
+                            "december"
+                          ],
+                          "times": [
+                            {
+                              "end": "14:17",
+                              "start": "04:56"
+                            }
+                          ],
+                          "weekdays": [
+                            "saturday",
+                            "sunday"
+                          ]
+                        }
+                      ],
+                      "name": "Weekend"
+                    }
         argumentDocs:
             annotations: (Map of String) Annotations of the resource.
             days_of_month: (List of String) Days of the month (1-31, negative values count from end of month).
+            disable_provenance: under spec.
             end_time: (String)
             folder_uid: (String) The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+            for_each: or count configuration.
             id: (String) The ID of the resource derived from UUID.
+            intervals: blocks to time_intervals.
             location: (String) IANA timezone name (e.g. America/New_York). Defaults to UTC when unset.
             manager_identity: (String) Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
             metadata: (Block, Optional) The metadata of the resource. (see below for nested schema)
+            metadata.uid: to the existing UID.
             months: (List of String) Months of the year (e.g. january, february).
-            name: (String) The name of the time interval.
+            name: to spec.name, keeping its value unchanged.
             options: (Block, Optional) Options for applying the resource. (see below for nested schema)
             org_id: (Number) The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's org_id for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with stack_id instead). Changing this value forces the resource to be recreated in the new organization.
             overwrite: (Boolean) Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
             spec: (Block, Optional) The spec of the resource. (see below for nested schema)
+            spec.name: ', spec.time_intervals and spec.disable_provenance match the existing time interval.'
             start_time: (String)
             time_intervals: (Block List) A list of time interval definitions. (see below for nested schema)
-            times: (List of Object) Ranges of time within a day. (see below for nested schema)
+            times: block, with start and end, to an entry in the times list, with start_time and end_time.
             uid: (String) The unique identifier of the resource.
             url: (String) The full URL of the resource.
             uuid: (String) The globally unique identifier of a resource, used by the API for tracking.
             version: (String) The version of the resource.
             weekdays: (List of String) Days of the week (e.g. monday, tuesday).
             years: (List of String) Calendar years (e.g. 2024, 2025:2027).
-        importStatements: []
+        importStatements:
+            - terraform import grafana_apps_notifications_timeinterval_v1beta1.name "<time interval uid>"
     grafana_apps_playlist_playlist_v0alpha1:
         subCategory: Grafana Apps
         description: Manages Grafana playlists using the new Grafana APIs. Official documentation https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/HTTP API https://grafana.com/docs/grafana/latest/developers/http_api/apis/
@@ -3704,6 +4090,94 @@ resources:
             id: (String) The fixed identifier for the stack's Assistant terms acceptance.
         importStatements:
             - terraform import grafana_assistant_terms_acceptance.name "{{ id }}"
+    grafana_assistant_watcher:
+        subCategory: Grafana Assistant
+        description: 'Manages operator configuration for a Grafana Assistant Watcher. Assistant owns generated checks, calibration guidance and learned state. Use grafana_assistant_watcher_calibration to perform unattended setup and explicitly opt into activation. Changes to the monitoring goal or data-source scope replace the Watcher; metadata and delivery updates preserve it. Watchers require the Grafana Assistant app and credentials with access to the monitored data sources. Team assignment is not managed: service accounts cannot belong to Grafana teams. Enabled investigations require explicit team_names for human access.'
+        name: grafana_assistant_watcher
+        title: grafana_assistant_watcher Resource - terraform-provider-grafana
+        examples:
+            - name: checkout
+              manifest: |-
+                {
+                  "datasource_uids": [
+                    "prometheus",
+                    "loki"
+                  ],
+                  "labels": {
+                    "service": "checkout"
+                  },
+                  "name": "Checkout health",
+                  "prompt": "Monitor checkout errors and availability. Treat routine deployments as expected changes.",
+                  "sensitivity": "balanced",
+                  "trigger_interval_seconds": 600
+                }
+              dependencies:
+                grafana_assistant_watcher_calibration.checkout: |-
+                    {
+                      "started": false,
+                      "timeout_seconds": 1200,
+                      "watcher_id": "${grafana_assistant_watcher.checkout.id}"
+                    }
+        argumentDocs:
+            actions: (Block, Optional) What the watcher does after a run that raises concern. (see below for nested schema)
+            archive_on_stop: (Boolean) Archive at pause_at. Requires a deadline. Defaults to false.
+            calibrated_at: (String) When the watcher was last calibrated.
+            calibration_context: (String) Read-only guidance produced by Assistant calibration.
+            channel_id: (String) Slack channel ID. Required for a channel target.
+            datasource_uids: (List of String) Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
+            definition_version: (Number) Current server definition revision. Updates retain this guard; Assistant rejects stale changes to the definition while allowing already-applied repeats. Labels, actions and stop settings are not versioned.
+            description: (String) Optional description.
+            disable_decision_skip: (Boolean) Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
+            enabled: (Boolean) Whether the watcher may launch an investigation.
+            id: (String) The UUID of the resource.
+            investigation: (Block, Optional) Assistant Investigation launched when the watcher escalates a critical finding. (see below for nested schema)
+            labels: (Map of String) Operator labels propagated to notifications.
+            name: (String) Human-friendly watcher name.
+            pause_at: (String) RFC3339 deadline for automatic pause. Removing it cancels the deadline.
+            prompt: (String) Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
+            review_url: (String) Assistant URL for reviewing generated checks and calibration.
+            sensitivity: (String) How readily the watcher raises concern. One of sensitive, balanced, or relaxed.
+            slack: (Block, Optional) Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings. (see below for nested schema)
+            status: '(String) Lifecycle state reported by the API: draft, calibrating, ready, running, paused, or error.'
+            target: (Block, Optional) Where the watcher posts. (see below for nested schema)
+            team_id: (String) Slack workspace (team) ID.
+            team_names: (List of String) Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+            trigger_interval_seconds: '(Number) Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.'
+            type: (String) Target type. One of channel or dm. Required when a target block is present.
+            user_id: (String) Slack user ID. Required for a dm target.
+        importStatements:
+            - terraform import grafana_assistant_watcher.name "{{ id }}"
+    grafana_assistant_watcher_calibration:
+        subCategory: Grafana Assistant
+        description: Ensures a Watcher has completed initial calibration without interactive questions. Separate setup state means a calibration failure or timeout cannot taint or replace the Watcher configuration resource. Reapplying resumes an existing attempt or accepts completed calibration, including calibration performed in Assistant. This resource does not enforce generated checks or rerun calibration after UI edits. Changing the monitoring goal or datasource scope replaces the parent Watcher. Removing this resource forgets setup state; it does not delete or pause the Watcher.
+        name: grafana_assistant_watcher_calibration
+        title: grafana_assistant_watcher_calibration Resource - terraform-provider-grafana
+        examples:
+            - name: alerts
+              manifest: |-
+                {
+                  "started": false,
+                  "timeout_seconds": 1200,
+                  "watcher_id": "${grafana_assistant_watcher.alerts.id}"
+                }
+              references:
+                watcher_id: grafana_assistant_watcher.alerts.id
+              dependencies:
+                grafana_assistant_watcher.alerts: |-
+                    {
+                      "name": "Managed alerts",
+                      "prompt": "Monitor Grafana-managed firing alerts. An empty result is an acceptable baseline."
+                    }
+        argumentDocs:
+            failure_reason: (String) Machine-readable calibration failure reason, when available.
+            id: (String) The UUID of the resource.
+            started: '(Boolean) Explicit activation intent. Defaults to false. A false-to-true edit starts monitoring; a true-to-false edit pauses it. External pauses are respected: refresh and unrelated edits never resume monitoring. To resume intentionally, apply false then true.'
+            status: (String) Most recently observed calibration status.
+            summary: (String) Requester-visible failure summary. May be empty when the agent did not produce a closing message.
+            timeout_seconds: (Number) Maximum time to wait for initial calibration. A timeout leaves the Watcher and its attempt intact; reapply to resume observation.
+            watcher_id: (String) ID of the Watcher to calibrate. Import uses the same ID.
+        importStatements:
+            - terraform import grafana_assistant_watcher_calibration.name "{{ id }}"
     grafana_cloud_access_policy:
         subCategory: Cloud
         description: 'Official documentation https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/API documentation https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy Required access policy scopes: accesspolicies:readaccesspolicies:writeaccesspolicies:delete'
@@ -4532,7 +5006,7 @@ resources:
             - terraform import grafana_connections_metrics_endpoint_scrape_job.name "{{ stack_id }}:{{ name }}"
     grafana_contact_point:
         subCategory: Alerting
-        description: Manages Grafana Alerting contact points. Official documentation https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points This resource requires Grafana 9.1.0 or later.
+        description: 'Manages Grafana Alerting contact points. ~> Deprecated: use grafana_apps_notifications_receiver_v1beta1 instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points This resource requires Grafana 9.1.0 or later.'
         name: grafana_contact_point
         title: grafana_contact_point Resource - terraform-provider-grafana
         examples:
@@ -5718,7 +6192,8 @@ resources:
                     "combineLabData": "1",
                     "geolocation.country_denylist": "DE,GR",
                     "geolocation.enabled": "1",
-                    "geolocation.level": "3"
+                    "geolocation.level": "3",
+                    "page_id_parsing.enabled": "0"
                   },
                   "stack_id": "${data.grafana_cloud_stack.teststack.id}"
                 }
@@ -5731,7 +6206,7 @@ resources:
             extra_log_attributes: (Map of String) The extra attributes to append in each signal.
             id: (Number) The Terraform Resource ID. This is auto-generated from Frontend Observability API.
             name: (String) The name of Frontend Observability App. Part of the Terraform Resource ID.
-            settings: '(Map of String) The key-value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}'
+            settings: '(Map of String) The key-value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}. When page_id_parsing.enabled is unset or 1, page IDs are inferred from the URL path and clustered (for example /users/42/edit becomes /users/*/edit); set it to 0 to keep the raw path for every page.'
             stack_id: (Number) The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         importStatements:
             - terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
@@ -6506,7 +6981,7 @@ resources:
             - terraform import grafana_machine_learning_outlier_detector.name "{{ id }}"
     grafana_message_template:
         subCategory: Alerting
-        description: Manages Grafana Alerting notification template groups, including notification templates. Official documentation https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups This resource requires Grafana 9.1.0 or later.
+        description: 'Manages Grafana Alerting notification template groups, including notification templates. ~> Deprecated: use grafana_apps_notifications_templategroup_v1beta1 instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups This resource requires Grafana 9.1.0 or later.'
         name: grafana_message_template
         title: grafana_message_template Resource - terraform-provider-grafana
         examples:
@@ -6528,7 +7003,7 @@ resources:
               terraform import grafana_message_template.name "{{ orgID }}:{{ name }}"
     grafana_mute_timing:
         subCategory: Alerting
-        description: Manages Grafana Alerting mute timings. Official documentation https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings This resource requires Grafana 9.1.0 or later.
+        description: 'Manages Grafana Alerting mute timings. ~> Deprecated: use grafana_apps_notifications_timeinterval_v1beta1 instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings This resource requires Grafana 9.1.0 or later.'
         name: grafana_mute_timing
         title: grafana_mute_timing Resource - terraform-provider-grafana
         examples:
@@ -6813,14 +7288,14 @@ resources:
             notify_if_time_from: (String) The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
             notify_if_time_to: (String) The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
             notify_on_call_from_schedule: (String) ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
-            notify_to_team_members: (String) The ID of a Team for a notify_team_members type step.
+            notify_to_team_members: (String) The ID of a Team for a notify_team_members or pause_until_team_hours type step.
             num_alerts_in_window: (Number) Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
             num_minutes_in_window: (Number) Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
             persons_to_notify: (Set of String) The list of ID's of users for notify_persons type step.
             persons_to_notify_next_each_time: (Set of String) The list of ID's of users for notify_person_next_each_time type step.
             position: (Number) The position of the escalation step (starts from 0).
             severity: (String) The severity of the incident for declare_incident type step.
-            type: (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
+            type: (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
         importStatements:
             - terraform import grafana_oncall_escalation.name "{{ id }}"
     grafana_oncall_escalation_chain:
@@ -7178,6 +7653,12 @@ resources:
             - name: example_schedule
               manifest: |-
                 {
+                  "labels": [
+                    {
+                      "key": "env",
+                      "value": "prod"
+                    }
+                  ],
                   "name": "Example Web Schedule",
                   "team_id": "${data.grafana_oncall_team.my_team.id}",
                   "time_zone": "America/New_York",
@@ -7191,6 +7672,8 @@ resources:
             ical_url_overrides: (String) The URL of external iCal calendar which override primary events.
             ical_url_primary: (String) The URL of the external calendar iCal file.
             id: (String) The ID of this resource.
+            key: (String)
+            labels: (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
             name: (String) The schedule's name.
             shifts: (Set of String) The list of ID's of on-call shifts.
             slack: '(Block List, Max: 1) The Slack-specific settings for a schedule. (see below for nested schema)'
@@ -7198,6 +7681,7 @@ resources:
             time_zone: (String) The schedule's time zone.
             type: (String) The schedule's type. Valid values are ical, calendar, web.
             user_group_id: (String) Slack user group id. Members of user group will be updated when on-call users change.
+            value: (String)
         importStatements:
             - terraform import grafana_oncall_schedule.name "{{ id }}"
     grafana_oncall_team_access_management:
@@ -7225,6 +7709,103 @@ resources:
             team_id: (String) The ID of the OnCall team, for example from the grafana_oncall_team data source.
         importStatements:
             - terraform import grafana_oncall_team_access_management.name "{{ id }}"
+    grafana_oncall_team_hours:
+        subCategory: OnCall
+        description: 'Manages the team hours of a Grafana IRM (OnCall) team. A team has up to three named intervals, each with up to three time ranges per weekday. The team is within its hours when the current time falls in any range of any interval. Use them with the pause_until_team_hours step of the grafana_oncall_escalation resource. Times are read in the team''s timezone, which cannot be set with this resource: it is set in IRM > Settings > Teams and defaults to UTC. Destroying this resource removes all of the team''s intervals, so IRM treats the team as always within its hours.'
+        name: grafana_oncall_team_hours
+        title: grafana_oncall_team_hours Resource - terraform-provider-grafana
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "interval": [
+                    {
+                      "friday": [
+                        {
+                          "end": "17:00",
+                          "start": "09:00"
+                        }
+                      ],
+                      "monday": [
+                        {
+                          "end": "12:00",
+                          "start": "09:00"
+                        },
+                        {
+                          "end": "17:00",
+                          "start": "13:00"
+                        }
+                      ],
+                      "name": "Business hours",
+                      "thursday": [
+                        {
+                          "end": "17:00",
+                          "start": "09:00"
+                        }
+                      ],
+                      "tuesday": [
+                        {
+                          "end": "17:00",
+                          "start": "09:00"
+                        }
+                      ],
+                      "wednesday": [
+                        {
+                          "end": "17:00",
+                          "start": "09:00"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Weekend coverage",
+                      "saturday": [
+                        {
+                          "end": "14:00",
+                          "start": "10:00"
+                        }
+                      ]
+                    }
+                  ],
+                  "team_id": "${data.grafana_oncall_team.example.id}"
+                }
+              references:
+                team_id: data.grafana_oncall_team.example.id
+              dependencies:
+                grafana_oncall_escalation.wait_for_team_hours: |-
+                    {
+                      "depends_on": [
+                        "${grafana_oncall_team_hours.example}"
+                      ],
+                      "escalation_chain_id": "${grafana_oncall_escalation_chain.example.id}",
+                      "notify_to_team_members": "${data.grafana_oncall_team.example.id}",
+                      "position": 0,
+                      "type": "pause_until_team_hours"
+                    }
+                grafana_oncall_escalation_chain.example: |-
+                    {
+                      "name": "Example chain"
+                    }
+                grafana_team.example: |-
+                    {
+                      "name": "Example team"
+                    }
+        argumentDocs:
+            end: (String) End time as HH:MM, in the team's timezone. Must be after start; to end at midnight use 23:59:59.
+            friday: (Block List) A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off. (see below for nested schema)
+            id: (String) The ID of this resource.
+            interval: (Block List) A named set of weekly hours. Up to three. Each needs at least one time range. (see below for nested schema)
+            monday: (Block List) A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off. (see below for nested schema)
+            name: (String) Name of the interval, up to 100 characters.
+            saturday: (Block List) A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off. (see below for nested schema)
+            start: (String) Start time as HH:MM, in the team's timezone. Seconds are only accepted when non-zero, as HH:MM:SS.
+            sunday: (Block List) A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off. (see below for nested schema)
+            team_id: (String) The ID of the OnCall team, for example from the grafana_oncall_team data source.
+            thursday: (Block List) A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off. (see below for nested schema)
+            timezone: (String) The team's timezone, as set in IRM. Empty when unset, in which case UTC is used.
+            tuesday: (Block List) A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off. (see below for nested schema)
+            wednesday: (Block List) A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off. (see below for nested schema)
+        importStatements:
+            - terraform import grafana_oncall_team_hours.name "{{ id }}"
     grafana_oncall_user_notification_rule:
         subCategory: OnCall
         description: 'HTTP API https://grafana.com/docs/oncall/latest/oncall-api-reference/personal_notification_rules/ Note: you must be running Grafana OnCall >= v1.8.0 to use this resource.'
@@ -8439,6 +9020,40 @@ resources:
                   ],
                   "search_expression": "shipping connected services"
                 }
+            - name: custom_dashboard
+              manifest: |-
+                {
+                  "custom_dashboard_uid": "my-service-overview",
+                  "description": "Terraform Description - Custom Dashboard",
+                  "destination_datasource": [
+                    {
+                      "uid": "grafanacloud-prom"
+                    }
+                  ],
+                  "label": [
+                    {
+                      "key": "slo",
+                      "value": "terraform"
+                    }
+                  ],
+                  "name": "Terraform Testing - Custom Dashboard",
+                  "objectives": [
+                    {
+                      "value": 0.995,
+                      "window": "30d"
+                    }
+                  ],
+                  "query": [
+                    {
+                      "freeform": [
+                        {
+                          "query": "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"
+                        }
+                      ],
+                      "type": "freeform"
+                    }
+                  ]
+                }
         argumentDocs:
             advanced_options: (Block List) Advanced Options for Alert Rules (see below for nested schema)
             alerting: |-
@@ -8448,7 +9063,8 @@ resources:
                 long-term error budget burn rate is high, or when the remaining
                 error budget is below a certain threshold. Annotations and Labels support templating. (see below for nested schema)
             annotation: (Block List) Annotations will be attached to all alerts generated by any of these rules. (see below for nested schema)
-            description: (String) Description is a free-text field that can provide more context to an SLO.
+            custom_dashboard_uid: (String) UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and dashboard_url recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, - or _; omit the attribute entirely to use the generated dashboard.
+            description: (String) Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
             destination_datasource: (Block List) Required. Destination Datasource sets the datasource defined for an SLO. (see below for nested schema)
             enrichment: (Block List) Enrichments to attach only to Fast Burn alerts. (see below for nested schema)
             fastburn: (Block List) Alerting Rules generated for Fast Burn alerts (see below for nested schema)
@@ -8460,7 +9076,7 @@ resources:
             key: (String) Key for filtering and identification
             label: (Block List) Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$" (see below for nested schema)
             min_failures: (Number) Minimum number of failed events to trigger an alert
-            name: (String) Name should be a short description of your indicator. Consider names like "API Availability"
+            name: (String) Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
             objectives: (Block List) Required. Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget. (see below for nested schema)
             query: (Block List) Required. Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)
             ratio: (Block List) Ratio query configuration. (see below for nested schema)
@@ -8471,7 +9087,7 @@ resources:
             total_metric: (String) Metric for total events (denominator)
             type: (String) Type of the alert enrichment. Currently only "assistantInvestigation" is supported.
             uid: (String) UID for the Datasource
-            uuid: (String) UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+            uuid: (String) UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
             value: (String) Templatable value
             window: (String) A Prometheus-parsable time duration string like 24h, 60m. This is the time window the objective is measured over.
         importStatements:

@@ -42,7 +42,7 @@
               "additionalProperties": {
                 "type": "string"
               },
-              "description": "value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e}\nThe key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e}`",
+              "description": "value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e,page_id_parsing.enabled=(0|1)}. When page_id_parsing.enabled is unset or 1, page IDs are inferred from the URL path and clustered (for example /users/42/edit becomes /users/*/edit); set it to 0 to keep the raw path for every page.\nThe key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.",
               "type": "object",
               "x-kubernetes-map-type": "granular"
             },
@@ -80,7 +80,7 @@
               "additionalProperties": {
                 "type": "string"
               },
-              "description": "value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e}\nThe key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e}`",
+              "description": "value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e,page_id_parsing.enabled=(0|1)}. When page_id_parsing.enabled is unset or 1, page IDs are inferred from the URL path and clustered (for example /users/42/edit becomes /users/*/edit); set it to 0 to keep the raw path for every page.\nThe key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.",
               "type": "object",
               "x-kubernetes-map-type": "granular"
             },
@@ -213,7 +213,7 @@
               "additionalProperties": {
                 "type": "string"
               },
-              "description": "value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e}\nThe key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e}`",
+              "description": "value settings of the Frontend Observability app. Available Settings: {combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e,page_id_parsing.enabled=(0|1)}. When page_id_parsing.enabled is unset or 1, page IDs are inferred from the URL path and clustered (for example /users/42/edit becomes /users/*/edit); set it to 0 to keep the raw path for every page.\nThe key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=\u003ccomma-separated-list-of-country-codes\u003e,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.",
               "type": "object",
               "x-kubernetes-map-type": "granular"
             },

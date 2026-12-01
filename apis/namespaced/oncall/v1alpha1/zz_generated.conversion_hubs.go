@@ -31,4 +31,7 @@ func (tr *Schedule) Hub() {}
 func (tr *TeamAccessManagement) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *TeamHours) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *UserNotificationRule) Hub() {}

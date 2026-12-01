@@ -79,6 +79,15 @@ func (l *NotificationPolicyList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ReceiverV1Beta1List.
+func (l *ReceiverV1Beta1List) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this RecordingruleV0Alpha1List.
 func (l *RecordingruleV0Alpha1List) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -126,6 +135,15 @@ func (l *RulesequenceV0Alpha1List) GetItems() []resource.Managed {
 
 // GetItems of this RulesequenceV1Beta1List.
 func (l *RulesequenceV1Beta1List) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this TemplategroupV1Beta1List.
+func (l *TemplategroupV1Beta1List) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

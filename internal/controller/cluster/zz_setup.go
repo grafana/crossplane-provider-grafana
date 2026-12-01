@@ -22,12 +22,14 @@ import (
 	messagetemplate "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/messagetemplate"
 	mutetiming "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/mutetiming"
 	notificationpolicy "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/notificationpolicy"
+	receiverv1beta1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/receiverv1beta1"
 	recordingrulev0alpha1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/recordingrulev0alpha1"
 	recordingrulev1beta1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/recordingrulev1beta1"
 	routingtreev1beta1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/routingtreev1beta1"
 	rulegroup "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/rulegroup"
 	rulesequencev0alpha1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/rulesequencev0alpha1"
 	rulesequencev1beta1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/rulesequencev1beta1"
+	templategroupv1beta1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/templategroupv1beta1"
 	timeintervalv1beta1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/alerting/timeintervalv1beta1"
 	custommodelrules "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/asserts/custommodelrules"
 	logconfig "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/asserts/logconfig"
@@ -44,6 +46,8 @@ import (
 	rule "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/assistant/rule"
 	skill "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/assistant/skill"
 	termsacceptance "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/assistant/termsacceptance"
+	watcher "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/assistant/watcher"
+	watchercalibration "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/assistant/watchercalibration"
 	accesspolicy "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/cloud/accesspolicy"
 	accesspolicyrotatingtoken "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/cloud/accesspolicyrotatingtoken"
 	accesspolicytoken "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/cloud/accesspolicytoken"
@@ -102,6 +106,7 @@ import (
 	route "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oncall/route"
 	scheduleoncall "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oncall/schedule"
 	teamaccessmanagement "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oncall/teamaccessmanagement"
+	teamhours "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oncall/teamhours"
 	usernotificationrule "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oncall/usernotificationrule"
 	annotation "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/annotation"
 	connectionv0alpha1 "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/connectionv0alpha1"
@@ -159,12 +164,14 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		messagetemplate.Setup,
 		mutetiming.Setup,
 		notificationpolicy.Setup,
+		receiverv1beta1.Setup,
 		recordingrulev0alpha1.Setup,
 		recordingrulev1beta1.Setup,
 		routingtreev1beta1.Setup,
 		rulegroup.Setup,
 		rulesequencev0alpha1.Setup,
 		rulesequencev1beta1.Setup,
+		templategroupv1beta1.Setup,
 		timeintervalv1beta1.Setup,
 		custommodelrules.Setup,
 		logconfig.Setup,
@@ -181,6 +188,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		rule.Setup,
 		skill.Setup,
 		termsacceptance.Setup,
+		watcher.Setup,
+		watchercalibration.Setup,
 		accesspolicy.Setup,
 		accesspolicyrotatingtoken.Setup,
 		accesspolicytoken.Setup,
@@ -239,6 +248,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		route.Setup,
 		scheduleoncall.Setup,
 		teamaccessmanagement.Setup,
+		teamhours.Setup,
 		usernotificationrule.Setup,
 		annotation.Setup,
 		connectionv0alpha1.Setup,
@@ -302,12 +312,14 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		messagetemplate.SetupGated,
 		mutetiming.SetupGated,
 		notificationpolicy.SetupGated,
+		receiverv1beta1.SetupGated,
 		recordingrulev0alpha1.SetupGated,
 		recordingrulev1beta1.SetupGated,
 		routingtreev1beta1.SetupGated,
 		rulegroup.SetupGated,
 		rulesequencev0alpha1.SetupGated,
 		rulesequencev1beta1.SetupGated,
+		templategroupv1beta1.SetupGated,
 		timeintervalv1beta1.SetupGated,
 		custommodelrules.SetupGated,
 		logconfig.SetupGated,
@@ -324,6 +336,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		rule.SetupGated,
 		skill.SetupGated,
 		termsacceptance.SetupGated,
+		watcher.SetupGated,
+		watchercalibration.SetupGated,
 		accesspolicy.SetupGated,
 		accesspolicyrotatingtoken.SetupGated,
 		accesspolicytoken.SetupGated,
@@ -382,6 +396,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		route.SetupGated,
 		scheduleoncall.SetupGated,
 		teamaccessmanagement.SetupGated,
+		teamhours.SetupGated,
 		usernotificationrule.SetupGated,
 		annotation.SetupGated,
 		connectionv0alpha1.SetupGated,
@@ -444,12 +459,14 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		messagetemplate.SetupWebhookWithManager,
 		mutetiming.SetupWebhookWithManager,
 		notificationpolicy.SetupWebhookWithManager,
+		receiverv1beta1.SetupWebhookWithManager,
 		recordingrulev0alpha1.SetupWebhookWithManager,
 		recordingrulev1beta1.SetupWebhookWithManager,
 		routingtreev1beta1.SetupWebhookWithManager,
 		rulegroup.SetupWebhookWithManager,
 		rulesequencev0alpha1.SetupWebhookWithManager,
 		rulesequencev1beta1.SetupWebhookWithManager,
+		templategroupv1beta1.SetupWebhookWithManager,
 		timeintervalv1beta1.SetupWebhookWithManager,
 		custommodelrules.SetupWebhookWithManager,
 		logconfig.SetupWebhookWithManager,
@@ -466,6 +483,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		rule.SetupWebhookWithManager,
 		skill.SetupWebhookWithManager,
 		termsacceptance.SetupWebhookWithManager,
+		watcher.SetupWebhookWithManager,
+		watchercalibration.SetupWebhookWithManager,
 		accesspolicy.SetupWebhookWithManager,
 		accesspolicyrotatingtoken.SetupWebhookWithManager,
 		accesspolicytoken.SetupWebhookWithManager,
@@ -524,6 +543,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		route.SetupWebhookWithManager,
 		scheduleoncall.SetupWebhookWithManager,
 		teamaccessmanagement.SetupWebhookWithManager,
+		teamhours.SetupWebhookWithManager,
 		usernotificationrule.SetupWebhookWithManager,
 		annotation.SetupWebhookWithManager,
 		connectionv0alpha1.SetupWebhookWithManager,

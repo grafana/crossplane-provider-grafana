@@ -73,6 +73,20 @@ spec:
                       (String) The URL of the external calendar iCal file.
                       The URL of the external calendar iCal file.
                     type: string
+                  labels:
+                    description: |-
+                      (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
+                      Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+                    items:
+                      properties:
+                        key:
+                          description: (String)
+                          type: string
+                        value:
+                          description: (String)
+                          type: string
+                      type: object
+                    type: array
                   name:
                     description: |-
                       (String) The schedule's name.
@@ -476,6 +490,20 @@ spec:
                       (String) The URL of the external calendar iCal file.
                       The URL of the external calendar iCal file.
                     type: string
+                  labels:
+                    description: |-
+                      (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
+                      Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+                    items:
+                      properties:
+                        key:
+                          description: (String)
+                          type: string
+                        value:
+                          description: (String)
+                          type: string
+                      type: object
+                    type: array
                   name:
                     description: |-
                       (String) The schedule's name.
@@ -941,6 +969,20 @@ spec:
                   id:
                     description: (String) The ID of this resource.
                     type: string
+                  labels:
+                    description: |-
+                      (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
+                      Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+                    items:
+                      properties:
+                        key:
+                          description: (String)
+                          type: string
+                        value:
+                          description: (String)
+                          type: string
+                      type: object
+                    type: array
                   name:
                     description: |-
                       (String) The schedule's name.

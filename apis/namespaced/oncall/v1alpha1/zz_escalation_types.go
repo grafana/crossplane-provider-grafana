@@ -92,8 +92,8 @@ type EscalationInitParameters struct {
 	// +kubebuilder:validation:Optional
 	NotifyOnCallFromScheduleSelector *v2.NamespacedSelector `json:"notifyOnCallFromScheduleSelector,omitempty" tf:"-"`
 
-	// (String) The ID of a Team for a notify_team_members type step.
-	// The ID of a Team for a notify_team_members type step.
+	// (String) The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+	// The ID of a Team for a notify_team_members or pause_until_team_hours type step.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oncall/v1alpha1.Team
 	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
 	// +crossplane:generate:reference:refFieldName=TeamRef
@@ -158,8 +158,8 @@ type EscalationInitParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.NamespacedSelector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
+	// (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -200,8 +200,8 @@ type EscalationObservation struct {
 	// ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
 	NotifyOnCallFromSchedule *string `json:"notifyOnCallFromSchedule,omitempty" tf:"notify_on_call_from_schedule,omitempty"`
 
-	// (String) The ID of a Team for a notify_team_members type step.
-	// The ID of a Team for a notify_team_members type step.
+	// (String) The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+	// The ID of a Team for a notify_team_members or pause_until_team_hours type step.
 	NotifyToTeamMembers *string `json:"notifyToTeamMembers,omitempty" tf:"notify_to_team_members,omitempty"`
 
 	// (Number) Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
@@ -230,8 +230,8 @@ type EscalationObservation struct {
 	// The severity of the incident for declare_incident type step.
 	Severity *string `json:"severity,omitempty" tf:"severity,omitempty"`
 
-	// (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
+	// (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
@@ -322,8 +322,8 @@ type EscalationParameters struct {
 	// +kubebuilder:validation:Optional
 	NotifyOnCallFromScheduleSelector *v2.NamespacedSelector `json:"notifyOnCallFromScheduleSelector,omitempty" tf:"-"`
 
-	// (String) The ID of a Team for a notify_team_members type step.
-	// The ID of a Team for a notify_team_members type step.
+	// (String) The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+	// The ID of a Team for a notify_team_members or pause_until_team_hours type step.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oncall/v1alpha1.Team
 	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
 	// +crossplane:generate:reference:refFieldName=TeamRef
@@ -395,8 +395,8 @@ type EscalationParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.NamespacedSelector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
+	// (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }

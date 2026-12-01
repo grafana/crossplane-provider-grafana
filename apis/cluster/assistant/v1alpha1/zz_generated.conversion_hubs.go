@@ -23,3 +23,9 @@ func (tr *Skill) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TermsAcceptance) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Watcher) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *WatcherCalibration) Hub() {}
