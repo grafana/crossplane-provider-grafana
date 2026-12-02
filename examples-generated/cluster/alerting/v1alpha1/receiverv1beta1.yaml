@@ -1,0 +1,44 @@
+apiVersion: alerting.grafana.crossplane.io/v1alpha1
+kind: ReceiverV1Beta1
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alerting/v1alpha1/receiverv1beta1
+  labels:
+    testing.upbound.io/example-name: operations
+  name: operations
+spec:
+  forProvider:
+    metadata:
+      uid: operations
+    spec:
+      emailV1:
+      - addresses:
+        - operations@example.com
+        uid: operations-email
+      slackV1:
+      - title: Primary notifications
+        uid: operations-slack-primary
+        urlSecretRef:
+          key: example-key
+          name: example-secret
+          namespace: upbound-system
+      - disableResolveMessage: true
+        uid: operations-slack-secondary
+        urlSecretRef:
+          key: example-key
+          name: example-secret
+          namespace: upbound-system
+      title: Operations
+      webhookV1:
+      - httpConfig:
+          oauth2:
+            clientId: grafana
+            clientSecretSecretRef:
+              key: example-key
+              name: example-secret
+              namespace: upbound-system
+            tokenUrl: https://example.com/oauth/token
+        httpMethod: POST
+        maxAlerts: 10
+        uid: operations-webhook
+        url: https://example.com/hook

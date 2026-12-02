@@ -791,70 +791,152 @@ type GooglechatParameters struct {
 	URLSecretRef v2.LocalSecretKeySelector `json:"urlSecretRef" tf:"-"`
 }
 
-type HMACConfigInitParameters struct {
+type HTTPConfigOauth2InitParameters struct {
 
-	// Grafana-Alerting-Signature.
-	// The header in which the HMAC signature will be included. Defaults to `X-Grafana-Alerting-Signature`.
-	Header *string `json:"header,omitempty" tf:"header,omitempty"`
+	// (String) Client ID to use when authenticating.
+	// Client ID to use when authenticating.
+	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
-	// (String, Sensitive) The secret key used to generate the HMAC signature.
-	// The secret key used to generate the HMAC signature.
-	SecretSecretRef v2.LocalSecretKeySelector `json:"secretSecretRef" tf:"-"`
+	// (String, Sensitive) Client secret to use when authenticating.
+	// Client secret to use when authenticating.
+	ClientSecretSecretRef v2.LocalSecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
-	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
-	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
-	TimestampHeader *string `json:"timestampHeader,omitempty" tf:"timestamp_header,omitempty"`
+	// (Map of String) Optional parameters to append to the access token request.
+	// Optional parameters to append to the access token request.
+	// +mapType=granular
+	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
+
+	// (Block Set, Max: 1) Optional proxy configuration for OAuth2 requests. (see below for nested schema)
+	// Optional proxy configuration for OAuth2 requests.
+	ProxyConfig []Oauth2ProxyConfigInitParameters `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
+
+	// (List of String) Optional scopes to request when obtaining an access token.
+	// Optional scopes to request when obtaining an access token.
+	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
+
+	// (Map of String, Sensitive) Allows configuring TLS for the webhook notifier.
+	// Optional TLS configuration options for OAuth2 requests.
+	TLSConfig []HTTPConfigOauth2TLSConfigInitParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
+
+	// (String) URL for the access token endpoint.
+	// URL for the access token endpoint.
+	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
 }
 
-type HMACConfigObservation struct {
+type HTTPConfigOauth2Observation struct {
 
-	// Grafana-Alerting-Signature.
-	// The header in which the HMAC signature will be included. Defaults to `X-Grafana-Alerting-Signature`.
-	Header *string `json:"header,omitempty" tf:"header,omitempty"`
+	// (String) Client ID to use when authenticating.
+	// Client ID to use when authenticating.
+	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
-	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
-	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
-	TimestampHeader *string `json:"timestampHeader,omitempty" tf:"timestamp_header,omitempty"`
+	// (Map of String) Optional parameters to append to the access token request.
+	// Optional parameters to append to the access token request.
+	// +mapType=granular
+	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
+
+	// (Block Set, Max: 1) Optional proxy configuration for OAuth2 requests. (see below for nested schema)
+	// Optional proxy configuration for OAuth2 requests.
+	ProxyConfig []Oauth2ProxyConfigObservation `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
+
+	// (List of String) Optional scopes to request when obtaining an access token.
+	// Optional scopes to request when obtaining an access token.
+	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
+
+	// (Map of String, Sensitive) Allows configuring TLS for the webhook notifier.
+	// Optional TLS configuration options for OAuth2 requests.
+	TLSConfig []HTTPConfigOauth2TLSConfigObservation `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
+
+	// (String) URL for the access token endpoint.
+	// URL for the access token endpoint.
+	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
 }
 
-type HMACConfigParameters struct {
+type HTTPConfigOauth2Parameters struct {
 
-	// Grafana-Alerting-Signature.
-	// The header in which the HMAC signature will be included. Defaults to `X-Grafana-Alerting-Signature`.
+	// (String) Client ID to use when authenticating.
+	// Client ID to use when authenticating.
 	// +kubebuilder:validation:Optional
-	Header *string `json:"header,omitempty" tf:"header,omitempty"`
+	ClientID *string `json:"clientId" tf:"client_id,omitempty"`
 
-	// (String, Sensitive) The secret key used to generate the HMAC signature.
-	// The secret key used to generate the HMAC signature.
+	// (String, Sensitive) Client secret to use when authenticating.
+	// Client secret to use when authenticating.
 	// +kubebuilder:validation:Optional
-	SecretSecretRef v2.LocalSecretKeySelector `json:"secretSecretRef" tf:"-"`
+	ClientSecretSecretRef v2.LocalSecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
-	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
-	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	// (Map of String) Optional parameters to append to the access token request.
+	// Optional parameters to append to the access token request.
 	// +kubebuilder:validation:Optional
-	TimestampHeader *string `json:"timestampHeader,omitempty" tf:"timestamp_header,omitempty"`
+	// +mapType=granular
+	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
+
+	// (Block Set, Max: 1) Optional proxy configuration for OAuth2 requests. (see below for nested schema)
+	// Optional proxy configuration for OAuth2 requests.
+	// +kubebuilder:validation:Optional
+	ProxyConfig []Oauth2ProxyConfigParameters `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
+
+	// (List of String) Optional scopes to request when obtaining an access token.
+	// Optional scopes to request when obtaining an access token.
+	// +kubebuilder:validation:Optional
+	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
+
+	// (Map of String, Sensitive) Allows configuring TLS for the webhook notifier.
+	// Optional TLS configuration options for OAuth2 requests.
+	// +kubebuilder:validation:Optional
+	TLSConfig []HTTPConfigOauth2TLSConfigParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
+
+	// (String) URL for the access token endpoint.
+	// URL for the access token endpoint.
+	// +kubebuilder:validation:Optional
+	TokenURL *string `json:"tokenUrl" tf:"token_url,omitempty"`
 }
 
-type HTTPConfigInitParameters struct {
+type HTTPConfigOauth2TLSConfigInitParameters struct {
 
-	// (Block Set, Max: 1) OAuth2 configuration options. (see below for nested schema)
-	// OAuth2 configuration options.
-	Oauth2 []Oauth2InitParameters `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
+	// (String, Sensitive) Certificate in PEM format to use when verifying the server's certificate chain.
+	// Certificate in PEM format to use when verifying the server's certificate chain.
+	CACertificateSecretRef *v2.LocalSecretKeySelector `json:"caCertificateSecretRef,omitempty" tf:"-"`
+
+	// (String, Sensitive) Client certificate in PEM format to use when connecting to the server.
+	// Client certificate in PEM format to use when connecting to the server.
+	ClientCertificateSecretRef *v2.LocalSecretKeySelector `json:"clientCertificateSecretRef,omitempty" tf:"-"`
+
+	// (String, Sensitive) Client key in PEM format to use when connecting to the server.
+	// Client key in PEM format to use when connecting to the server.
+	ClientKeySecretRef *v2.LocalSecretKeySelector `json:"clientKeySecretRef,omitempty" tf:"-"`
+
+	// (Boolean) Do not verify the server's certificate chain and host name. Defaults to false.
+	// Do not verify the server's certificate chain and host name. Defaults to `false`.
+	InsecureSkipVerify *bool `json:"insecureSkipVerify,omitempty" tf:"insecure_skip_verify,omitempty"`
 }
 
-type HTTPConfigObservation struct {
+type HTTPConfigOauth2TLSConfigObservation struct {
 
-	// (Block Set, Max: 1) OAuth2 configuration options. (see below for nested schema)
-	// OAuth2 configuration options.
-	Oauth2 []Oauth2Observation `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
+	// (Boolean) Do not verify the server's certificate chain and host name. Defaults to false.
+	// Do not verify the server's certificate chain and host name. Defaults to `false`.
+	InsecureSkipVerify *bool `json:"insecureSkipVerify,omitempty" tf:"insecure_skip_verify,omitempty"`
 }
 
-type HTTPConfigParameters struct {
+type HTTPConfigOauth2TLSConfigParameters struct {
 
-	// (Block Set, Max: 1) OAuth2 configuration options. (see below for nested schema)
-	// OAuth2 configuration options.
+	// (String, Sensitive) Certificate in PEM format to use when verifying the server's certificate chain.
+	// Certificate in PEM format to use when verifying the server's certificate chain.
 	// +kubebuilder:validation:Optional
-	Oauth2 []Oauth2Parameters `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
+	CACertificateSecretRef *v2.LocalSecretKeySelector `json:"caCertificateSecretRef,omitempty" tf:"-"`
+
+	// (String, Sensitive) Client certificate in PEM format to use when connecting to the server.
+	// Client certificate in PEM format to use when connecting to the server.
+	// +kubebuilder:validation:Optional
+	ClientCertificateSecretRef *v2.LocalSecretKeySelector `json:"clientCertificateSecretRef,omitempty" tf:"-"`
+
+	// (String, Sensitive) Client key in PEM format to use when connecting to the server.
+	// Client key in PEM format to use when connecting to the server.
+	// +kubebuilder:validation:Optional
+	ClientKeySecretRef *v2.LocalSecretKeySelector `json:"clientKeySecretRef,omitempty" tf:"-"`
+
+	// (Boolean) Do not verify the server's certificate chain and host name. Defaults to false.
+	// Do not verify the server's certificate chain and host name. Defaults to `false`.
+	// +kubebuilder:validation:Optional
+	InsecureSkipVerify *bool `json:"insecureSkipVerify,omitempty" tf:"insecure_skip_verify,omitempty"`
 }
 
 type JiraInitParameters struct {
@@ -1286,103 +1368,68 @@ type LineParameters struct {
 	TokenSecretRef v2.LocalSecretKeySelector `json:"tokenSecretRef" tf:"-"`
 }
 
-type Oauth2InitParameters struct {
+type Oauth2ProxyConfigInitParameters struct {
 
-	// (String) Client ID to use when authenticating.
-	// Client ID to use when authenticating.
-	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
+	// separated list of addresses that should not use a proxy.
+	// Comma-separated list of addresses that should not use a proxy.
+	NoProxy *string `json:"noProxy,omitempty" tf:"no_proxy,omitempty"`
 
-	// (String, Sensitive) Client secret to use when authenticating.
-	// Client secret to use when authenticating.
-	ClientSecretSecretRef v2.LocalSecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
-
-	// (Map of String) Optional parameters to append to the access token request.
-	// Optional parameters to append to the access token request.
+	// (Map of String) Optional headers to send to proxies during CONNECT requests.
+	// Optional headers to send to proxies during CONNECT requests.
 	// +mapType=granular
-	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
+	ProxyConnectHeader map[string]*string `json:"proxyConnectHeader,omitempty" tf:"proxy_connect_header,omitempty"`
 
-	// (Block Set, Max: 1) Optional proxy configuration for OAuth2 requests. (see below for nested schema)
-	// Optional proxy configuration for OAuth2 requests.
-	ProxyConfig []ProxyConfigInitParameters `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
+	// (Boolean) Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to false.
+	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+	ProxyFromEnvironment *bool `json:"proxyFromEnvironment,omitempty" tf:"proxy_from_environment,omitempty"`
 
-	// (List of String) Optional scopes to request when obtaining an access token.
-	// Optional scopes to request when obtaining an access token.
-	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
-
-	// (Map of String, Sensitive) Allows configuring TLS for the webhook notifier.
-	// Optional TLS configuration options for OAuth2 requests.
-	TLSConfig []TLSConfigInitParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
-
-	// (String) URL for the access token endpoint.
-	// URL for the access token endpoint.
-	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
+	// (String) HTTP proxy server to use to connect to the targets.
+	// HTTP proxy server to use to connect to the targets.
+	ProxyURL *string `json:"proxyUrl,omitempty" tf:"proxy_url,omitempty"`
 }
 
-type Oauth2Observation struct {
+type Oauth2ProxyConfigObservation struct {
 
-	// (String) Client ID to use when authenticating.
-	// Client ID to use when authenticating.
-	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
+	// separated list of addresses that should not use a proxy.
+	// Comma-separated list of addresses that should not use a proxy.
+	NoProxy *string `json:"noProxy,omitempty" tf:"no_proxy,omitempty"`
 
-	// (Map of String) Optional parameters to append to the access token request.
-	// Optional parameters to append to the access token request.
+	// (Map of String) Optional headers to send to proxies during CONNECT requests.
+	// Optional headers to send to proxies during CONNECT requests.
 	// +mapType=granular
-	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
+	ProxyConnectHeader map[string]*string `json:"proxyConnectHeader,omitempty" tf:"proxy_connect_header,omitempty"`
 
-	// (Block Set, Max: 1) Optional proxy configuration for OAuth2 requests. (see below for nested schema)
-	// Optional proxy configuration for OAuth2 requests.
-	ProxyConfig []ProxyConfigObservation `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
+	// (Boolean) Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to false.
+	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+	ProxyFromEnvironment *bool `json:"proxyFromEnvironment,omitempty" tf:"proxy_from_environment,omitempty"`
 
-	// (List of String) Optional scopes to request when obtaining an access token.
-	// Optional scopes to request when obtaining an access token.
-	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
-
-	// (Map of String, Sensitive) Allows configuring TLS for the webhook notifier.
-	// Optional TLS configuration options for OAuth2 requests.
-	TLSConfig []TLSConfigObservation `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
-
-	// (String) URL for the access token endpoint.
-	// URL for the access token endpoint.
-	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
+	// (String) HTTP proxy server to use to connect to the targets.
+	// HTTP proxy server to use to connect to the targets.
+	ProxyURL *string `json:"proxyUrl,omitempty" tf:"proxy_url,omitempty"`
 }
 
-type Oauth2Parameters struct {
+type Oauth2ProxyConfigParameters struct {
 
-	// (String) Client ID to use when authenticating.
-	// Client ID to use when authenticating.
+	// separated list of addresses that should not use a proxy.
+	// Comma-separated list of addresses that should not use a proxy.
 	// +kubebuilder:validation:Optional
-	ClientID *string `json:"clientId" tf:"client_id,omitempty"`
+	NoProxy *string `json:"noProxy,omitempty" tf:"no_proxy,omitempty"`
 
-	// (String, Sensitive) Client secret to use when authenticating.
-	// Client secret to use when authenticating.
-	// +kubebuilder:validation:Optional
-	ClientSecretSecretRef v2.LocalSecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
-
-	// (Map of String) Optional parameters to append to the access token request.
-	// Optional parameters to append to the access token request.
+	// (Map of String) Optional headers to send to proxies during CONNECT requests.
+	// Optional headers to send to proxies during CONNECT requests.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
-	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
+	ProxyConnectHeader map[string]*string `json:"proxyConnectHeader,omitempty" tf:"proxy_connect_header,omitempty"`
 
-	// (Block Set, Max: 1) Optional proxy configuration for OAuth2 requests. (see below for nested schema)
-	// Optional proxy configuration for OAuth2 requests.
+	// (Boolean) Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to false.
+	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to `false`.
 	// +kubebuilder:validation:Optional
-	ProxyConfig []ProxyConfigParameters `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
+	ProxyFromEnvironment *bool `json:"proxyFromEnvironment,omitempty" tf:"proxy_from_environment,omitempty"`
 
-	// (List of String) Optional scopes to request when obtaining an access token.
-	// Optional scopes to request when obtaining an access token.
+	// (String) HTTP proxy server to use to connect to the targets.
+	// HTTP proxy server to use to connect to the targets.
 	// +kubebuilder:validation:Optional
-	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
-
-	// (Map of String, Sensitive) Allows configuring TLS for the webhook notifier.
-	// Optional TLS configuration options for OAuth2 requests.
-	// +kubebuilder:validation:Optional
-	TLSConfig []TLSConfigParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
-
-	// (String) URL for the access token endpoint.
-	// URL for the access token endpoint.
-	// +kubebuilder:validation:Optional
-	TokenURL *string `json:"tokenUrl" tf:"token_url,omitempty"`
+	ProxyURL *string `json:"proxyUrl,omitempty" tf:"proxy_url,omitempty"`
 }
 
 type OncallInitParameters struct {
@@ -1587,7 +1634,7 @@ type OpsgenieInitParameters struct {
 
 	// (Block List) Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+. (see below for nested schema)
 	// Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+.
-	Responders []RespondersInitParameters `json:"responders,omitempty" tf:"responders,omitempty"`
+	Responders []OpsgenieRespondersInitParameters `json:"responders,omitempty" tf:"responders,omitempty"`
 
 	// (String) Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are tags, details, both, or empty to use the default behavior of Tags.
 	// Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are `tags`, `details`, `both`, or empty to use the default behavior of Tags.
@@ -1624,7 +1671,7 @@ type OpsgenieObservation struct {
 
 	// (Block List) Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+. (see below for nested schema)
 	// Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+.
-	Responders []RespondersObservation `json:"responders,omitempty" tf:"responders,omitempty"`
+	Responders []OpsgenieRespondersObservation `json:"responders,omitempty" tf:"responders,omitempty"`
 
 	// (String) Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are tags, details, both, or empty to use the default behavior of Tags.
 	// Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are `tags`, `details`, `both`, or empty to use the default behavior of Tags.
@@ -1674,7 +1721,7 @@ type OpsgenieParameters struct {
 	// (Block List) Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+. (see below for nested schema)
 	// Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+.
 	// +kubebuilder:validation:Optional
-	Responders []RespondersParameters `json:"responders,omitempty" tf:"responders,omitempty"`
+	Responders []OpsgenieRespondersParameters `json:"responders,omitempty" tf:"responders,omitempty"`
 
 	// (String) Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are tags, details, both, or empty to use the default behavior of Tags.
 	// Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are `tags`, `details`, `both`, or empty to use the default behavior of Tags.
@@ -1690,6 +1737,67 @@ type OpsgenieParameters struct {
 	// Allows customization of the OpsGenie API URL.
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
+}
+
+type OpsgenieRespondersInitParameters struct {
+
+	// (String) The ID of this resource.
+	// ID of the responder. Must be specified if name and username are empty.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (String) The name of the contact point.
+	// Name of the responder. Must be specified if username and id are empty.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (String) Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
+	// Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// (String) The user name to use when making a call to the Kafka REST Proxy
+	// User name of the responder. Must be specified if name and id are empty.
+	Username *string `json:"username,omitempty" tf:"username,omitempty"`
+}
+
+type OpsgenieRespondersObservation struct {
+
+	// (String) The ID of this resource.
+	// ID of the responder. Must be specified if name and username are empty.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (String) The name of the contact point.
+	// Name of the responder. Must be specified if username and id are empty.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (String) Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
+	// Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// (String) The user name to use when making a call to the Kafka REST Proxy
+	// User name of the responder. Must be specified if name and id are empty.
+	Username *string `json:"username,omitempty" tf:"username,omitempty"`
+}
+
+type OpsgenieRespondersParameters struct {
+
+	// (String) The ID of this resource.
+	// ID of the responder. Must be specified if name and username are empty.
+	// +kubebuilder:validation:Optional
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// (String) The name of the contact point.
+	// Name of the responder. Must be specified if username and id are empty.
+	// +kubebuilder:validation:Optional
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (String) Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
+	// Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
+
+	// (String) The user name to use when making a call to the Kafka REST Proxy
+	// User name of the responder. Must be specified if name and id are empty.
+	// +kubebuilder:validation:Optional
+	Username *string `json:"username,omitempty" tf:"username,omitempty"`
 }
 
 type PagerdutyInitParameters struct {
@@ -1865,108 +1973,6 @@ type PagerdutyParameters struct {
 	// The URL to send API requests to
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
-}
-
-type PayloadInitParameters struct {
-
-	// (String) Custom payload template.
-	// Custom payload template.
-	Template *string `json:"template,omitempty" tf:"template,omitempty"`
-
-	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
-	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
-	// +mapType=granular
-	Vars map[string]*string `json:"vars,omitempty" tf:"vars,omitempty"`
-}
-
-type PayloadObservation struct {
-
-	// (String) Custom payload template.
-	// Custom payload template.
-	Template *string `json:"template,omitempty" tf:"template,omitempty"`
-
-	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
-	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
-	// +mapType=granular
-	Vars map[string]*string `json:"vars,omitempty" tf:"vars,omitempty"`
-}
-
-type PayloadParameters struct {
-
-	// (String) Custom payload template.
-	// Custom payload template.
-	// +kubebuilder:validation:Optional
-	Template *string `json:"template" tf:"template,omitempty"`
-
-	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
-	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
-	// +kubebuilder:validation:Optional
-	// +mapType=granular
-	Vars map[string]*string `json:"vars,omitempty" tf:"vars,omitempty"`
-}
-
-type ProxyConfigInitParameters struct {
-
-	// separated list of addresses that should not use a proxy.
-	// Comma-separated list of addresses that should not use a proxy.
-	NoProxy *string `json:"noProxy,omitempty" tf:"no_proxy,omitempty"`
-
-	// (Map of String) Optional headers to send to proxies during CONNECT requests.
-	// Optional headers to send to proxies during CONNECT requests.
-	// +mapType=granular
-	ProxyConnectHeader map[string]*string `json:"proxyConnectHeader,omitempty" tf:"proxy_connect_header,omitempty"`
-
-	// (Boolean) Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to false.
-	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to `false`.
-	ProxyFromEnvironment *bool `json:"proxyFromEnvironment,omitempty" tf:"proxy_from_environment,omitempty"`
-
-	// (String) HTTP proxy server to use to connect to the targets.
-	// HTTP proxy server to use to connect to the targets.
-	ProxyURL *string `json:"proxyUrl,omitempty" tf:"proxy_url,omitempty"`
-}
-
-type ProxyConfigObservation struct {
-
-	// separated list of addresses that should not use a proxy.
-	// Comma-separated list of addresses that should not use a proxy.
-	NoProxy *string `json:"noProxy,omitempty" tf:"no_proxy,omitempty"`
-
-	// (Map of String) Optional headers to send to proxies during CONNECT requests.
-	// Optional headers to send to proxies during CONNECT requests.
-	// +mapType=granular
-	ProxyConnectHeader map[string]*string `json:"proxyConnectHeader,omitempty" tf:"proxy_connect_header,omitempty"`
-
-	// (Boolean) Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to false.
-	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to `false`.
-	ProxyFromEnvironment *bool `json:"proxyFromEnvironment,omitempty" tf:"proxy_from_environment,omitempty"`
-
-	// (String) HTTP proxy server to use to connect to the targets.
-	// HTTP proxy server to use to connect to the targets.
-	ProxyURL *string `json:"proxyUrl,omitempty" tf:"proxy_url,omitempty"`
-}
-
-type ProxyConfigParameters struct {
-
-	// separated list of addresses that should not use a proxy.
-	// Comma-separated list of addresses that should not use a proxy.
-	// +kubebuilder:validation:Optional
-	NoProxy *string `json:"noProxy,omitempty" tf:"no_proxy,omitempty"`
-
-	// (Map of String) Optional headers to send to proxies during CONNECT requests.
-	// Optional headers to send to proxies during CONNECT requests.
-	// +kubebuilder:validation:Optional
-	// +mapType=granular
-	ProxyConnectHeader map[string]*string `json:"proxyConnectHeader,omitempty" tf:"proxy_connect_header,omitempty"`
-
-	// (Boolean) Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to false.
-	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies. Defaults to `false`.
-	// +kubebuilder:validation:Optional
-	ProxyFromEnvironment *bool `json:"proxyFromEnvironment,omitempty" tf:"proxy_from_environment,omitempty"`
-
-	// (String) HTTP proxy server to use to connect to the targets.
-	// HTTP proxy server to use to connect to the targets.
-	// +kubebuilder:validation:Optional
-	ProxyURL *string `json:"proxyUrl,omitempty" tf:"proxy_url,omitempty"`
 }
 
 type PushoverInitParameters struct {
@@ -2148,67 +2154,6 @@ type PushoverParameters struct {
 	// The Pushover user key.
 	// +kubebuilder:validation:Optional
 	UserKeySecretRef v2.LocalSecretKeySelector `json:"userKeySecretRef" tf:"-"`
-}
-
-type RespondersInitParameters struct {
-
-	// (String) The ID of this resource.
-	// ID of the responder. Must be specified if name and username are empty.
-	ID *string `json:"id,omitempty" tf:"id,omitempty"`
-
-	// (String) The name of the contact point.
-	// Name of the responder. Must be specified if username and id are empty.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (String) Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
-	// Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
-	Type *string `json:"type,omitempty" tf:"type,omitempty"`
-
-	// (String) The user name to use when making a call to the Kafka REST Proxy
-	// User name of the responder. Must be specified if name and id are empty.
-	Username *string `json:"username,omitempty" tf:"username,omitempty"`
-}
-
-type RespondersObservation struct {
-
-	// (String) The ID of this resource.
-	// ID of the responder. Must be specified if name and username are empty.
-	ID *string `json:"id,omitempty" tf:"id,omitempty"`
-
-	// (String) The name of the contact point.
-	// Name of the responder. Must be specified if username and id are empty.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (String) Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
-	// Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
-	Type *string `json:"type,omitempty" tf:"type,omitempty"`
-
-	// (String) The user name to use when making a call to the Kafka REST Proxy
-	// User name of the responder. Must be specified if name and id are empty.
-	Username *string `json:"username,omitempty" tf:"username,omitempty"`
-}
-
-type RespondersParameters struct {
-
-	// (String) The ID of this resource.
-	// ID of the responder. Must be specified if name and username are empty.
-	// +kubebuilder:validation:Optional
-	ID *string `json:"id,omitempty" tf:"id,omitempty"`
-
-	// (String) The name of the contact point.
-	// Name of the responder. Must be specified if username and id are empty.
-	// +kubebuilder:validation:Optional
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (String) Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
-	// Type of the responder. Supported: team, teams, user, escalation, schedule or a template that is expanded to one of these values.
-	// +kubebuilder:validation:Optional
-	Type *string `json:"type" tf:"type,omitempty"`
-
-	// (String) The user name to use when making a call to the Kafka REST Proxy
-	// User name of the responder. Must be specified if name and id are empty.
-	// +kubebuilder:validation:Optional
-	Username *string `json:"username,omitempty" tf:"username,omitempty"`
 }
 
 type SensugoInitParameters struct {
@@ -2659,55 +2604,6 @@ type SnsParameters struct {
 	// The Amazon SNS topic to send notifications to.
 	// +kubebuilder:validation:Optional
 	Topic *string `json:"topic" tf:"topic,omitempty"`
-}
-
-type TLSConfigInitParameters struct {
-
-	// (String, Sensitive) Certificate in PEM format to use when verifying the server's certificate chain.
-	// Certificate in PEM format to use when verifying the server's certificate chain.
-	CACertificateSecretRef *v2.LocalSecretKeySelector `json:"caCertificateSecretRef,omitempty" tf:"-"`
-
-	// (String, Sensitive) Client certificate in PEM format to use when connecting to the server.
-	// Client certificate in PEM format to use when connecting to the server.
-	ClientCertificateSecretRef *v2.LocalSecretKeySelector `json:"clientCertificateSecretRef,omitempty" tf:"-"`
-
-	// (String, Sensitive) Client key in PEM format to use when connecting to the server.
-	// Client key in PEM format to use when connecting to the server.
-	ClientKeySecretRef *v2.LocalSecretKeySelector `json:"clientKeySecretRef,omitempty" tf:"-"`
-
-	// (Boolean) Do not verify the server's certificate chain and host name. Defaults to false.
-	// Do not verify the server's certificate chain and host name. Defaults to `false`.
-	InsecureSkipVerify *bool `json:"insecureSkipVerify,omitempty" tf:"insecure_skip_verify,omitempty"`
-}
-
-type TLSConfigObservation struct {
-
-	// (Boolean) Do not verify the server's certificate chain and host name. Defaults to false.
-	// Do not verify the server's certificate chain and host name. Defaults to `false`.
-	InsecureSkipVerify *bool `json:"insecureSkipVerify,omitempty" tf:"insecure_skip_verify,omitempty"`
-}
-
-type TLSConfigParameters struct {
-
-	// (String, Sensitive) Certificate in PEM format to use when verifying the server's certificate chain.
-	// Certificate in PEM format to use when verifying the server's certificate chain.
-	// +kubebuilder:validation:Optional
-	CACertificateSecretRef *v2.LocalSecretKeySelector `json:"caCertificateSecretRef,omitempty" tf:"-"`
-
-	// (String, Sensitive) Client certificate in PEM format to use when connecting to the server.
-	// Client certificate in PEM format to use when connecting to the server.
-	// +kubebuilder:validation:Optional
-	ClientCertificateSecretRef *v2.LocalSecretKeySelector `json:"clientCertificateSecretRef,omitempty" tf:"-"`
-
-	// (String, Sensitive) Client key in PEM format to use when connecting to the server.
-	// Client key in PEM format to use when connecting to the server.
-	// +kubebuilder:validation:Optional
-	ClientKeySecretRef *v2.LocalSecretKeySelector `json:"clientKeySecretRef,omitempty" tf:"-"`
-
-	// (Boolean) Do not verify the server's certificate chain and host name. Defaults to false.
-	// Do not verify the server's certificate chain and host name. Defaults to `false`.
-	// +kubebuilder:validation:Optional
-	InsecureSkipVerify *bool `json:"insecureSkipVerify,omitempty" tf:"insecure_skip_verify,omitempty"`
 }
 
 type TeamsInitParameters struct {
@@ -3180,6 +3076,72 @@ type WebexParameters struct {
 	TokenSecretRef v2.LocalSecretKeySelector `json:"tokenSecretRef" tf:"-"`
 }
 
+type WebhookHMACConfigInitParameters struct {
+
+	// Grafana-Alerting-Signature.
+	// The header in which the HMAC signature will be included. Defaults to `X-Grafana-Alerting-Signature`.
+	Header *string `json:"header,omitempty" tf:"header,omitempty"`
+
+	// (String, Sensitive) The secret key used to generate the HMAC signature.
+	// The secret key used to generate the HMAC signature.
+	SecretSecretRef v2.LocalSecretKeySelector `json:"secretSecretRef" tf:"-"`
+
+	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	TimestampHeader *string `json:"timestampHeader,omitempty" tf:"timestamp_header,omitempty"`
+}
+
+type WebhookHMACConfigObservation struct {
+
+	// Grafana-Alerting-Signature.
+	// The header in which the HMAC signature will be included. Defaults to `X-Grafana-Alerting-Signature`.
+	Header *string `json:"header,omitempty" tf:"header,omitempty"`
+
+	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	TimestampHeader *string `json:"timestampHeader,omitempty" tf:"timestamp_header,omitempty"`
+}
+
+type WebhookHMACConfigParameters struct {
+
+	// Grafana-Alerting-Signature.
+	// The header in which the HMAC signature will be included. Defaults to `X-Grafana-Alerting-Signature`.
+	// +kubebuilder:validation:Optional
+	Header *string `json:"header,omitempty" tf:"header,omitempty"`
+
+	// (String, Sensitive) The secret key used to generate the HMAC signature.
+	// The secret key used to generate the HMAC signature.
+	// +kubebuilder:validation:Optional
+	SecretSecretRef v2.LocalSecretKeySelector `json:"secretSecretRef" tf:"-"`
+
+	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	// +kubebuilder:validation:Optional
+	TimestampHeader *string `json:"timestampHeader,omitempty" tf:"timestamp_header,omitempty"`
+}
+
+type WebhookHTTPConfigInitParameters struct {
+
+	// (Block Set, Max: 1) OAuth2 configuration options. (see below for nested schema)
+	// OAuth2 configuration options.
+	Oauth2 []HTTPConfigOauth2InitParameters `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
+}
+
+type WebhookHTTPConfigObservation struct {
+
+	// (Block Set, Max: 1) OAuth2 configuration options. (see below for nested schema)
+	// OAuth2 configuration options.
+	Oauth2 []HTTPConfigOauth2Observation `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
+}
+
+type WebhookHTTPConfigParameters struct {
+
+	// (Block Set, Max: 1) OAuth2 configuration options. (see below for nested schema)
+	// OAuth2 configuration options.
+	// +kubebuilder:validation:Optional
+	Oauth2 []HTTPConfigOauth2Parameters `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
+}
+
 type WebhookInitParameters struct {
 
 	// attaches an auth header with this value. Do not use in conjunction with basic auth parameters.
@@ -3204,11 +3166,11 @@ type WebhookInitParameters struct {
 
 	// (Block Set, Max: 1) HMAC signature configuration options. (see below for nested schema)
 	// HMAC signature configuration options.
-	HMACConfig []HMACConfigInitParameters `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
+	HMACConfig []WebhookHMACConfigInitParameters `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
 
 	// (Block Set, Max: 1) Common HTTP client options. (see below for nested schema)
 	// Common HTTP client options.
-	HTTPConfig []HTTPConfigInitParameters `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
+	HTTPConfig []WebhookHTTPConfigInitParameters `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
 
 	// (String) The HTTP method to use in the request. Defaults to POST.
 	// The HTTP method to use in the request. Defaults to `POST`.
@@ -3229,7 +3191,7 @@ type WebhookInitParameters struct {
 
 	// (Block Set, Max: 1) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
 	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
-	Payload []PayloadInitParameters `json:"payload,omitempty" tf:"payload,omitempty"`
+	Payload []WebhookPayloadInitParameters `json:"payload,omitempty" tf:"payload,omitempty"`
 
 	Settings map[string]*string `json:"settingsSecretRef,omitempty" tf:"-"`
 
@@ -3260,11 +3222,11 @@ type WebhookObservation struct {
 
 	// (Block Set, Max: 1) HMAC signature configuration options. (see below for nested schema)
 	// HMAC signature configuration options.
-	HMACConfig []HMACConfigObservation `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
+	HMACConfig []WebhookHMACConfigObservation `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
 
 	// (Block Set, Max: 1) Common HTTP client options. (see below for nested schema)
 	// Common HTTP client options.
-	HTTPConfig []HTTPConfigObservation `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
+	HTTPConfig []WebhookHTTPConfigObservation `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
 
 	// (String) The HTTP method to use in the request. Defaults to POST.
 	// The HTTP method to use in the request. Defaults to `POST`.
@@ -3285,7 +3247,7 @@ type WebhookObservation struct {
 
 	// (Block Set, Max: 1) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
 	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
-	Payload []PayloadObservation `json:"payload,omitempty" tf:"payload,omitempty"`
+	Payload []WebhookPayloadObservation `json:"payload,omitempty" tf:"payload,omitempty"`
 
 	// (String) The templated title of the message.
 	// Templated title of the message.
@@ -3330,12 +3292,12 @@ type WebhookParameters struct {
 	// (Block Set, Max: 1) HMAC signature configuration options. (see below for nested schema)
 	// HMAC signature configuration options.
 	// +kubebuilder:validation:Optional
-	HMACConfig []HMACConfigParameters `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
+	HMACConfig []WebhookHMACConfigParameters `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
 
 	// (Block Set, Max: 1) Common HTTP client options. (see below for nested schema)
 	// Common HTTP client options.
 	// +kubebuilder:validation:Optional
-	HTTPConfig []HTTPConfigParameters `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
+	HTTPConfig []WebhookHTTPConfigParameters `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
 
 	// (String) The HTTP method to use in the request. Defaults to POST.
 	// The HTTP method to use in the request. Defaults to `POST`.
@@ -3361,7 +3323,7 @@ type WebhookParameters struct {
 	// (Block Set, Max: 1) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
 	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
 	// +kubebuilder:validation:Optional
-	Payload []PayloadParameters `json:"payload,omitempty" tf:"payload,omitempty"`
+	Payload []WebhookPayloadParameters `json:"payload,omitempty" tf:"payload,omitempty"`
 
 	// (Map of String, Sensitive) Additional custom properties to attach to the notifier. Defaults to map[].
 	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
@@ -3382,6 +3344,44 @@ type WebhookParameters struct {
 	// The URL to send webhook requests to.
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url" tf:"url,omitempty"`
+}
+
+type WebhookPayloadInitParameters struct {
+
+	// (String) Custom payload template.
+	// Custom payload template.
+	Template *string `json:"template,omitempty" tf:"template,omitempty"`
+
+	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
+	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+	// +mapType=granular
+	Vars map[string]*string `json:"vars,omitempty" tf:"vars,omitempty"`
+}
+
+type WebhookPayloadObservation struct {
+
+	// (String) Custom payload template.
+	// Custom payload template.
+	Template *string `json:"template,omitempty" tf:"template,omitempty"`
+
+	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
+	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+	// +mapType=granular
+	Vars map[string]*string `json:"vars,omitempty" tf:"vars,omitempty"`
+}
+
+type WebhookPayloadParameters struct {
+
+	// (String) Custom payload template.
+	// Custom payload template.
+	// +kubebuilder:validation:Optional
+	Template *string `json:"template" tf:"template,omitempty"`
+
+	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
+	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	Vars map[string]*string `json:"vars,omitempty" tf:"vars,omitempty"`
 }
 
 type WecomInitParameters struct {
@@ -3540,7 +3540,7 @@ type ContactPointStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// ContactPoint is the Schema for the ContactPoints API. Manages Grafana Alerting contact points. Official documentation https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points This resource requires Grafana 9.1.0 or later.
+// ContactPoint is the Schema for the ContactPoints API. Manages Grafana Alerting contact points. ~> Deprecated: use grafana_apps_notifications_receiver_v1beta1 instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points This resource requires Grafana 9.1.0 or later.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

@@ -1,5 +1,5 @@
 {
-  "description": "TimeintervalV1Beta1 is the Schema for the TimeintervalV1Beta1s API. Manages Grafana Time Intervals. Requires Grafana 13.4.0-41840432882 or later, which accepts a time interval UID set by the client. Grafana 13.3.0 rejects the create call with HTTP 400 - object's metadata.name should be empty.",
+  "description": "TimeintervalV1Beta1 is the Schema for the TimeintervalV1Beta1s API. Manages Grafana Alerting time intervals, which define when notifications are muted or active. Requires Grafana 13.4.0 or later. This resource replaces grafana_mute_timing, which uses the deprecated legacy provisioning API scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/alerting/configure-notifications/mute-timings/",
   "properties": {
     "apiVersion": {
       "description": "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
@@ -41,7 +41,7 @@
                   "type": "number"
                 },
                 "uid": {
-                  "description": "(String) The unique identifier of the resource.\nThe unique identifier of the resource.",
+                  "description": "to the existing UID.\nThe unique identifier of the resource.",
                   "type": "string"
                 }
               },
@@ -66,8 +66,12 @@
               "additionalProperties": false,
               "description": "(Block, Optional) The spec of the resource. (see below for nested schema)\nThe spec of the resource.",
               "properties": {
+                "disableProvenance": {
+                  "description": "under spec.\nSet to `true` to allow editing this resource from other sources (UI, API).",
+                  "type": "boolean"
+                },
                 "name": {
-                  "description": "(String) The name of the time interval.\nThe name of the time interval.",
+                  "description": ", spec.time_intervals and spec.disable_provenance match the existing time interval.\nThe name of the time interval.",
                   "type": "string"
                 },
                 "timeIntervals": {
@@ -94,7 +98,7 @@
                         "type": "array"
                       },
                       "times": {
-                        "description": "(List of Object) Ranges of time within a day. (see below for nested schema)\nRanges of time within a day.",
+                        "description": "block, with start and end, to an entry in the times list, with start_time and end_time.\nRanges of time within a day.",
                         "items": {
                           "additionalProperties": false,
                           "properties": {
@@ -153,7 +157,7 @@
                   "type": "number"
                 },
                 "uid": {
-                  "description": "(String) The unique identifier of the resource.\nThe unique identifier of the resource.",
+                  "description": "to the existing UID.\nThe unique identifier of the resource.",
                   "type": "string"
                 }
               },
@@ -178,8 +182,12 @@
               "additionalProperties": false,
               "description": "(Block, Optional) The spec of the resource. (see below for nested schema)\nThe spec of the resource.",
               "properties": {
+                "disableProvenance": {
+                  "description": "under spec.\nSet to `true` to allow editing this resource from other sources (UI, API).",
+                  "type": "boolean"
+                },
                 "name": {
-                  "description": "(String) The name of the time interval.\nThe name of the time interval.",
+                  "description": ", spec.time_intervals and spec.disable_provenance match the existing time interval.\nThe name of the time interval.",
                   "type": "string"
                 },
                 "timeIntervals": {
@@ -206,7 +214,7 @@
                         "type": "array"
                       },
                       "times": {
-                        "description": "(List of Object) Ranges of time within a day. (see below for nested schema)\nRanges of time within a day.",
+                        "description": "block, with start and end, to an entry in the times list, with start_time and end_time.\nRanges of time within a day.",
                         "items": {
                           "additionalProperties": false,
                           "properties": {
@@ -365,7 +373,7 @@
                   "type": "number"
                 },
                 "uid": {
-                  "description": "(String) The unique identifier of the resource.\nThe unique identifier of the resource.",
+                  "description": "to the existing UID.\nThe unique identifier of the resource.",
                   "type": "string"
                 },
                 "url": {
@@ -402,8 +410,12 @@
               "additionalProperties": false,
               "description": "(Block, Optional) The spec of the resource. (see below for nested schema)\nThe spec of the resource.",
               "properties": {
+                "disableProvenance": {
+                  "description": "under spec.\nSet to `true` to allow editing this resource from other sources (UI, API).",
+                  "type": "boolean"
+                },
                 "name": {
-                  "description": "(String) The name of the time interval.\nThe name of the time interval.",
+                  "description": ", spec.time_intervals and spec.disable_provenance match the existing time interval.\nThe name of the time interval.",
                   "type": "string"
                 },
                 "timeIntervals": {
@@ -430,7 +442,7 @@
                         "type": "array"
                       },
                       "times": {
-                        "description": "(List of Object) Ranges of time within a day. (see below for nested schema)\nRanges of time within a day.",
+                        "description": "block, with start and end, to an entry in the times list, with start_time and end_time.\nRanges of time within a day.",
                         "items": {
                           "additionalProperties": false,
                           "properties": {

@@ -1,0 +1,19 @@
+apiVersion: alerting.grafana.m.crossplane.io/v1alpha1
+kind: TemplategroupV1Beta1
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alerting/v1alpha1/templategroupv1beta1
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    metadata:
+      uid: my-templates
+    spec:
+      content: |
+        {{ define "my_alert_summary" }}
+        {{ .CommonLabels.alertname }}: {{ len .Alerts.Firing }} firing, {{ len .Alerts.Resolved }} resolved
+        {{ end }}
+      title: My Templates

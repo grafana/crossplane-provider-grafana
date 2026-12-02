@@ -27,7 +27,7 @@ type TimeIntervalsInitParameters struct {
 	// Months of the year (e.g. january, february).
 	Months []*string `json:"months,omitempty" tf:"months,omitempty"`
 
-	// (List of Object) Ranges of time within a day. (see below for nested schema)
+	// block, with start and end, to an entry in the times list, with start_time and end_time.
 	// Ranges of time within a day.
 	Times []TimesInitParameters `json:"times,omitempty" tf:"times,omitempty"`
 
@@ -54,7 +54,7 @@ type TimeIntervalsObservation struct {
 	// Months of the year (e.g. january, february).
 	Months []*string `json:"months,omitempty" tf:"months,omitempty"`
 
-	// (List of Object) Ranges of time within a day. (see below for nested schema)
+	// block, with start and end, to an entry in the times list, with start_time and end_time.
 	// Ranges of time within a day.
 	Times []TimesObservation `json:"times,omitempty" tf:"times,omitempty"`
 
@@ -84,7 +84,7 @@ type TimeIntervalsParameters struct {
 	// +kubebuilder:validation:Optional
 	Months []*string `json:"months,omitempty" tf:"months,omitempty"`
 
-	// (List of Object) Ranges of time within a day. (see below for nested schema)
+	// block, with start and end, to an entry in the times list, with start_time and end_time.
 	// Ranges of time within a day.
 	// +kubebuilder:validation:Optional
 	Times []TimesParameters `json:"times,omitempty" tf:"times,omitempty"`
@@ -125,7 +125,7 @@ type TimeintervalV1Beta1MetadataInitParameters struct {
 	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
 	OrgID *float64 `json:"orgId,omitempty" tf:"org_id,omitempty"`
 
-	// (String) The unique identifier of the resource.
+	// to the existing UID.
 	// The unique identifier of the resource.
 	UID *string `json:"uid,omitempty" tf:"uid,omitempty"`
 }
@@ -145,7 +145,7 @@ type TimeintervalV1Beta1MetadataObservation struct {
 	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
 	OrgID *float64 `json:"orgId,omitempty" tf:"org_id,omitempty"`
 
-	// (String) The unique identifier of the resource.
+	// to the existing UID.
 	// The unique identifier of the resource.
 	UID *string `json:"uid,omitempty" tf:"uid,omitempty"`
 
@@ -174,7 +174,7 @@ type TimeintervalV1Beta1MetadataParameters struct {
 	// +kubebuilder:validation:Optional
 	OrgID *float64 `json:"orgId,omitempty" tf:"org_id,omitempty"`
 
-	// (String) The unique identifier of the resource.
+	// to the existing UID.
 	// The unique identifier of the resource.
 	// +kubebuilder:validation:Optional
 	UID *string `json:"uid" tf:"uid,omitempty"`
@@ -250,7 +250,11 @@ type TimeintervalV1Beta1Parameters struct {
 
 type TimeintervalV1Beta1SpecInitParameters struct {
 
-	// (String) The name of the time interval.
+	// under spec.
+	// Set to `true` to allow editing this resource from other sources (UI, API).
+	DisableProvenance *bool `json:"disableProvenance,omitempty" tf:"disable_provenance,omitempty"`
+
+	// , spec.time_intervals and spec.disable_provenance match the existing time interval.
 	// The name of the time interval.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -261,7 +265,11 @@ type TimeintervalV1Beta1SpecInitParameters struct {
 
 type TimeintervalV1Beta1SpecObservation struct {
 
-	// (String) The name of the time interval.
+	// under spec.
+	// Set to `true` to allow editing this resource from other sources (UI, API).
+	DisableProvenance *bool `json:"disableProvenance,omitempty" tf:"disable_provenance,omitempty"`
+
+	// , spec.time_intervals and spec.disable_provenance match the existing time interval.
 	// The name of the time interval.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -272,7 +280,12 @@ type TimeintervalV1Beta1SpecObservation struct {
 
 type TimeintervalV1Beta1SpecParameters struct {
 
-	// (String) The name of the time interval.
+	// under spec.
+	// Set to `true` to allow editing this resource from other sources (UI, API).
+	// +kubebuilder:validation:Optional
+	DisableProvenance *bool `json:"disableProvenance,omitempty" tf:"disable_provenance,omitempty"`
+
+	// , spec.time_intervals and spec.disable_provenance match the existing time interval.
 	// The name of the time interval.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
@@ -339,7 +352,7 @@ type TimeintervalV1Beta1Status struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// TimeintervalV1Beta1 is the Schema for the TimeintervalV1Beta1s API. Manages Grafana Time Intervals. Requires Grafana 13.4.0-41840432882 or later, which accepts a time interval UID set by the client. Grafana 13.3.0 rejects the create call with HTTP 400 - object's metadata.name should be empty.
+// TimeintervalV1Beta1 is the Schema for the TimeintervalV1Beta1s API. Manages Grafana Alerting time intervals, which define when notifications are muted or active. Requires Grafana 13.4.0 or later. This resource replaces grafana_mute_timing, which uses the deprecated legacy provisioning API scheduled for removal in Grafana 14. Official documentation https://grafana.com/docs/grafana/latest/alerting/configure-notifications/mute-timings/
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

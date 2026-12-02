@@ -416,8 +416,8 @@ spec:
                     type: object
                   notifyToTeamMembers:
                     description: |-
-                      (String) The ID of a Team for a notify_team_members type step.
-                      The ID of a Team for a notify_team_members type step.
+                      (String) The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+                      The ID of a Team for a notify_team_members or pause_until_team_hours type step.
                     type: string
                   numAlertsInWindow:
                     description: |-
@@ -687,8 +687,8 @@ spec:
                     type: object
                   type:
                     description: |-
-                      (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
-                      The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
+                      (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+                      The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
                     type: string
                 type: object
               initProvider:
@@ -1046,8 +1046,8 @@ spec:
                     type: object
                   notifyToTeamMembers:
                     description: |-
-                      (String) The ID of a Team for a notify_team_members type step.
-                      The ID of a Team for a notify_team_members type step.
+                      (String) The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+                      The ID of a Team for a notify_team_members or pause_until_team_hours type step.
                     type: string
                   numAlertsInWindow:
                     description: |-
@@ -1317,8 +1317,8 @@ spec:
                     type: object
                   type:
                     description: |-
-                      (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
-                      The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
+                      (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+                      The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
                     type: string
                 type: object
               managementPolicies:
@@ -1466,8 +1466,8 @@ spec:
                     type: string
                   notifyToTeamMembers:
                     description: |-
-                      (String) The ID of a Team for a notify_team_members type step.
-                      The ID of a Team for a notify_team_members type step.
+                      (String) The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+                      The ID of a Team for a notify_team_members or pause_until_team_hours type step.
                     type: string
                   numAlertsInWindow:
                     description: |-
@@ -1507,8 +1507,8 @@ spec:
                     type: string
                   type:
                     description: |-
-                      (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
-                      The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident
+                      (String) The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+                      The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
                     type: string
                 type: object
               conditions:

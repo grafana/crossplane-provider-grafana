@@ -13,6 +13,35 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type LabelsInitParameters struct {
+
+	// (String)
+	Key *string `json:"key,omitempty" tf:"key"`
+
+	// (String)
+	Value *string `json:"value,omitempty" tf:"value"`
+}
+
+type LabelsObservation struct {
+
+	// (String)
+	Key *string `json:"key,omitempty" tf:"key,omitempty"`
+
+	// (String)
+	Value *string `json:"value,omitempty" tf:"value,omitempty"`
+}
+
+type LabelsParameters struct {
+
+	// (String)
+	// +kubebuilder:validation:Optional
+	Key *string `json:"key,omitempty" tf:"key"`
+
+	// (String)
+	// +kubebuilder:validation:Optional
+	Value *string `json:"value,omitempty" tf:"value"`
+}
+
 type ScheduleInitParameters struct {
 
 	// (Boolean) Enable overrides via web UI (it will ignore ical_url_overrides).
@@ -26,6 +55,10 @@ type ScheduleInitParameters struct {
 	// (String) The URL of the external calendar iCal file.
 	// The URL of the external calendar iCal file.
 	IcalURLPrimary *string `json:"icalUrlPrimary,omitempty" tf:"ical_url_primary,omitempty"`
+
+	// (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	Labels []LabelsInitParameters `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (String) The schedule's name.
 	// The schedule's name.
@@ -93,6 +126,10 @@ type ScheduleObservation struct {
 	// The URL of the external calendar iCal file.
 	IcalURLPrimary *string `json:"icalUrlPrimary,omitempty" tf:"ical_url_primary,omitempty"`
 
+	// (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	Labels []LabelsObservation `json:"labels,omitempty" tf:"labels,omitempty"`
+
 	// (String) The schedule's name.
 	// The schedule's name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -135,6 +172,11 @@ type ScheduleParameters struct {
 	// The URL of the external calendar iCal file.
 	// +kubebuilder:validation:Optional
 	IcalURLPrimary *string `json:"icalUrlPrimary,omitempty" tf:"ical_url_primary,omitempty"`
+
+	// (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	// +kubebuilder:validation:Optional
+	Labels []LabelsParameters `json:"labels,omitempty" tf:"labels,omitempty"`
 
 	// (String) The schedule's name.
 	// The schedule's name.

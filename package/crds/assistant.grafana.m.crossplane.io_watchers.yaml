@@ -1,0 +1,600 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.0
+  name: watchers.assistant.grafana.m.crossplane.io
+spec:
+  group: assistant.grafana.m.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - grafana
+    kind: Watcher
+    listKind: WatcherList
+    plural: watchers
+    singular: watcher
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: 'Watcher is the Schema for the Watchers API. Manages operator
+          configuration for a Grafana Assistant Watcher. Assistant owns generated
+          checks, calibration guidance and learned state. Use grafana_assistant_watcher_calibration
+          to perform unattended setup and explicitly opt into activation. Changes
+          to the monitoring goal or data-source scope replace the Watcher; metadata
+          and delivery updates preserve it. Watchers require the Grafana Assistant
+          app and credentials with access to the monitored data sources. Team assignment
+          is not managed: service accounts cannot belong to Grafana teams. Enabled
+          investigations require explicit team_names for human access.'
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: WatcherSpec defines the desired state of Watcher
+            properties:
+              forProvider:
+                properties:
+                  actions:
+                    description: |-
+                      (Block, Optional) What the watcher does after a run that raises concern. (see below for nested schema)
+                      What the watcher does after a run that raises concern.
+                    properties:
+                      investigation:
+                        description: |-
+                          (Block, Optional) Assistant Investigation launched when the watcher escalates a critical finding. (see below for nested schema)
+                          Assistant Investigation launched when the watcher escalates a critical finding.
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether the watcher may launch an investigation.
+                              Whether the watcher may launch an investigation.
+                            type: boolean
+                          teamNames:
+                            description: |-
+                              account-created investigations are accessible to people. This does not assign the Watcher to a team.
+                              Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                      slack:
+                        description: |-
+                          time manual step in Assistant settings. (see below for nested schema)
+                          Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether the watcher may launch an investigation.
+                              Whether the watcher may post to Slack.
+                            type: boolean
+                          target:
+                            description: |-
+                              (Block, Optional) Where the watcher posts. (see below for nested schema)
+                              Where the watcher posts.
+                            properties:
+                              channelId:
+                                description: |-
+                                  (String) Slack channel ID. Required for a channel target.
+                                  Slack channel ID. Required for a `channel` target.
+                                type: string
+                              teamId:
+                                description: |-
+                                  (String) Slack workspace (team) ID.
+                                  Slack workspace (team) ID.
+                                type: string
+                              type:
+                                description: |-
+                                  (String) Target type. One of channel or dm. Required when a target block is present.
+                                  Target type. One of `channel` or `dm`. Required when a `target` block is present.
+                                type: string
+                              userId:
+                                description: |-
+                                  (String) Slack user ID. Required for a dm target.
+                                  Slack user ID. Required for a `dm` target.
+                                type: string
+                            type: object
+                        type: object
+                    type: object
+                  archiveOnStop:
+                    description: |-
+                      (Boolean) Archive at pause_at. Requires a deadline. Defaults to false.
+                      Archive at pause_at. Requires a deadline. Defaults to false.
+                    type: boolean
+                  datasourceUids:
+                    description: |-
+                      source UIDs. Changing scope replaces the Watcher and requires new calibration.
+                      Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
+                    items:
+                      type: string
+                    type: array
+                  description:
+                    description: |-
+                      (String) Optional description.
+                      Optional description.
+                    type: string
+                  disableDecisionSkip:
+                    description: |-
+                      (Boolean) Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
+                      Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
+                    type: boolean
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String) Operator labels propagated to notifications.
+                      Operator labels propagated to notifications.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  name:
+                    description: |-
+                      friendly watcher name.
+                      Human-friendly watcher name.
+                    type: string
+                  pauseAt:
+                    description: |-
+                      (String) RFC3339 deadline for automatic pause. Removing it cancels the deadline.
+                      RFC3339 deadline for automatic pause. Removing it cancels the deadline.
+                    type: string
+                  prompt:
+                    description: |-
+                      (String) Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
+                      Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
+                    type: string
+                  sensitivity:
+                    description: |-
+                      (String) How readily the watcher raises concern. One of sensitive, balanced, or relaxed.
+                      How readily the watcher raises concern. One of `sensitive`, `balanced`, or `relaxed`.
+                    type: string
+                  triggerIntervalSeconds:
+                    description: |-
+                      (Number) Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
+                      Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
+                    type: number
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  actions:
+                    description: |-
+                      (Block, Optional) What the watcher does after a run that raises concern. (see below for nested schema)
+                      What the watcher does after a run that raises concern.
+                    properties:
+                      investigation:
+                        description: |-
+                          (Block, Optional) Assistant Investigation launched when the watcher escalates a critical finding. (see below for nested schema)
+                          Assistant Investigation launched when the watcher escalates a critical finding.
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether the watcher may launch an investigation.
+                              Whether the watcher may launch an investigation.
+                            type: boolean
+                          teamNames:
+                            description: |-
+                              account-created investigations are accessible to people. This does not assign the Watcher to a team.
+                              Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                      slack:
+                        description: |-
+                          time manual step in Assistant settings. (see below for nested schema)
+                          Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether the watcher may launch an investigation.
+                              Whether the watcher may post to Slack.
+                            type: boolean
+                          target:
+                            description: |-
+                              (Block, Optional) Where the watcher posts. (see below for nested schema)
+                              Where the watcher posts.
+                            properties:
+                              channelId:
+                                description: |-
+                                  (String) Slack channel ID. Required for a channel target.
+                                  Slack channel ID. Required for a `channel` target.
+                                type: string
+                              teamId:
+                                description: |-
+                                  (String) Slack workspace (team) ID.
+                                  Slack workspace (team) ID.
+                                type: string
+                              type:
+                                description: |-
+                                  (String) Target type. One of channel or dm. Required when a target block is present.
+                                  Target type. One of `channel` or `dm`. Required when a `target` block is present.
+                                type: string
+                              userId:
+                                description: |-
+                                  (String) Slack user ID. Required for a dm target.
+                                  Slack user ID. Required for a `dm` target.
+                                type: string
+                            type: object
+                        type: object
+                    type: object
+                  archiveOnStop:
+                    description: |-
+                      (Boolean) Archive at pause_at. Requires a deadline. Defaults to false.
+                      Archive at pause_at. Requires a deadline. Defaults to false.
+                    type: boolean
+                  datasourceUids:
+                    description: |-
+                      source UIDs. Changing scope replaces the Watcher and requires new calibration.
+                      Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
+                    items:
+                      type: string
+                    type: array
+                  description:
+                    description: |-
+                      (String) Optional description.
+                      Optional description.
+                    type: string
+                  disableDecisionSkip:
+                    description: |-
+                      (Boolean) Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
+                      Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
+                    type: boolean
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String) Operator labels propagated to notifications.
+                      Operator labels propagated to notifications.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  name:
+                    description: |-
+                      friendly watcher name.
+                      Human-friendly watcher name.
+                    type: string
+                  pauseAt:
+                    description: |-
+                      (String) RFC3339 deadline for automatic pause. Removing it cancels the deadline.
+                      RFC3339 deadline for automatic pause. Removing it cancels the deadline.
+                    type: string
+                  prompt:
+                    description: |-
+                      (String) Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
+                      Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
+                    type: string
+                  sensitivity:
+                    description: |-
+                      (String) How readily the watcher raises concern. One of sensitive, balanced, or relaxed.
+                      How readily the watcher raises concern. One of `sensitive`, `balanced`, or `relaxed`.
+                    type: string
+                  triggerIntervalSeconds:
+                    description: |-
+                      (Number) Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
+                      Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
+                    type: number
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  kind: ClusterProviderConfig
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  kind:
+                    description: Kind of the referenced object.
+                    type: string
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                required:
+                - kind
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                required:
+                - name
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+            - message: spec.forProvider.prompt is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.prompt)
+                || (has(self.initProvider) && has(self.initProvider.prompt))'
+          status:
+            description: WatcherStatus defines the observed state of Watcher.
+            properties:
+              atProvider:
+                properties:
+                  actions:
+                    description: |-
+                      (Block, Optional) What the watcher does after a run that raises concern. (see below for nested schema)
+                      What the watcher does after a run that raises concern.
+                    properties:
+                      investigation:
+                        description: |-
+                          (Block, Optional) Assistant Investigation launched when the watcher escalates a critical finding. (see below for nested schema)
+                          Assistant Investigation launched when the watcher escalates a critical finding.
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether the watcher may launch an investigation.
+                              Whether the watcher may launch an investigation.
+                            type: boolean
+                          teamNames:
+                            description: |-
+                              account-created investigations are accessible to people. This does not assign the Watcher to a team.
+                              Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                      slack:
+                        description: |-
+                          time manual step in Assistant settings. (see below for nested schema)
+                          Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+                        properties:
+                          enabled:
+                            description: |-
+                              (Boolean) Whether the watcher may launch an investigation.
+                              Whether the watcher may post to Slack.
+                            type: boolean
+                          target:
+                            description: |-
+                              (Block, Optional) Where the watcher posts. (see below for nested schema)
+                              Where the watcher posts.
+                            properties:
+                              channelId:
+                                description: |-
+                                  (String) Slack channel ID. Required for a channel target.
+                                  Slack channel ID. Required for a `channel` target.
+                                type: string
+                              teamId:
+                                description: |-
+                                  (String) Slack workspace (team) ID.
+                                  Slack workspace (team) ID.
+                                type: string
+                              type:
+                                description: |-
+                                  (String) Target type. One of channel or dm. Required when a target block is present.
+                                  Target type. One of `channel` or `dm`. Required when a `target` block is present.
+                                type: string
+                              userId:
+                                description: |-
+                                  (String) Slack user ID. Required for a dm target.
+                                  Slack user ID. Required for a `dm` target.
+                                type: string
+                            type: object
+                        type: object
+                    type: object
+                  archiveOnStop:
+                    description: |-
+                      (Boolean) Archive at pause_at. Requires a deadline. Defaults to false.
+                      Archive at pause_at. Requires a deadline. Defaults to false.
+                    type: boolean
+                  calibratedAt:
+                    description: |-
+                      (String) When the watcher was last calibrated.
+                      When the watcher was last calibrated.
+                    type: string
+                  calibrationContext:
+                    description: |-
+                      only guidance produced by Assistant calibration.
+                      Read-only guidance produced by Assistant calibration.
+                    type: string
+                  datasourceUids:
+                    description: |-
+                      source UIDs. Changing scope replaces the Watcher and requires new calibration.
+                      Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
+                    items:
+                      type: string
+                    type: array
+                  definitionVersion:
+                    description: |-
+                      applied repeats. Labels, actions and stop settings are not versioned.
+                      Current server definition revision. Updates retain this guard; Assistant rejects stale changes to the definition while allowing already-applied repeats. Labels, actions and stop settings are not versioned.
+                    type: number
+                  description:
+                    description: |-
+                      (String) Optional description.
+                      Optional description.
+                    type: string
+                  disableDecisionSkip:
+                    description: |-
+                      (Boolean) Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
+                      Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
+                    type: boolean
+                  id:
+                    description: (String) The UUID of the resource.
+                    type: string
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map of String) Operator labels propagated to notifications.
+                      Operator labels propagated to notifications.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  name:
+                    description: |-
+                      friendly watcher name.
+                      Human-friendly watcher name.
+                    type: string
+                  pauseAt:
+                    description: |-
+                      (String) RFC3339 deadline for automatic pause. Removing it cancels the deadline.
+                      RFC3339 deadline for automatic pause. Removing it cancels the deadline.
+                    type: string
+                  prompt:
+                    description: |-
+                      (String) Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
+                      Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
+                    type: string
+                  reviewUrl:
+                    description: |-
+                      (String) Assistant URL for reviewing generated checks and calibration.
+                      Assistant URL for reviewing generated checks and calibration.
+                    type: string
+                  sensitivity:
+                    description: |-
+                      (String) How readily the watcher raises concern. One of sensitive, balanced, or relaxed.
+                      How readily the watcher raises concern. One of `sensitive`, `balanced`, or `relaxed`.
+                    type: string
+                  status:
+                    description: |-
+                      (String) Lifecycle state reported by the API: draft, calibrating, ready, running, paused, or error.
+                      Lifecycle state reported by the API: `draft`, `calibrating`, `ready`, `running`, `paused`, or `error`.
+                    type: string
+                  triggerIntervalSeconds:
+                    description: |-
+                      (Number) Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
+                      Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

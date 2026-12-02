@@ -20,4 +20,5 @@ spec:
       geolocation.country_denylist: DE,GR
       geolocation.enabled: "1"
       geolocation.level: "3"
+      page_id_parsing.enabled: "0"
     stackId: ${data.grafana_cloud_stack.teststack.id}
