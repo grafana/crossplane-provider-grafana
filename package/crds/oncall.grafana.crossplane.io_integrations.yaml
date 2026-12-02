@@ -74,6 +74,11 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  acknowledgeTimeout:
+                    description: |-
+                      86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+                      Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+                    type: number
                   defaultRoute:
                     description: |-
                       (Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)
@@ -596,6 +601,11 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  acknowledgeTimeout:
+                    description: |-
+                      86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+                      Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+                    type: number
                   defaultRoute:
                     description: |-
                       (Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)
@@ -1209,6 +1219,11 @@ spec:
             properties:
               atProvider:
                 properties:
+                  acknowledgeTimeout:
+                    description: |-
+                      86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+                      Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+                    type: number
                   defaultRoute:
                     description: |-
                       (Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)

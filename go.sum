@@ -228,8 +228,6 @@ github.com/gorilla/mux v1.8.1 h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=
 github.com/gorilla/mux v1.8.1/go.mod h1:AKf9I4AEqPTmMytcMc0KkNouC66V3BtZ4qD5fmWSiMQ=
 github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 h1:JeSE6pjso5THxAzdVpqr6/geYxZytqFMBCOtn/ujyeo=
 github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674/go.mod h1:r4w70xmWCQKmi1ONH4KIaBptdivuRPyosB9RmPlGEwA=
-github.com/grafana/amixr-api-go-client v0.0.36 h1:fSSg/1481og8/E7aVsdRmEnGe7+/RZohCt8brmQi/o4=
-github.com/grafana/amixr-api-go-client v0.0.36/go.mod h1:hpfhBBGV/cf5uWWGlfJdoUlPKM7OGUVcBGtkre0AlO8=
 github.com/grafana/amixr-api-go-client v0.0.37 h1:qAaqCPxUyarcMBFmaRxeOZ5i6VJn/tAwATcwhmh7IHg=
 github.com/grafana/amixr-api-go-client v0.0.37/go.mod h1:hpfhBBGV/cf5uWWGlfJdoUlPKM7OGUVcBGtkre0AlO8=
 github.com/grafana/authlib v0.0.0-20261020151310-7a9be4c0c1c3 h1:ZR82gG5heBaj8Dp9UbzruZLzgBSi/JCe1hppeXfWdUo=
@@ -288,8 +286,6 @@ github.com/grafana/synthetic-monitoring-agent v0.71.0 h1:ISM/fS++Ypsz32Bye3IHOj+
 github.com/grafana/synthetic-monitoring-agent v0.71.0/go.mod h1:BMwuLB3Gx6MhPjLlREWZQuAQUVzFWBywd/BEiWlYm0A=
 github.com/grafana/synthetic-monitoring-api-go-client v0.21.0 h1:zc0AhqK9A3zHKeCihC9W6UXOvf1JGd2bTATu0O+zu+A=
 github.com/grafana/synthetic-monitoring-api-go-client v0.21.0/go.mod h1:8rr8kWYUR6Lz8N8oheTjD/nhoQHO9yjU57ZgsS4GZng=
-github.com/grafana/terraform-provider-grafana/v4 v4.56.0 h1:S8eh5b+mGYlt2+eBEUxyOsvDqgzk74cOB/OeCYFyv04=
-github.com/grafana/terraform-provider-grafana/v4 v4.56.0/go.mod h1:b6/f0rP2UsCJETmDYaiKsVHf8IsSaH9sYKCdiq6WB5s=
 github.com/grafana/terraform-provider-grafana/v4 v4.57.0 h1:P4pN7U3FM1LOB4zUgyxyaNF7gZyRUF6Hn9LVxIj5oug=
 github.com/grafana/terraform-provider-grafana/v4 v4.57.0/go.mod h1:mT6DJrqWuObC5/a6BOcfZefy10v72KtX6q65eyrEPk8=
 github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.1 h1:E4CBXV5a/63B3ugXigjU28gr4HHM/BuMa1DtOYWhEz8=

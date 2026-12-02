@@ -28,6 +28,10 @@
         "forProvider": {
           "additionalProperties": false,
           "properties": {
+            "acknowledgeTimeout": {
+              "description": "86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.\nSeconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.",
+              "type": "number"
+            },
             "defaultRoute": {
               "description": "(Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)\nThe Default route for all alerts from the given integration",
               "items": {
@@ -553,6 +557,10 @@
           "additionalProperties": false,
           "description": "THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler.",
           "properties": {
+            "acknowledgeTimeout": {
+              "description": "86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.\nSeconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.",
+              "type": "number"
+            },
             "defaultRoute": {
               "description": "(Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)\nThe Default route for all alerts from the given integration",
               "items": {
@@ -1180,6 +1188,10 @@
         "atProvider": {
           "additionalProperties": false,
           "properties": {
+            "acknowledgeTimeout": {
+              "description": "86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.\nSeconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.",
+              "type": "number"
+            },
             "defaultRoute": {
               "description": "(Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)\nThe Default route for all alerts from the given integration",
               "items": {

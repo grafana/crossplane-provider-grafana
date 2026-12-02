@@ -136,6 +136,10 @@ type EmailParameters struct {
 
 type IntegrationInitParameters struct {
 
+	// 86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	AcknowledgeTimeout *float64 `json:"acknowledgeTimeout,omitempty" tf:"acknowledge_timeout,omitempty"`
+
 	// (Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)
 	// The Default route for all alerts from the given integration
 	DefaultRoute []DefaultRouteInitParameters `json:"defaultRoute,omitempty" tf:"default_route,omitempty"`
@@ -179,6 +183,10 @@ type IntegrationInitParameters struct {
 
 type IntegrationObservation struct {
 
+	// 86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	AcknowledgeTimeout *float64 `json:"acknowledgeTimeout,omitempty" tf:"acknowledge_timeout,omitempty"`
+
 	// (Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)
 	// The Default route for all alerts from the given integration
 	DefaultRoute []DefaultRouteObservation `json:"defaultRoute,omitempty" tf:"default_route,omitempty"`
@@ -220,6 +228,11 @@ type IntegrationObservation struct {
 }
 
 type IntegrationParameters struct {
+
+	// 86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	// +kubebuilder:validation:Optional
+	AcknowledgeTimeout *float64 `json:"acknowledgeTimeout,omitempty" tf:"acknowledge_timeout,omitempty"`
 
 	// (Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)
 	// The Default route for all alerts from the given integration
