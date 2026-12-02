@@ -35,7 +35,8 @@ spec:
     schema:
       openAPIV3Schema:
         description: RecordingruleV1Beta1 is the Schema for the RecordingruleV1Beta1s
-          API. <no value>
+          API. Manages Grafana Recording Rules. This resource uses the rules.alerting.grafana.app/v1beta1
+          API, which requires Grafana 13.3 or later.
         properties:
           apiVersion:
             description: |-
@@ -74,98 +75,113 @@ spec:
               forProvider:
                 properties:
                   metadata:
-                    description: The metadata of the resource.
+                    description: |-
+                      (Block, Optional) The metadata of the resource. (see below for nested schema)
+                      The metadata of the resource.
                     properties:
                       folderUid:
-                        description: The UID of the folder to save the resource in.
-                          For example, it's supported for dashboards and folders.
-                          To know if it's supported for the specific resource you're
-                          using check the documentation.
+                        description: |-
+                          (String) The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+                          The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
                         type: string
                       orgId:
-                        description: The Grafana organization ID this resource belongs
-                          to, for self-hosted OSS or Enterprise Grafana. When set,
-                          it overrides the provider's `org_id` for this resource only,
-                          so a single provider configuration can manage App Platform
-                          resources across multiple organizations. Not supported on
-                          Grafana Cloud (configure a stack with `stack_id` instead).
-                          Changing this value forces the resource to be recreated
-                          in the new organization.
+                        description: |-
+                          hosted OSS or Enterprise Grafana. When set, it overrides the provider's org_id for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with stack_id instead). Changing this value forces the resource to be recreated in the new organization.
+                          The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
                         type: number
                       uid:
-                        description: The unique identifier of the resource.
+                        description: |-
+                          (String) The unique identifier of the resource.
+                          The unique identifier of the resource.
                         type: string
                     type: object
                   options:
-                    description: Options for applying the resource.
+                    description: |-
+                      (Block, Optional) Options for applying the resource. (see below for nested schema)
+                      Options for applying the resource.
                     properties:
                       managerIdentity:
                         description: Override the identity stamped on this resource's
                           manager metadata.
                         type: string
                       overwrite:
-                        description: Set to true if you want to overwrite existing
-                          resource with newer version, same resource title in folder
-                          or same resource uid.
+                        description: |-
+                          (Boolean) Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+                          Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
                         type: boolean
                     type: object
                   spec:
-                    description: The spec of the resource.
+                    description: |-
+                      (Block, Optional) The spec of the resource. (see below for nested schema)
+                      The spec of the resource.
                     properties:
                       expressions:
                         additionalProperties:
                           properties:
                             datasourceUid:
+                              description: (String)
                               type: string
                             model:
+                              description: (String)
                               type: string
                             queryType:
+                              description: (String)
                               type: string
                             relativeTimeRange:
+                              description: (Object) (see below for nested schema)
                               properties:
                                 from:
+                                  description: (String)
                                   type: string
                                 to:
+                                  description: (String)
                                   type: string
                               type: object
                             source:
+                              description: (Boolean)
                               type: boolean
                           type: object
-                        description: The stages of the rule, keyed by reference ID.
-                          Each expression is an object with `model` (the query or
-                          expression model as a JSON string, for example from `jsonencode`),
-                          `datasource_uid` (the datasource to run against; `__expr__`
-                          for server-side expressions), `query_type`, `relative_time_range`
-                          (an object with `from` and `to` durations) and `source`.
-                          Exactly one expression must set `source = true`. Every field
-                          must be set; use `null` for unused fields.
+                        description: |-
+                          side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
+                          The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
                         type: object
                       labels:
                         additionalProperties:
                           type: string
-                        description: Key-value pairs to attach to the recorded metric.
+                        description: |-
+                          value pairs to attach to the recorded metric.
+                          Key-value pairs to attach to the recorded metric.
                         type: object
                         x-kubernetes-map-type: granular
                       metric:
-                        description: The name of the metric to write to.
+                        description: |-
+                          (String) The name of the metric to write to.
+                          The name of the metric to write to.
                         type: string
                       paused:
-                        description: Sets whether the recording rule should be paused
-                          or not.
+                        description: |-
+                          (Boolean) Sets whether the recording rule should be paused or not.
+                          Sets whether the recording rule should be paused or not.
                         type: boolean
                       targetDatasourceUid:
-                        description: The UID of the datasource to write the metric
-                          to.
+                        description: |-
+                          (String) The UID of the datasource to write the metric to.
+                          The UID of the datasource to write the metric to.
                         type: string
                       title:
-                        description: The title of the recording rule.
+                        description: |-
+                          (String) The title of the recording rule.
+                          The title of the recording rule.
                         type: string
                       trigger:
-                        description: The trigger configuration for the recording rule.
+                        description: |-
+                          (Block, Optional) The trigger configuration for the recording rule. (see below for nested schema)
+                          The trigger configuration for the recording rule.
                         properties:
                           interval:
-                            description: The interval at which the recording rule
-                              should be evaluated.
+                            description: |-
+                              (String) The interval at which the recording rule should be evaluated.
+                              The interval at which the recording rule should be evaluated.
                             type: string
                         type: object
                     type: object
@@ -184,98 +200,113 @@ spec:
                   autoscaler.
                 properties:
                   metadata:
-                    description: The metadata of the resource.
+                    description: |-
+                      (Block, Optional) The metadata of the resource. (see below for nested schema)
+                      The metadata of the resource.
                     properties:
                       folderUid:
-                        description: The UID of the folder to save the resource in.
-                          For example, it's supported for dashboards and folders.
-                          To know if it's supported for the specific resource you're
-                          using check the documentation.
+                        description: |-
+                          (String) The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+                          The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
                         type: string
                       orgId:
-                        description: The Grafana organization ID this resource belongs
-                          to, for self-hosted OSS or Enterprise Grafana. When set,
-                          it overrides the provider's `org_id` for this resource only,
-                          so a single provider configuration can manage App Platform
-                          resources across multiple organizations. Not supported on
-                          Grafana Cloud (configure a stack with `stack_id` instead).
-                          Changing this value forces the resource to be recreated
-                          in the new organization.
+                        description: |-
+                          hosted OSS or Enterprise Grafana. When set, it overrides the provider's org_id for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with stack_id instead). Changing this value forces the resource to be recreated in the new organization.
+                          The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
                         type: number
                       uid:
-                        description: The unique identifier of the resource.
+                        description: |-
+                          (String) The unique identifier of the resource.
+                          The unique identifier of the resource.
                         type: string
                     type: object
                   options:
-                    description: Options for applying the resource.
+                    description: |-
+                      (Block, Optional) Options for applying the resource. (see below for nested schema)
+                      Options for applying the resource.
                     properties:
                       managerIdentity:
                         description: Override the identity stamped on this resource's
                           manager metadata.
                         type: string
                       overwrite:
-                        description: Set to true if you want to overwrite existing
-                          resource with newer version, same resource title in folder
-                          or same resource uid.
+                        description: |-
+                          (Boolean) Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+                          Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
                         type: boolean
                     type: object
                   spec:
-                    description: The spec of the resource.
+                    description: |-
+                      (Block, Optional) The spec of the resource. (see below for nested schema)
+                      The spec of the resource.
                     properties:
                       expressions:
                         additionalProperties:
                           properties:
                             datasourceUid:
+                              description: (String)
                               type: string
                             model:
+                              description: (String)
                               type: string
                             queryType:
+                              description: (String)
                               type: string
                             relativeTimeRange:
+                              description: (Object) (see below for nested schema)
                               properties:
                                 from:
+                                  description: (String)
                                   type: string
                                 to:
+                                  description: (String)
                                   type: string
                               type: object
                             source:
+                              description: (Boolean)
                               type: boolean
                           type: object
-                        description: The stages of the rule, keyed by reference ID.
-                          Each expression is an object with `model` (the query or
-                          expression model as a JSON string, for example from `jsonencode`),
-                          `datasource_uid` (the datasource to run against; `__expr__`
-                          for server-side expressions), `query_type`, `relative_time_range`
-                          (an object with `from` and `to` durations) and `source`.
-                          Exactly one expression must set `source = true`. Every field
-                          must be set; use `null` for unused fields.
+                        description: |-
+                          side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
+                          The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
                         type: object
                       labels:
                         additionalProperties:
                           type: string
-                        description: Key-value pairs to attach to the recorded metric.
+                        description: |-
+                          value pairs to attach to the recorded metric.
+                          Key-value pairs to attach to the recorded metric.
                         type: object
                         x-kubernetes-map-type: granular
                       metric:
-                        description: The name of the metric to write to.
+                        description: |-
+                          (String) The name of the metric to write to.
+                          The name of the metric to write to.
                         type: string
                       paused:
-                        description: Sets whether the recording rule should be paused
-                          or not.
+                        description: |-
+                          (Boolean) Sets whether the recording rule should be paused or not.
+                          Sets whether the recording rule should be paused or not.
                         type: boolean
                       targetDatasourceUid:
-                        description: The UID of the datasource to write the metric
-                          to.
+                        description: |-
+                          (String) The UID of the datasource to write the metric to.
+                          The UID of the datasource to write the metric to.
                         type: string
                       title:
-                        description: The title of the recording rule.
+                        description: |-
+                          (String) The title of the recording rule.
+                          The title of the recording rule.
                         type: string
                       trigger:
-                        description: The trigger configuration for the recording rule.
+                        description: |-
+                          (Block, Optional) The trigger configuration for the recording rule. (see below for nested schema)
+                          The trigger configuration for the recording rule.
                         properties:
                           interval:
-                            description: The interval at which the recording rule
-                              should be evaluated.
+                            description: |-
+                              (String) The interval at which the recording rule should be evaluated.
+                              The interval at which the recording rule should be evaluated.
                             type: string
                         type: object
                     type: object
@@ -373,116 +404,139 @@ spec:
               atProvider:
                 properties:
                   id:
+                    description: (String) The ID of the resource derived from UUID.
                     type: string
                   metadata:
-                    description: The metadata of the resource.
+                    description: |-
+                      (Block, Optional) The metadata of the resource. (see below for nested schema)
+                      The metadata of the resource.
                     properties:
                       annotations:
                         additionalProperties:
                           type: string
-                        description: Annotations of the resource.
+                        description: |-
+                          (Map of String) Annotations of the resource.
+                          Annotations of the resource.
                         type: object
                         x-kubernetes-map-type: granular
                       folderUid:
-                        description: The UID of the folder to save the resource in.
-                          For example, it's supported for dashboards and folders.
-                          To know if it's supported for the specific resource you're
-                          using check the documentation.
+                        description: |-
+                          (String) The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+                          The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
                         type: string
                       orgId:
-                        description: The Grafana organization ID this resource belongs
-                          to, for self-hosted OSS or Enterprise Grafana. When set,
-                          it overrides the provider's `org_id` for this resource only,
-                          so a single provider configuration can manage App Platform
-                          resources across multiple organizations. Not supported on
-                          Grafana Cloud (configure a stack with `stack_id` instead).
-                          Changing this value forces the resource to be recreated
-                          in the new organization.
+                        description: |-
+                          hosted OSS or Enterprise Grafana. When set, it overrides the provider's org_id for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with stack_id instead). Changing this value forces the resource to be recreated in the new organization.
+                          The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
                         type: number
                       uid:
-                        description: The unique identifier of the resource.
+                        description: |-
+                          (String) The unique identifier of the resource.
+                          The unique identifier of the resource.
                         type: string
                       url:
-                        description: The full URL of the resource.
+                        description: |-
+                          (String) The full URL of the resource.
+                          The full URL of the resource.
                         type: string
                       uuid:
-                        description: The globally unique identifier of a resource,
-                          used by the API for tracking.
+                        description: |-
+                          (String) The globally unique identifier of a resource, used by the API for tracking.
+                          The globally unique identifier of a resource, used by the API for tracking.
                         type: string
                       version:
-                        description: The version of the resource.
+                        description: |-
+                          (String) The version of the resource.
+                          The version of the resource.
                         type: string
                     type: object
                   options:
-                    description: Options for applying the resource.
+                    description: |-
+                      (Block, Optional) Options for applying the resource. (see below for nested schema)
+                      Options for applying the resource.
                     properties:
                       managerIdentity:
                         description: Override the identity stamped on this resource's
                           manager metadata.
                         type: string
                       overwrite:
-                        description: Set to true if you want to overwrite existing
-                          resource with newer version, same resource title in folder
-                          or same resource uid.
+                        description: |-
+                          (Boolean) Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+                          Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
                         type: boolean
                     type: object
                   spec:
-                    description: The spec of the resource.
+                    description: |-
+                      (Block, Optional) The spec of the resource. (see below for nested schema)
+                      The spec of the resource.
                     properties:
                       expressions:
                         additionalProperties:
                           properties:
                             datasourceUid:
+                              description: (String)
                               type: string
                             model:
+                              description: (String)
                               type: string
                             queryType:
+                              description: (String)
                               type: string
                             relativeTimeRange:
+                              description: (Object) (see below for nested schema)
                               properties:
                                 from:
+                                  description: (String)
                                   type: string
                                 to:
+                                  description: (String)
                                   type: string
                               type: object
                             source:
+                              description: (Boolean)
                               type: boolean
                           type: object
-                        description: The stages of the rule, keyed by reference ID.
-                          Each expression is an object with `model` (the query or
-                          expression model as a JSON string, for example from `jsonencode`),
-                          `datasource_uid` (the datasource to run against; `__expr__`
-                          for server-side expressions), `query_type`, `relative_time_range`
-                          (an object with `from` and `to` durations) and `source`.
-                          Exactly one expression must set `source = true`. Every field
-                          must be set; use `null` for unused fields.
+                        description: |-
+                          side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
+                          The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
                         type: object
                       labels:
                         additionalProperties:
                           type: string
-                        description: Key-value pairs to attach to the recorded metric.
+                        description: |-
+                          value pairs to attach to the recorded metric.
+                          Key-value pairs to attach to the recorded metric.
                         type: object
                         x-kubernetes-map-type: granular
                       metric:
-                        description: The name of the metric to write to.
+                        description: |-
+                          (String) The name of the metric to write to.
+                          The name of the metric to write to.
                         type: string
                       paused:
-                        description: Sets whether the recording rule should be paused
-                          or not.
+                        description: |-
+                          (Boolean) Sets whether the recording rule should be paused or not.
+                          Sets whether the recording rule should be paused or not.
                         type: boolean
                       targetDatasourceUid:
-                        description: The UID of the datasource to write the metric
-                          to.
+                        description: |-
+                          (String) The UID of the datasource to write the metric to.
+                          The UID of the datasource to write the metric to.
                         type: string
                       title:
-                        description: The title of the recording rule.
+                        description: |-
+                          (String) The title of the recording rule.
+                          The title of the recording rule.
                         type: string
                       trigger:
-                        description: The trigger configuration for the recording rule.
+                        description: |-
+                          (Block, Optional) The trigger configuration for the recording rule. (see below for nested schema)
+                          The trigger configuration for the recording rule.
                         properties:
                           interval:
-                            description: The interval at which the recording rule
-                              should be evaluated.
+                            description: |-
+                              (String) The interval at which the recording rule should be evaluated.
+                              The interval at which the recording rule should be evaluated.
                             type: string
                         type: object
                     type: object

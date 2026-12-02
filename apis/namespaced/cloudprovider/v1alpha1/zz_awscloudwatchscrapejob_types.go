@@ -345,7 +345,7 @@ type ResourceDiscoveryTagFilterParameters struct {
 
 type ServiceInitParameters struct {
 
-	// (Block List) One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
+	// (Block List) Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one metric or enhanced_metric block must be configured. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
 	// Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
 	EnhancedMetric []EnhancedMetricInitParameters `json:"enhancedMetric,omitempty" tf:"enhanced_metric,omitempty"`
 
@@ -411,7 +411,7 @@ type ServiceMetricParameters struct {
 
 type ServiceObservation struct {
 
-	// (Block List) One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
+	// (Block List) Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one metric or enhanced_metric block must be configured. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
 	// Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
 	EnhancedMetric []EnhancedMetricObservation `json:"enhancedMetric,omitempty" tf:"enhanced_metric,omitempty"`
 
@@ -439,7 +439,7 @@ type ServiceObservation struct {
 
 type ServiceParameters struct {
 
-	// (Block List) One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
+	// (Block List) Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one metric or enhanced_metric block must be configured. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
 	// Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
 	// +kubebuilder:validation:Optional
 	EnhancedMetric []EnhancedMetricParameters `json:"enhancedMetric,omitempty" tf:"enhanced_metric,omitempty"`
@@ -498,7 +498,7 @@ type AwsCloudwatchScrapeJobStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// AwsCloudwatchScrapeJob is the Schema for the AwsCloudwatchScrapeJobs API. This resource allows you to scrape AWS CloudWatch metrics in Grafana Cloud without needing to run your own infrastructure. See the Grafana Provider configuration docs https://registry.io/providers/grafana/grafana/latest/docs#managing-cloud-provider for information on authentication and required access policy scopes. Official Grafana Cloud documentation https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/
+// AwsCloudwatchScrapeJob is the Schema for the AwsCloudwatchScrapeJobs API. This resource allows you to scrape AWS CloudWatch metrics in Grafana Cloud without needing to run your own infrastructure. Refer to Configure authentication for the Grafana Provider https://grafana. Official Grafana Cloud documentation https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

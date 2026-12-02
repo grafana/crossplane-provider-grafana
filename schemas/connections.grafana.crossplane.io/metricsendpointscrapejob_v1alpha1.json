@@ -184,7 +184,7 @@
               "additionalProperties": {
                 "type": "string"
               },
-              "description": "Extra labels to add to scraped series",
+              "description": "(Map of String) Extra labels to add to scraped series\nExtra labels to add to scraped series",
               "type": "object",
               "x-kubernetes-map-type": "granular"
             },
@@ -355,7 +355,7 @@
               "additionalProperties": {
                 "type": "string"
               },
-              "description": "Extra labels to add to scraped series",
+              "description": "(Map of String) Extra labels to add to scraped series\nExtra labels to add to scraped series",
               "type": "object",
               "x-kubernetes-map-type": "granular"
             },
@@ -504,7 +504,7 @@
               "additionalProperties": {
                 "type": "string"
               },
-              "description": "Extra labels to add to scraped series",
+              "description": "(Map of String) Extra labels to add to scraped series\nExtra labels to add to scraped series",
               "type": "object",
               "x-kubernetes-map-type": "granular"
             },

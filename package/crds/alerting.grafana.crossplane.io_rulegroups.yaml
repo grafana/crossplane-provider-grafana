@@ -358,8 +358,8 @@ spec:
                                 type: string
                               queryType:
                                 description: |-
-                                  (String) An optional identifier for the type of query being executed. Defaults to “.
-                                  An optional identifier for the type of query being executed. Defaults to “.
+                                  (String) An optional identifier for the type of query being executed. Defaults to ``.
+                                  An optional identifier for the type of query being executed. Defaults to ``.
                                 type: string
                               refId:
                                 description: |-
@@ -444,7 +444,7 @@ spec:
                                 type: array
                               contactPoint:
                                 description: |-
-                                  (String) The contact point to route notifications that match this rule to.
+                                  (String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.
                                   The contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.
                                 type: string
                               contactPointRef:
@@ -548,11 +548,9 @@ spec:
                                   type: string
                                 type: array
                               policy:
-                                description: The name of the notification policy to
-                                  route notifications that match this rule through.
-                                  Mutually exclusive with `contact_point` and all
-                                  other fields in this block. Exactly one of `contact_point`
-                                  or `policy` must be set.
+                                description: |-
+                                  (String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.
+                                  The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.
                                 type: string
                               repeatInterval:
                                 description: |-
@@ -965,8 +963,8 @@ spec:
                                 type: string
                               queryType:
                                 description: |-
-                                  (String) An optional identifier for the type of query being executed. Defaults to “.
-                                  An optional identifier for the type of query being executed. Defaults to “.
+                                  (String) An optional identifier for the type of query being executed. Defaults to ``.
+                                  An optional identifier for the type of query being executed. Defaults to ``.
                                 type: string
                               refId:
                                 description: |-
@@ -1051,7 +1049,7 @@ spec:
                                 type: array
                               contactPoint:
                                 description: |-
-                                  (String) The contact point to route notifications that match this rule to.
+                                  (String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.
                                   The contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.
                                 type: string
                               contactPointRef:
@@ -1155,11 +1153,9 @@ spec:
                                   type: string
                                 type: array
                               policy:
-                                description: The name of the notification policy to
-                                  route notifications that match this rule through.
-                                  Mutually exclusive with `contact_point` and all
-                                  other fields in this block. Exactly one of `contact_point`
-                                  or `policy` must be set.
+                                description: |-
+                                  (String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.
+                                  The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.
                                 type: string
                               repeatInterval:
                                 description: |-
@@ -1442,8 +1438,8 @@ spec:
                                 type: string
                               queryType:
                                 description: |-
-                                  (String) An optional identifier for the type of query being executed. Defaults to “.
-                                  An optional identifier for the type of query being executed. Defaults to “.
+                                  (String) An optional identifier for the type of query being executed. Defaults to ``.
+                                  An optional identifier for the type of query being executed. Defaults to ``.
                                 type: string
                               refId:
                                 description: |-
@@ -1528,7 +1524,7 @@ spec:
                                 type: array
                               contactPoint:
                                 description: |-
-                                  (String) The contact point to route notifications that match this rule to.
+                                  (String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.
                                   The contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.
                                 type: string
                               groupBy:
@@ -1556,11 +1552,9 @@ spec:
                                   type: string
                                 type: array
                               policy:
-                                description: The name of the notification policy to
-                                  route notifications that match this rule through.
-                                  Mutually exclusive with `contact_point` and all
-                                  other fields in this block. Exactly one of `contact_point`
-                                  or `policy` must be set.
+                                description: |-
+                                  (String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.
+                                  The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.
                                 type: string
                               repeatInterval:
                                 description: |-

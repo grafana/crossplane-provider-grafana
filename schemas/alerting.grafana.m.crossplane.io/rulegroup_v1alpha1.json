@@ -334,7 +334,7 @@
                           "type": "string"
                         },
                         "queryType": {
-                          "description": "(String) An optional identifier for the type of query being executed. Defaults to “.\nAn optional identifier for the type of query being executed. Defaults to “.",
+                          "description": "(String) An optional identifier for the type of query being executed. Defaults to ``.\nAn optional identifier for the type of query being executed. Defaults to ``.",
                           "type": "string"
                         },
                         "refId": {
@@ -413,7 +413,7 @@
                           "type": "array"
                         },
                         "contactPoint": {
-                          "description": "(String) The contact point to route notifications that match this rule to.\nThe contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.",
+                          "description": "(String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.\nThe contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.",
                           "type": "string"
                         },
                         "contactPointRef": {
@@ -527,7 +527,7 @@
                           "type": "array"
                         },
                         "policy": {
-                          "description": "The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.",
+                          "description": "(String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.\nThe name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.",
                           "type": "string"
                         },
                         "repeatInterval": {
@@ -980,7 +980,7 @@
                           "type": "string"
                         },
                         "queryType": {
-                          "description": "(String) An optional identifier for the type of query being executed. Defaults to “.\nAn optional identifier for the type of query being executed. Defaults to “.",
+                          "description": "(String) An optional identifier for the type of query being executed. Defaults to ``.\nAn optional identifier for the type of query being executed. Defaults to ``.",
                           "type": "string"
                         },
                         "refId": {
@@ -1059,7 +1059,7 @@
                           "type": "array"
                         },
                         "contactPoint": {
-                          "description": "(String) The contact point to route notifications that match this rule to.\nThe contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.",
+                          "description": "(String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.\nThe contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.",
                           "type": "string"
                         },
                         "contactPointRef": {
@@ -1173,7 +1173,7 @@
                           "type": "array"
                         },
                         "policy": {
-                          "description": "The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.",
+                          "description": "(String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.\nThe name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.",
                           "type": "string"
                         },
                         "repeatInterval": {
@@ -1445,7 +1445,7 @@
                           "type": "string"
                         },
                         "queryType": {
-                          "description": "(String) An optional identifier for the type of query being executed. Defaults to “.\nAn optional identifier for the type of query being executed. Defaults to “.",
+                          "description": "(String) An optional identifier for the type of query being executed. Defaults to ``.\nAn optional identifier for the type of query being executed. Defaults to ``.",
                           "type": "string"
                         },
                         "refId": {
@@ -1524,7 +1524,7 @@
                           "type": "array"
                         },
                         "contactPoint": {
-                          "description": "(String) The contact point to route notifications that match this rule to.\nThe contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.",
+                          "description": "(String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.\nThe contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.",
                           "type": "string"
                         },
                         "groupBy": {
@@ -1550,7 +1550,7 @@
                           "type": "array"
                         },
                         "policy": {
-                          "description": "The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.",
+                          "description": "(String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.\nThe name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.",
                           "type": "string"
                         },
                         "repeatInterval": {

@@ -219,7 +219,9 @@ spec:
                   staticLabels:
                     additionalProperties:
                       type: string
-                    description: Extra labels to add to scraped series
+                    description: |-
+                      (Map of String) Extra labels to add to scraped series
+                      Extra labels to add to scraped series
                     type: object
                     x-kubernetes-map-type: granular
                   url:
@@ -386,7 +388,9 @@ spec:
                   staticLabels:
                     additionalProperties:
                       type: string
-                    description: Extra labels to add to scraped series
+                    description: |-
+                      (Map of String) Extra labels to add to scraped series
+                      Extra labels to add to scraped series
                     type: object
                     x-kubernetes-map-type: granular
                   url:
@@ -536,7 +540,9 @@ spec:
                   staticLabels:
                     additionalProperties:
                       type: string
-                    description: Extra labels to add to scraped series
+                    description: |-
+                      (Map of String) Extra labels to add to scraped series
+                      Extra labels to add to scraped series
                     type: object
                     x-kubernetes-map-type: granular
                   url:

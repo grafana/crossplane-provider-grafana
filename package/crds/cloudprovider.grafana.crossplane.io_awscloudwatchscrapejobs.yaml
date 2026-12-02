@@ -36,10 +36,9 @@ spec:
       openAPIV3Schema:
         description: AwsCloudwatchScrapeJob is the Schema for the AwsCloudwatchScrapeJobs
           API. This resource allows you to scrape AWS CloudWatch metrics in Grafana
-          Cloud without needing to run your own infrastructure. See the Grafana Provider
-          configuration docs https://registry.io/providers/grafana/grafana/latest/docs#managing-cloud-provider
-          for information on authentication and required access policy scopes. Official
-          Grafana Cloud documentation https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/
+          Cloud without needing to run your own infrastructure. Refer to Configure
+          authentication for the Grafana Provider https://grafana. Official Grafana
+          Cloud documentation https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/
         properties:
           apiVersion:
             description: |-
@@ -302,7 +301,7 @@ spec:
                       properties:
                         enhancedMetric:
                           description: |-
-                            (Block List) One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
+                            (Block List) Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one metric or enhanced_metric block must be configured. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
                             Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
                           items:
                             properties:
@@ -624,7 +623,7 @@ spec:
                       properties:
                         enhancedMetric:
                           description: |-
-                            (Block List) One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
+                            (Block List) Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one metric or enhanced_metric block must be configured. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
                             Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
                           items:
                             properties:
@@ -888,7 +887,7 @@ spec:
                       properties:
                         enhancedMetric:
                           description: |-
-                            (Block List) One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
+                            (Block List) Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one metric or enhanced_metric block must be configured. When accessing this as an attribute reference, it is a list of objects. (see below for nested schema)
                             Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
                           items:
                             properties:

@@ -35,8 +35,8 @@ type DataInitParameters struct {
 	// Custom JSON data to send to the specified datasource when querying.
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String) An optional identifier for the type of query being executed. Defaults to “.
-	// An optional identifier for the type of query being executed. Defaults to “.
+	// (String) An optional identifier for the type of query being executed. Defaults to ``.
+	// An optional identifier for the type of query being executed. Defaults to ``.
 	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
 	// (String) A unique string to identify this query stage within a rule.
@@ -58,8 +58,8 @@ type DataObservation struct {
 	// Custom JSON data to send to the specified datasource when querying.
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String) An optional identifier for the type of query being executed. Defaults to “.
-	// An optional identifier for the type of query being executed. Defaults to “.
+	// (String) An optional identifier for the type of query being executed. Defaults to ``.
+	// An optional identifier for the type of query being executed. Defaults to ``.
 	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
 	// (String) A unique string to identify this query stage within a rule.
@@ -95,8 +95,8 @@ type DataParameters struct {
 	// +kubebuilder:validation:Optional
 	Model *string `json:"model" tf:"model,omitempty"`
 
-	// (String) An optional identifier for the type of query being executed. Defaults to “.
-	// An optional identifier for the type of query being executed. Defaults to “.
+	// (String) An optional identifier for the type of query being executed. Defaults to ``.
+	// An optional identifier for the type of query being executed. Defaults to ``.
 	// +kubebuilder:validation:Optional
 	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
@@ -418,7 +418,7 @@ type RuleNotificationSettingsInitParameters struct {
 	// A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time. Supported in Grafana 12.1.0 and later
 	ActiveTimings []*string `json:"activeTimings,omitempty" tf:"active_timings,omitempty"`
 
-	// (String) The contact point to route notifications that match this rule to.
+	// (String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.
 	// The contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/namespaced/alerting/v1alpha1.ContactPoint
 	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor("name")
@@ -450,6 +450,7 @@ type RuleNotificationSettingsInitParameters struct {
 	// A list of mute timing names to apply to alerts that match this policy.
 	MuteTimings []*string `json:"muteTimings,omitempty" tf:"mute_timings,omitempty"`
 
+	// (String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.
 	// The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.
 	Policy *string `json:"policy,omitempty" tf:"policy,omitempty"`
 
@@ -464,7 +465,7 @@ type RuleNotificationSettingsObservation struct {
 	// A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time. Supported in Grafana 12.1.0 and later
 	ActiveTimings []*string `json:"activeTimings,omitempty" tf:"active_timings,omitempty"`
 
-	// (String) The contact point to route notifications that match this rule to.
+	// (String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.
 	// The contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.
 	ContactPoint *string `json:"contactPoint,omitempty" tf:"contact_point,omitempty"`
 
@@ -484,6 +485,7 @@ type RuleNotificationSettingsObservation struct {
 	// A list of mute timing names to apply to alerts that match this policy.
 	MuteTimings []*string `json:"muteTimings,omitempty" tf:"mute_timings,omitempty"`
 
+	// (String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.
 	// The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.
 	Policy *string `json:"policy,omitempty" tf:"policy,omitempty"`
 
@@ -499,7 +501,7 @@ type RuleNotificationSettingsParameters struct {
 	// +kubebuilder:validation:Optional
 	ActiveTimings []*string `json:"activeTimings,omitempty" tf:"active_timings,omitempty"`
 
-	// (String) The contact point to route notifications that match this rule to.
+	// (String) The contact point to route notifications that match this rule to. Exactly one of contact_point or policy must be set.
 	// The contact point to route notifications that match this rule to. Exactly one of `contact_point` or `policy` must be set.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/namespaced/alerting/v1alpha1.ContactPoint
 	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.FieldExtractor("name")
@@ -536,6 +538,7 @@ type RuleNotificationSettingsParameters struct {
 	// +kubebuilder:validation:Optional
 	MuteTimings []*string `json:"muteTimings,omitempty" tf:"mute_timings,omitempty"`
 
+	// (String) The name of the notification policy to route notifications that match this rule through. Mutually exclusive with contact_point and all other fields in this block. Exactly one of contact_point or policy must be set.
 	// The name of the notification policy to route notifications that match this rule through. Mutually exclusive with `contact_point` and all other fields in this block. Exactly one of `contact_point` or `policy` must be set.
 	// +kubebuilder:validation:Optional
 	Policy *string `json:"policy,omitempty" tf:"policy,omitempty"`

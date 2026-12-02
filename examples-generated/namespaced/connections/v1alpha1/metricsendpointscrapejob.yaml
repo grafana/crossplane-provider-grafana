@@ -20,4 +20,6 @@ spec:
     enabled: true
     name: my-scrape-job
     scrapeIntervalSeconds: 120
+    staticLabels:
+      example: value
     url: https://grafana.com/metrics

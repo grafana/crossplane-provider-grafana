@@ -59,6 +59,7 @@ type MetricsEndpointScrapeJobInitParameters struct {
 	// +crossplane:generate:reference:selectorFieldName=CloudStackSelector
 	StackID *string `json:"stackId,omitempty" tf:"stack_id,omitempty"`
 
+	// (Map of String) Extra labels to add to scraped series
 	// Extra labels to add to scraped series
 	// +mapType=granular
 	StaticLabels map[string]*string `json:"staticLabels,omitempty" tf:"static_labels,omitempty"`
@@ -97,6 +98,7 @@ type MetricsEndpointScrapeJobObservation struct {
 	// The Stack ID of the Grafana Cloud instance.
 	StackID *string `json:"stackId,omitempty" tf:"stack_id,omitempty"`
 
+	// (Map of String) Extra labels to add to scraped series
 	// Extra labels to add to scraped series
 	// +mapType=granular
 	StaticLabels map[string]*string `json:"staticLabels,omitempty" tf:"static_labels,omitempty"`
@@ -160,6 +162,7 @@ type MetricsEndpointScrapeJobParameters struct {
 	// +kubebuilder:validation:Optional
 	StackID *string `json:"stackId,omitempty" tf:"stack_id,omitempty"`
 
+	// (Map of String) Extra labels to add to scraped series
 	// Extra labels to add to scraped series
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
