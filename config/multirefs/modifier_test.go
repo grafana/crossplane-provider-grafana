@@ -52,6 +52,31 @@ func TestAdd(t *testing.T) {
 			tfMap:     map[string]any{"observed_team": "1", "imported_team": "2"},
 			wantErr:   true,
 		},
+		"AlternativeOnlyInInitProvider": {
+			resource:  resourceWithTeamField(),
+			fieldPath: "team",
+			jsonMap:   map[string]any{},
+			tfMap:     map[string]any{"observed_team": "42"},
+			want:      map[string]any{"team": "42"},
+		},
+		"ConflictAcrossForAndInitProvider": {
+			resource:  resourceWithTeamField(),
+			fieldPath: "team",
+			jsonMap:   map[string]any{"team": "1"},
+			tfMap:     map[string]any{"team": "1", "observed_team": "2"},
+			wantErr:   true,
+		},
+		"NestedAlternativeOnlyInInitProvider": {
+			resource:  resourceWithNestedTeamField(),
+			fieldPath: "permissions.team_id",
+			jsonMap:   map[string]any{},
+			tfMap: map[string]any{
+				"permissions": []any{map[string]any{"observed_team_id": "42"}},
+			},
+			want: map[string]any{
+				"permissions": []any{map[string]any{"team_id": "42"}},
+			},
+		},
 		"NestedAlternative": {
 			resource:  resourceWithNestedTeamField(),
 			fieldPath: "permissions.team_id",
@@ -98,37 +123,61 @@ func TestAdd(t *testing.T) {
 }
 
 func TestAddList(t *testing.T) {
-	r := resourceWithTeamListField()
-	AddList(r, "teams",
-		Alternative{
-			Name:      "observed_teams",
-			Reference: ujconfig.Reference{TerraformName: "example_observed_team"},
+	tests := map[string]struct {
+		jsonMap map[string]any
+		tfMap   map[string]any
+		want    map[string]any
+	}{
+		"AllFields": {
+			jsonMap: map[string]any{
+				"teams":         []any{"managed"},
+				"observedTeams": []any{"observed"},
+				"importedTeams": []any{"imported"},
+			},
+			tfMap: map[string]any{
+				"teams":          []any{"managed"},
+				"observed_teams": []any{"observed"},
+				"imported_teams": []any{"imported"},
+			},
+			want: map[string]any{
+				"teams": []any{"managed", "observed", "imported"},
+			},
 		},
-		Alternative{
-			Name:      "imported_teams",
-			Reference: ujconfig.Reference{TerraformName: "example_imported_team"},
+		"AlternativeOnlyInInitProvider": {
+			jsonMap: map[string]any{
+				"teams": []any{"managed"},
+			},
+			tfMap: map[string]any{
+				"teams":          []any{"managed"},
+				"observed_teams": []any{"observed"},
+			},
+			want: map[string]any{
+				"teams": []any{"managed", "observed"},
+			},
 		},
-	)
-
-	jsonMap := map[string]any{
-		"teams":         []any{"managed"},
-		"observedTeams": []any{"observed"},
-		"importedTeams": []any{"imported"},
-	}
-	tfMap := map[string]any{
-		"teams":          []any{"managed"},
-		"observed_teams": []any{"observed"},
-		"imported_teams": []any{"imported"},
-	}
-	want := map[string]any{
-		"teams": []any{"managed", "observed", "imported"},
 	}
 
-	if err := r.TerraformConfigurationInjector(jsonMap, tfMap); err != nil {
-		t.Fatalf("TerraformConfigurationInjector() unexpected error = %v", err)
-	}
-	if diff := cmp.Diff(want, tfMap); diff != "" {
-		t.Errorf("Terraform map mismatch (-want +got):\n%s", diff)
+	for name, tc := range tests {
+		t.Run(name, func(t *testing.T) {
+			r := resourceWithTeamListField()
+			AddList(r, "teams",
+				Alternative{
+					Name:      "observed_teams",
+					Reference: ujconfig.Reference{TerraformName: "example_observed_team"},
+				},
+				Alternative{
+					Name:      "imported_teams",
+					Reference: ujconfig.Reference{TerraformName: "example_imported_team"},
+				},
+			)
+
+			if err := r.TerraformConfigurationInjector(tc.jsonMap, tc.tfMap); err != nil {
+				t.Fatalf("TerraformConfigurationInjector() unexpected error = %v", err)
+			}
+			if diff := cmp.Diff(tc.want, tc.tfMap); diff != "" {
+				t.Errorf("Terraform map mismatch (-want +got):\n%s", diff)
+			}
+		})
 	}
 }
 

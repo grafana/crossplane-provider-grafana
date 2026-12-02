@@ -112,9 +112,9 @@ func schemaMapAt(resource *schema.Resource, path []string) map[string]*schema.Sc
 	return current
 }
 
-// parentVisitor processes the JSON and Terraform representations of the same
-// object after visitParents has navigated to the configured field's parent.
-type parentVisitor func(jsonParent, tfParent map[string]any) error
+// parentVisitor processes a Terraform object after visitParents has navigated
+// to the configured field's parent.
+type parentVisitor func(tfParent map[string]any) error
 
 // alternativeReferenceInjector translates synthetic Crossplane fields back to
 // the original field understood by the Terraform provider. Upjet resolves each
@@ -122,6 +122,11 @@ type parentVisitor func(jsonParent, tfParent map[string]any) error
 // fields created by Add and AddList. Before Terraform receives the configuration,
 // this injector selects or merges those resolved values, writes the result under
 // originalName, and removes the synthetic Terraform keys.
+//
+// Only the Terraform configuration map is inspected. Upjet passes the injector
+// the spec.forProvider JSON, but the Terraform map additionally contains
+// spec.initProvider values whenever Upjet merges them, so reading the JSON would
+// drop alternatives configured only in spec.initProvider.
 type alternativeReferenceInjector struct {
 	previous         ujconfig.ConfigurationInjector
 	parentPath       []string
@@ -159,33 +164,32 @@ func (i *alternativeReferenceInjector) injectConfiguration(jsonMap, tfMap map[st
 			return err
 		}
 	}
-	return visitParents(jsonMap, tfMap, i.parentPath, i.injectParent)
+	return visitParents(tfMap, i.parentPath, i.injectParent)
 }
 
 // injectParent applies scalar-selection or collection-merge semantics to one
-// pair of corresponding JSON and Terraform parent objects.
-func (i *alternativeReferenceInjector) injectParent(jsonParent, tfParent map[string]any) error {
+// Terraform parent object.
+func (i *alternativeReferenceInjector) injectParent(tfParent map[string]any) error {
 	if i.mergeCollections {
-		return i.mergeCollectionValues(jsonParent, tfParent)
+		return i.mergeCollectionValues(tfParent)
 	}
-	return i.selectScalarValue(jsonParent, tfParent)
+	return i.selectScalarValue(tfParent)
 }
 
 // mergeCollectionValues concatenates values from the original collection and
 // every configured alternative. The original values come first, followed by
 // alternatives in registration order.
-func (i *alternativeReferenceInjector) mergeCollectionValues(jsonParent, tfParent map[string]any) error {
+func (i *alternativeReferenceInjector) mergeCollectionValues(tfParent map[string]any) error {
 	merged := make([]any, 0)
 	configured := false
 	for _, fieldName := range i.allFieldNames() {
-		jsonName := name.NewFromSnake(fieldName).LowerCamelComputed
-		value, exists := jsonParent[jsonName]
+		value, exists := tfParent[fieldName]
 		if !exists || value == nil {
 			continue
 		}
 		values, ok := value.([]any)
 		if !ok {
-			return fmt.Errorf("field %s must be a list or set", jsonName)
+			return fmt.Errorf("field %s must be a list or set", crdFieldName(fieldName))
 		}
 		configured = true
 		merged = append(merged, values...)
@@ -201,15 +205,14 @@ func (i *alternativeReferenceInjector) mergeCollectionValues(jsonParent, tfParen
 // selectScalarValue requires the original field and its alternatives to be
 // mutually exclusive. A selected alternative is moved to the original
 // Terraform field; a directly configured original value is already in place.
-func (i *alternativeReferenceInjector) selectScalarValue(jsonParent, tfParent map[string]any) error {
+func (i *alternativeReferenceInjector) selectScalarValue(tfParent map[string]any) error {
 	configured := make([]string, 0, len(i.alternativeNames)+1)
 	selectedName := ""
 	var selectedValue any
 
 	for _, fieldName := range i.allFieldNames() {
-		jsonName := name.NewFromSnake(fieldName).LowerCamelComputed
-		if value, exists := jsonParent[jsonName]; exists && value != nil {
-			configured = append(configured, jsonName)
+		if value, exists := tfParent[fieldName]; exists && value != nil {
+			configured = append(configured, crdFieldName(fieldName))
 			selectedName = fieldName
 			selectedValue = value
 		}
@@ -240,43 +243,31 @@ func (i *alternativeReferenceInjector) removeAlternatives(tfParent map[string]an
 	}
 }
 
-// visitParents walks matching JSON and Terraform object trees until path is
-// exhausted, then calls visit for each corresponding parent object. JSON uses
-// lowerCamel field names while Terraform uses snake_case names. Nested object
-// collections are traversed element by element so references inside repeated
-// blocks are translated independently.
-func visitParents(
-	jsonNode any,
-	tfNode any,
-	path []string,
-	visit parentVisitor,
-) error {
-	jsonParent, jsonOK := jsonNode.(map[string]any)
-	tfParent, tfOK := tfNode.(map[string]any)
-	if !jsonOK || !tfOK {
+// crdFieldName returns the Crossplane spec field name for a Terraform field so
+// errors refer to the names users configure.
+func crdFieldName(tfName string) string {
+	return name.NewFromSnake(tfName).LowerCamelComputed
+}
+
+// visitParents walks the Terraform object tree until path is exhausted, then
+// calls visit for each parent object. Nested object collections are traversed
+// element by element so references inside repeated blocks are translated
+// independently.
+func visitParents(tfNode any, path []string, visit parentVisitor) error {
+	tfParent, ok := tfNode.(map[string]any)
+	if !ok {
 		return nil
 	}
 	if len(path) == 0 {
-		return visit(jsonParent, tfParent)
+		return visit(tfParent)
 	}
 
-	segment := path[0]
-	jsonChild := jsonParent[name.NewFromSnake(segment).LowerCamelComputed]
-	tfChild := tfParent[segment]
-
-	switch children := jsonChild.(type) {
+	switch children := tfParent[path[0]].(type) {
 	case map[string]any:
-		return visitParents(children, tfChild, path[1:], visit)
+		return visitParents(children, path[1:], visit)
 	case []any:
-		tfChildren, ok := tfChild.([]any)
-		if !ok {
-			return nil
-		}
-		for i := range children {
-			if i >= len(tfChildren) {
-				break
-			}
-			if err := visitParents(children[i], tfChildren[i], path[1:], visit); err != nil {
+		for _, child := range children {
+			if err := visitParents(child, path[1:], visit); err != nil {
 				return err
 			}
 		}
