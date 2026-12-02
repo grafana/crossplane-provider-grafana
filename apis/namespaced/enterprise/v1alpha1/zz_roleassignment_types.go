@@ -26,7 +26,7 @@ type RoleAssignmentInitParameters struct {
 	// (Set of Number) IDs of users that the role should be assigned to.
 	// IDs of users that the role should be assigned to.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedOrganizationUserRefs
 	// +crossplane:generate:reference:selectorFieldName=ObservedOrganizationUserSelector
 	// +listType=set
@@ -60,7 +60,7 @@ type RoleAssignmentInitParameters struct {
 	// (Set of Number) IDs of users that the role should be assigned to.
 	// IDs of users that the role should be assigned to.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedUserRefs
 	// +crossplane:generate:reference:selectorFieldName=ObservedUserSelector
 	// +listType=set
@@ -203,7 +203,7 @@ type RoleAssignmentParameters struct {
 	// (Set of Number) IDs of users that the role should be assigned to.
 	// IDs of users that the role should be assigned to.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedOrganizationUserRefs
 	// +crossplane:generate:reference:selectorFieldName=ObservedOrganizationUserSelector
 	// +kubebuilder:validation:Optional
@@ -239,7 +239,7 @@ type RoleAssignmentParameters struct {
 	// (Set of Number) IDs of users that the role should be assigned to.
 	// IDs of users that the role should be assigned to.
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedUserRefs
 	// +crossplane:generate:reference:selectorFieldName=ObservedUserSelector
 	// +kubebuilder:validation:Optional

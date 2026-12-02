@@ -888,7 +888,7 @@ func (mg *RoleAssignment) ResolveReferences(ctx context.Context, c client.Reader
 
 	mrsp, err = r.ResolveMultiple(ctx, reference.MultiNamespacedResolutionRequest{
 		CurrentValues: reference.FromFloatPtrValues(mg.Spec.ForProvider.ObservedOrganizationUsers),
-		Extract:       reference.ExternalName(),
+		Extract:       grafana.OrgLocalIDExtractor(),
 		Namespace:     mg.GetNamespace(),
 		References:    mg.Spec.ForProvider.ObservedOrganizationUserRefs,
 		Selector:      mg.Spec.ForProvider.ObservedOrganizationUserSelector,
@@ -922,7 +922,7 @@ func (mg *RoleAssignment) ResolveReferences(ctx context.Context, c client.Reader
 
 	mrsp, err = r.ResolveMultiple(ctx, reference.MultiNamespacedResolutionRequest{
 		CurrentValues: reference.FromFloatPtrValues(mg.Spec.ForProvider.ObservedUsers),
-		Extract:       reference.ExternalName(),
+		Extract:       grafana.OrgLocalIDExtractor(),
 		Namespace:     mg.GetNamespace(),
 		References:    mg.Spec.ForProvider.ObservedUserRefs,
 		Selector:      mg.Spec.ForProvider.ObservedUserSelector,
@@ -1024,7 +1024,7 @@ func (mg *RoleAssignment) ResolveReferences(ctx context.Context, c client.Reader
 
 	mrsp, err = r.ResolveMultiple(ctx, reference.MultiNamespacedResolutionRequest{
 		CurrentValues: reference.FromFloatPtrValues(mg.Spec.InitProvider.ObservedOrganizationUsers),
-		Extract:       reference.ExternalName(),
+		Extract:       grafana.OrgLocalIDExtractor(),
 		Namespace:     mg.GetNamespace(),
 		References:    mg.Spec.InitProvider.ObservedOrganizationUserRefs,
 		Selector:      mg.Spec.InitProvider.ObservedOrganizationUserSelector,
@@ -1058,7 +1058,7 @@ func (mg *RoleAssignment) ResolveReferences(ctx context.Context, c client.Reader
 
 	mrsp, err = r.ResolveMultiple(ctx, reference.MultiNamespacedResolutionRequest{
 		CurrentValues: reference.FromFloatPtrValues(mg.Spec.InitProvider.ObservedUsers),
-		Extract:       reference.ExternalName(),
+		Extract:       grafana.OrgLocalIDExtractor(),
 		Namespace:     mg.GetNamespace(),
 		References:    mg.Spec.InitProvider.ObservedUserRefs,
 		Selector:      mg.Spec.InitProvider.ObservedUserSelector,
@@ -1170,7 +1170,7 @@ func (mg *RoleAssignmentItem) ResolveReferences(ctx context.Context, c client.Re
 
 	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ObservedOrganizationUserID),
-		Extract:      reference.ExternalName(),
+		Extract:      grafana.OrgLocalIDExtractor(),
 		Namespace:    mg.GetNamespace(),
 		Reference:    mg.Spec.ForProvider.ObservedOrganizationUserRef,
 		Selector:     mg.Spec.ForProvider.ObservedOrganizationUserSelector,
@@ -1204,7 +1204,7 @@ func (mg *RoleAssignmentItem) ResolveReferences(ctx context.Context, c client.Re
 
 	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ObservedUserID),
-		Extract:      reference.ExternalName(),
+		Extract:      grafana.OrgLocalIDExtractor(),
 		Namespace:    mg.GetNamespace(),
 		Reference:    mg.Spec.ForProvider.ObservedUserRef,
 		Selector:     mg.Spec.ForProvider.ObservedUserSelector,
@@ -1306,7 +1306,7 @@ func (mg *RoleAssignmentItem) ResolveReferences(ctx context.Context, c client.Re
 
 	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ObservedOrganizationUserID),
-		Extract:      reference.ExternalName(),
+		Extract:      grafana.OrgLocalIDExtractor(),
 		Namespace:    mg.GetNamespace(),
 		Reference:    mg.Spec.InitProvider.ObservedOrganizationUserRef,
 		Selector:     mg.Spec.InitProvider.ObservedOrganizationUserSelector,
@@ -1340,7 +1340,7 @@ func (mg *RoleAssignmentItem) ResolveReferences(ctx context.Context, c client.Re
 
 	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ObservedUserID),
-		Extract:      reference.ExternalName(),
+		Extract:      grafana.OrgLocalIDExtractor(),
 		Namespace:    mg.GetNamespace(),
 		Reference:    mg.Spec.InitProvider.ObservedUserRef,
 		Selector:     mg.Spec.InitProvider.ObservedUserSelector,

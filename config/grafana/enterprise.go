@@ -67,7 +67,7 @@ func configureEnterprise(p *ujconfig.Provider) {
 			RefFieldName:      "TeamRefs",
 			SelectorFieldName: "TeamSelector",
 		}, "observed_teams", referenceWithFieldNames(observedRef(ossTeamType, "ObservedTeam"), "ObservedTeam", true))
-		addUserReferences(r, "users", "User", true, "", externalNameExtractor)
+		addUserReferences(r, "users", "User", true, "", orgLocalIDExtractor())
 		r.ExternalName = ujconfig.ExternalName{
 			SetIdentifierArgumentFn: ujconfig.NopSetIdentifierArgument,
 			GetExternalNameFn: func(tfstate map[string]any) (string, error) {
@@ -98,7 +98,7 @@ func configureEnterprise(p *ujconfig.Provider) {
 			RefFieldName:      "TeamRef",
 			SelectorFieldName: "TeamSelector",
 		}, "observed_team_id", observedRef(ossTeamType, "ObservedTeam"))
-		addUserReferences(r, "user_id", "User", false, "", externalNameExtractor)
+		addUserReferences(r, "user_id", "User", false, "", orgLocalIDExtractor())
 		r.TerraformCustomDiff = func(diff *terraform.InstanceDiff, state *terraform.InstanceState, config *terraform.ResourceConfig) (*terraform.InstanceDiff, error) {
 			// skip diff customization on create
 			if state == nil || state.Empty() {

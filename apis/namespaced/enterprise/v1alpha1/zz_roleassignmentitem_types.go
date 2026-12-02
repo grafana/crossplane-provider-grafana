@@ -18,7 +18,7 @@ type RoleAssignmentItemInitParameters struct {
 	// (String) the user onto which the role is to be assigned
 	// the user onto which the role is to be assigned
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedOrganizationUserRef
 	// +crossplane:generate:reference:selectorFieldName=ObservedOrganizationUserSelector
 	ObservedOrganizationUserID *string `json:"observedOrganizationUserId,omitempty" tf:"observed_organization_user_id,omitempty"`
@@ -50,7 +50,7 @@ type RoleAssignmentItemInitParameters struct {
 	// (String) the user onto which the role is to be assigned
 	// the user onto which the role is to be assigned
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedUserRef
 	// +crossplane:generate:reference:selectorFieldName=ObservedUserSelector
 	ObservedUserID *string `json:"observedUserId,omitempty" tf:"observed_user_id,omitempty"`
@@ -183,7 +183,7 @@ type RoleAssignmentItemParameters struct {
 	// (String) the user onto which the role is to be assigned
 	// the user onto which the role is to be assigned
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.OrganizationUser
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedOrganizationUserRef
 	// +crossplane:generate:reference:selectorFieldName=ObservedOrganizationUserSelector
 	// +kubebuilder:validation:Optional
@@ -217,7 +217,7 @@ type RoleAssignmentItemParameters struct {
 	// (String) the user onto which the role is to be assigned
 	// the user onto which the role is to be assigned
 	// +crossplane:generate:reference:type=github.com/grafana/crossplane-provider-grafana/v2/apis/observed/oss/v1alpha1.User
-	// +crossplane:generate:reference:extractor=github.com/crossplane/crossplane-runtime/v2/pkg/reference.ExternalName()
+	// +crossplane:generate:reference:extractor=github.com/grafana/crossplane-provider-grafana/v2/config/grafana.OrgLocalIDExtractor()
 	// +crossplane:generate:reference:refFieldName=ObservedUserRef
 	// +crossplane:generate:reference:selectorFieldName=ObservedUserSelector
 	// +kubebuilder:validation:Optional
