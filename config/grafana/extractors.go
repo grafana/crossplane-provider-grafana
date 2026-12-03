@@ -2,8 +2,10 @@ package grafana
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/crossplane/crossplane-runtime/v2/pkg/fieldpath"
+	"github.com/crossplane/crossplane-runtime/v2/pkg/meta"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/reference"
 	xpresource "github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 )
@@ -48,6 +50,25 @@ func FieldExtractor(field string) reference.ExtractValueFn {
 			return ""
 		}
 		return r
+	}
+}
+
+func orgLocalIDExtractor() string {
+	return fmt.Sprintf("%s.OrgLocalIDExtractor()", SelfPackagePath)
+}
+
+// OrgLocalIDExtractor returns the external name without the "<orgID>:" prefix
+// that the Terraform provider adds to the IDs of org-scoped resources, such as
+// grafana_organization_user. Fields that are parsed as plain numeric IDs need
+// the local part only.
+// nolint: golint
+func OrgLocalIDExtractor() reference.ExtractValueFn {
+	return func(mg xpresource.Managed) string {
+		id := meta.GetExternalName(mg)
+		if _, local, ok := strings.Cut(id, ":"); ok {
+			return local
+		}
+		return id
 	}
 }
 
