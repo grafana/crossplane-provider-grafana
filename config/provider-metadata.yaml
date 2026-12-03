@@ -7386,8 +7386,22 @@ resources:
                 dynamic_labels: data.grafana_oncall_label.test-dynamic-label
                 labels: data.grafana_oncall_label.test-label
                 provider: grafana.oncall
+            - name: integration_with_acknowledge_timeout
+              manifest: |-
+                {
+                  "acknowledge_timeout": 1800,
+                  "default_route": [
+                    {}
+                  ],
+                  "name": "integration_with_acknowledge_timeout",
+                  "provider": "${grafana.oncall}",
+                  "type": "webhook"
+                }
+              references:
+                provider: grafana.oncall
         argumentDocs:
             acknowledge_signal: (String) Template for sending a signal to acknowledge the Incident.
+            acknowledge_timeout: (Number) Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
             channel_id: (String) Slack channel id. Alerts will be directed to this channel in Slack.
             default_route: '(Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)'
             dynamic_labels: (List of Map of String) A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the grafana_oncall_label datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
