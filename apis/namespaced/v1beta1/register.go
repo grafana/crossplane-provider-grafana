@@ -7,8 +7,10 @@ package v1beta1
 import (
 	"reflect"
 
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+
+	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"sigs.k8s.io/controller-runtime/pkg/scheme"
 )
 
 // Package type metadata for modern namespaced API group.
@@ -19,7 +21,7 @@ const (
 
 var (
 	SchemeGroupVersion = schema.GroupVersion{Group: Group, Version: Version}
-	SchemeBuilder      = &scheme.Builder{GroupVersion: SchemeGroupVersion}
+	SchemeBuilder      = runtime.NewSchemeBuilder(addKnownTypes)
 )
 
 // ProviderConfig type metadata.
@@ -56,10 +58,12 @@ var (
 	ClusterProviderConfigListGroupVersionKind = SchemeGroupVersion.WithKind(ClusterProviderConfigListKind)
 )
 
-func init() {
-	SchemeBuilder.Register(&ProviderConfig{}, &ProviderConfigList{})
-	SchemeBuilder.Register(&ClusterProviderConfig{}, &ClusterProviderConfigList{})
-	SchemeBuilder.Register(&ProviderConfigUsage{}, &ProviderConfigUsageList{})
+func addKnownTypes(s *runtime.Scheme) error {
+	s.AddKnownTypes(SchemeGroupVersion, &ProviderConfig{}, &ProviderConfigList{})
+	s.AddKnownTypes(SchemeGroupVersion, &ClusterProviderConfig{}, &ClusterProviderConfigList{})
+	s.AddKnownTypes(SchemeGroupVersion, &ProviderConfigUsage{}, &ProviderConfigUsageList{})
+	metav1.AddToGroupVersion(s, SchemeGroupVersion)
+	return nil
 }
 
 // AddToScheme registers the types in the namespaced v1beta1 API group into the supplied scheme.
