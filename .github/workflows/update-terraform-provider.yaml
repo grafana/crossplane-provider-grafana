@@ -68,6 +68,15 @@ jobs:
           fi
 
           echo "version=${version}" >> "$GITHUB_OUTPUT"
+          # Major upgrades require migrating Go imports and reviewing generated resources.
+          module=$(go mod edit -json | jq -er '
+            [.Require[] | select(.Path | test("^github\\.com/grafana/terraform-provider-grafana/v[0-9]+$"))]
+            | if length == 1 then .[0].Path else error("expected one Terraform provider dependency") end')
+          if [[ "${version%%.*}" != "${module##*/}" ]]; then
+            echo "::error::Manual major upgrade required: ${module} cannot be bumped to ${version}. Update the module path and imports, then regenerate the provider."
+            exit 1
+          fi
+          echo "module=${module}" >> "$GITHUB_OUTPUT"
           echo "branch=automated/update-terraform-provider-${version}" >> "$GITHUB_OUTPUT"
 
           # Render the base PR body from the template. A "manual intervention"
@@ -112,11 +121,12 @@ jobs:
       - name: Commit version bump
         if: steps.branch.outputs.exists == 'false'
         env:
+          MODULE: ${{ steps.params.outputs.module }}
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
           VERSION: ${{ steps.params.outputs.version }}
           BRANCH: ${{ steps.params.outputs.branch }}
         run: |
-          go get "github.com/grafana/terraform-provider-grafana/v4@${VERSION}"
+          go get "${MODULE}@${VERSION}"
 
           git add go.mod go.sum
           ./.github/workflows/scripts/create-signed-commit.sh "$BRANCH" \
