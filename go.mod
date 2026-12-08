@@ -10,7 +10,7 @@ require (
 	github.com/crossplane/crossplane/apis/v2 v2.5.0
 	github.com/crossplane/upjet/v2 v2.2.0
 	github.com/google/go-cmp v0.7.0
-	github.com/grafana/synthetic-monitoring-agent v0.71.1
+	github.com/grafana/synthetic-monitoring-agent v0.72.0
 	github.com/grafana/synthetic-monitoring-api-go-client v0.21.0
 	github.com/grafana/terraform-provider-grafana/v5 v5.1.0
 	github.com/hashicorp/terraform-json v0.29.0
@@ -34,6 +34,7 @@ require (
 	cloud.google.com/go v0.123.0 // indirect
 	connectrpc.com/connect v1.18.1 // indirect
 	cuelang.org/go v0.11.2 // indirect
+	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/agext/levenshtein v1.2.3 // indirect
 	github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b // indirect
 	github.com/antchfx/htmlquery v1.3.6 // indirect
@@ -197,7 +198,7 @@ require (
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/stretchr/objx v0.8.0 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
-	github.com/tdewolff/parse/v2 v2.8.20 // indirect
+	github.com/tdewolff/parse/v2 v2.25.0 // indirect
 	github.com/tidwall/gjson v1.20.0 // indirect
 	github.com/tidwall/match v1.2.0 // indirect
 	github.com/tidwall/pretty v1.2.1 // indirect
