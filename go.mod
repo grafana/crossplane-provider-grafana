@@ -12,7 +12,7 @@ require (
 	github.com/google/go-cmp v0.7.0
 	github.com/grafana/synthetic-monitoring-agent v0.72.0
 	github.com/grafana/synthetic-monitoring-api-go-client v0.21.0
-	github.com/grafana/terraform-provider-grafana/v5 v5.1.0
+	github.com/grafana/terraform-provider-grafana/v5 v5.2.0
 	github.com/hashicorp/terraform-json v0.29.0
 	github.com/hashicorp/terraform-plugin-framework v1.15.0
 	github.com/hashicorp/terraform-plugin-go v0.30.0
