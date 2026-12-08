@@ -141,6 +141,10 @@ spec:
                     description: The collector URL Grafana Cloud Frontend Observability.
                       Use this endpoint to send your Telemetry.
                     type: string
+                  datasource:
+                    description: The backend the Frontend Observability App's telemetry
+                      is queried from (`loki` or `pinot`).
+                    type: string
                   extraLogAttributes:
                     additionalProperties:
                       type: string

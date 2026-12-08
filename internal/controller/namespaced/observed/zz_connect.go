@@ -13,7 +13,7 @@ import (
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	clients "github.com/grafana/crossplane-provider-grafana/v2/internal/clients"
 	tfdatasource "github.com/grafana/crossplane-provider-grafana/v2/pkg/tfdatasource"
-	grafanaProvider "github.com/grafana/terraform-provider-grafana/v4/pkg/provider"
+	grafanaProvider "github.com/grafana/terraform-provider-grafana/v5/pkg/provider"
 	terraformSDK "github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )

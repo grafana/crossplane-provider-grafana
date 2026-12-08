@@ -71,11 +71,17 @@ type StackObservation struct {
 	// Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoAvailabilityZones []string `json:"fleetManagementPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+	FleetManagementPrivateConnectivityInfoDomainNames []string `json:"fleetManagementPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoPrivateDNS *string `json:"fleetManagementPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoRegions []string `json:"fleetManagementPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+	FleetManagementPrivateConnectivityInfoServiceAttachment *string `json:"fleetManagementPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoServiceName *string `json:"fleetManagementPrivateConnectivityInfoServiceName,omitempty"`
@@ -109,11 +115,17 @@ type StackObservation struct {
 	// Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoAvailabilityZones []string `json:"graphitePrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+	GraphitePrivateConnectivityInfoDomainNames []string `json:"graphitePrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoPrivateDNS *string `json:"graphitePrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoRegions []string `json:"graphitePrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+	GraphitePrivateConnectivityInfoServiceAttachment *string `json:"graphitePrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoServiceName *string `json:"graphitePrivateConnectivityInfoServiceName,omitempty"`
@@ -144,11 +156,17 @@ type StackObservation struct {
 	// Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoAvailabilityZones []string `json:"logsPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+	LogsPrivateConnectivityInfoDomainNames []string `json:"logsPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoPrivateDNS *string `json:"logsPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoRegions []string `json:"logsPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+	LogsPrivateConnectivityInfoServiceAttachment *string `json:"logsPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoServiceName *string `json:"logsPrivateConnectivityInfoServiceName,omitempty"`
@@ -180,11 +198,17 @@ type StackObservation struct {
 	// Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoAvailabilityZones []string `json:"otlpPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+	OtlpPrivateConnectivityInfoDomainNames []string `json:"otlpPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoPrivateDNS *string `json:"otlpPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoRegions []string `json:"otlpPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+	OtlpPrivateConnectivityInfoServiceAttachment *string `json:"otlpPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoServiceName *string `json:"otlpPrivateConnectivityInfoServiceName,omitempty"`
@@ -198,11 +222,17 @@ type StackObservation struct {
 	// Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcAPIPrivateConnectivityInfoAvailabilityZones []string `json:"pdcAPIPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+	PdcAPIPrivateConnectivityInfoDomainNames []string `json:"pdcAPIPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcAPIPrivateConnectivityInfoPrivateDNS *string `json:"pdcAPIPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcAPIPrivateConnectivityInfoRegions []string `json:"pdcAPIPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+	PdcAPIPrivateConnectivityInfoServiceAttachment *string `json:"pdcAPIPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcAPIPrivateConnectivityInfoServiceName *string `json:"pdcAPIPrivateConnectivityInfoServiceName,omitempty"`
@@ -213,11 +243,17 @@ type StackObservation struct {
 	// Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoAvailabilityZones []string `json:"pdcGatewayPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+	PdcGatewayPrivateConnectivityInfoDomainNames []string `json:"pdcGatewayPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoPrivateDNS *string `json:"pdcGatewayPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoRegions []string `json:"pdcGatewayPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+	PdcGatewayPrivateConnectivityInfoServiceAttachment *string `json:"pdcGatewayPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoServiceName *string `json:"pdcGatewayPrivateConnectivityInfoServiceName,omitempty"`
@@ -236,11 +272,17 @@ type StackObservation struct {
 	// Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoAvailabilityZones []string `json:"profilesPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+	ProfilesPrivateConnectivityInfoDomainNames []string `json:"profilesPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoPrivateDNS *string `json:"profilesPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoRegions []string `json:"profilesPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+	ProfilesPrivateConnectivityInfoServiceAttachment *string `json:"profilesPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoServiceName *string `json:"profilesPrivateConnectivityInfoServiceName,omitempty"`
@@ -266,11 +308,17 @@ type StackObservation struct {
 	// Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoAvailabilityZones []string `json:"prometheusPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+	PrometheusPrivateConnectivityInfoDomainNames []string `json:"prometheusPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoPrivateDNS *string `json:"prometheusPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoRegions []string `json:"prometheusPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+	PrometheusPrivateConnectivityInfoServiceAttachment *string `json:"prometheusPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoServiceName *string `json:"prometheusPrivateConnectivityInfoServiceName,omitempty"`
@@ -313,11 +361,17 @@ type StackObservation struct {
 	// Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoAvailabilityZones []string `json:"tracesPrivateConnectivityInfoAvailabilityZones,omitempty"`
 
+	// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+	TracesPrivateConnectivityInfoDomainNames []string `json:"tracesPrivateConnectivityInfoDomainNames,omitempty"`
+
 	// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoPrivateDNS *string `json:"tracesPrivateConnectivityInfoPrivateDNS,omitempty"`
 
 	// Regions for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoRegions []string `json:"tracesPrivateConnectivityInfoRegions,omitempty"`
+
+	// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+	TracesPrivateConnectivityInfoServiceAttachment *string `json:"tracesPrivateConnectivityInfoServiceAttachment,omitempty"`
 
 	// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoServiceName *string `json:"tracesPrivateConnectivityInfoServiceName,omitempty"`

@@ -84,6 +84,11 @@ func (in *AppObservation) DeepCopyInto(out *AppObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Datasource != nil {
+		in, out := &in.Datasource, &out.Datasource
+		*out = new(string)
+		**out = **in
+	}
 	if in.ExtraLogAttributes != nil {
 		in, out := &in.ExtraLogAttributes, &out.ExtraLogAttributes
 		*out = make(map[string]string, len(*in))

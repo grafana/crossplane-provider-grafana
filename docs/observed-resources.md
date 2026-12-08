@@ -245,10 +245,10 @@ examples-generated/observed/      — example YAML manifests per data source
 
 ### Keeping up with provider upgrades
 
-When `github.com/grafana/terraform-provider-grafana/v4` is bumped, run:
+When `github.com/grafana/terraform-provider-grafana/v5` is bumped, run:
 
 ```bash
-go get github.com/grafana/terraform-provider-grafana/v4@latest
+go get github.com/grafana/terraform-provider-grafana/v5@latest
 make generate
 git diff  # review new/changed/removed files
 ```

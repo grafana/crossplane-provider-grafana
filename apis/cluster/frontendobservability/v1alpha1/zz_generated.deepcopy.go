@@ -64,6 +64,11 @@ func (in *AppInitParameters) DeepCopyInto(out *AppInitParameters) {
 		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Datasource != nil {
+		in, out := &in.Datasource, &out.Datasource
+		*out = new(string)
+		**out = **in
+	}
 	if in.ExtraLogAttributes != nil {
 		in, out := &in.ExtraLogAttributes, &out.ExtraLogAttributes
 		*out = make(map[string]*string, len(*in))
@@ -169,6 +174,11 @@ func (in *AppObservation) DeepCopyInto(out *AppObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Datasource != nil {
+		in, out := &in.Datasource, &out.Datasource
+		*out = new(string)
+		**out = **in
+	}
 	if in.ExtraLogAttributes != nil {
 		in, out := &in.ExtraLogAttributes, &out.ExtraLogAttributes
 		*out = make(map[string]*string, len(*in))
@@ -251,6 +261,11 @@ func (in *AppParameters) DeepCopyInto(out *AppParameters) {
 		in, out := &in.CloudStackSelector, &out.CloudStackSelector
 		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.Datasource != nil {
+		in, out := &in.Datasource, &out.Datasource
+		*out = new(string)
+		**out = **in
 	}
 	if in.ExtraLogAttributes != nil {
 		in, out := &in.ExtraLogAttributes, &out.ExtraLogAttributes

@@ -38,6 +38,7 @@ spec:
       type: stack
     scopes:
     - stacks:read
+    - asserts-graph:write
     - metrics:read
     - metrics:write
 

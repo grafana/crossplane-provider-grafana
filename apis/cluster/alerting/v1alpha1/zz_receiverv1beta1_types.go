@@ -464,9 +464,9 @@ type HMACConfigInitParameters struct {
 	// The header in which the HMAC signature will be included.
 	Header *string `json:"header,omitempty" tf:"header,omitempty"`
 
-	// (String, Sensitive) Secret Required when the block is set.
-	// Secret Required when the block is set.
-	SecretSecretRef *v2.SecretKeySelector `json:"secretSecretRef,omitempty" tf:"-"`
+	// (String, Sensitive) Secret
+	// Secret
+	SecretSecretRef v2.SecretKeySelector `json:"secretSecretRef" tf:"-"`
 
 	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
 	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
@@ -491,10 +491,10 @@ type HMACConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	Header *string `json:"header,omitempty" tf:"header,omitempty"`
 
-	// (String, Sensitive) Secret Required when the block is set.
-	// Secret Required when the block is set.
+	// (String, Sensitive) Secret
+	// Secret
 	// +kubebuilder:validation:Optional
-	SecretSecretRef *v2.SecretKeySelector `json:"secretSecretRef,omitempty" tf:"-"`
+	SecretSecretRef v2.SecretKeySelector `json:"secretSecretRef" tf:"-"`
 
 	// (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
 	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
@@ -504,22 +504,19 @@ type HMACConfigParameters struct {
 
 type HTTPConfigInitParameters struct {
 
-	// (Block, Optional) OAuth2 configuration options (see below for nested schema)
-	// OAuth2 configuration options
+	// (Attributes) OAuth2 configuration options (see below for nested schema)
 	Oauth2 *Oauth2InitParameters `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
 }
 
 type HTTPConfigObservation struct {
 
-	// (Block, Optional) OAuth2 configuration options (see below for nested schema)
-	// OAuth2 configuration options
+	// (Attributes) OAuth2 configuration options (see below for nested schema)
 	Oauth2 *Oauth2Observation `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
 }
 
 type HTTPConfigParameters struct {
 
-	// (Block, Optional) OAuth2 configuration options (see below for nested schema)
-	// OAuth2 configuration options
+	// (Attributes) OAuth2 configuration options (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Oauth2 *Oauth2Parameters `json:"oauth2,omitempty" tf:"oauth2,omitempty"`
 }
@@ -924,7 +921,6 @@ type MqttV1InitParameters struct {
 	Retain *bool `json:"retain,omitempty" tf:"retain,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// TLS configuration options
 	TLSConfig *TLSConfigInitParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
 	// (String) Topic
@@ -971,7 +967,6 @@ type MqttV1Observation struct {
 	Retain *bool `json:"retain,omitempty" tf:"retain,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// TLS configuration options
 	TLSConfig *TLSConfigObservation `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
 	// (String) Topic
@@ -1030,7 +1025,6 @@ type MqttV1Parameters struct {
 	Retain *bool `json:"retain,omitempty" tf:"retain,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// TLS configuration options
 	// +kubebuilder:validation:Optional
 	TLSConfig *TLSConfigParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
@@ -1053,20 +1047,19 @@ type MqttV1Parameters struct {
 type Oauth2InitParameters struct {
 
 	// (String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
-	// Client ID to use when authenticating. Required when the block is set.
+	// Client ID to use when authenticating.
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
-	// (String, Sensitive) Client secret to use when authenticating. Required when the block is set.
-	// Client secret to use when authenticating. Required when the block is set.
-	ClientSecretSecretRef *v2.SecretKeySelector `json:"clientSecretSecretRef,omitempty" tf:"-"`
+	// (String, Sensitive) Client secret to use when authenticating.
+	// Client secret to use when authenticating.
+	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
 	// (Map of String) Optional parameters to append to the access token request.
 	// Optional parameters to append to the access token request.
 	// +mapType=granular
 	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
 
-	// (Block, Optional) Optional proxy configuration. (see below for nested schema)
-	// Optional proxy configuration.
+	// (Attributes) Optional proxy configuration. (see below for nested schema)
 	ProxyConfig *ProxyConfigInitParameters `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
 
 	// (List of String) Optional scopes to request when obtaining an access token.
@@ -1074,18 +1067,17 @@ type Oauth2InitParameters struct {
 	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// Optional TLS configuration options for OAuth2 requests.
 	TLSConfig *Oauth2TLSConfigInitParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
-	// (String) URL for the access token endpoint. Required when the block is set.
-	// URL for the access token endpoint. Required when the block is set.
+	// (String) URL for the access token endpoint.
+	// URL for the access token endpoint.
 	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
 }
 
 type Oauth2Observation struct {
 
 	// (String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
-	// Client ID to use when authenticating. Required when the block is set.
+	// Client ID to use when authenticating.
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
 	// (Map of String) Optional parameters to append to the access token request.
@@ -1093,8 +1085,7 @@ type Oauth2Observation struct {
 	// +mapType=granular
 	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
 
-	// (Block, Optional) Optional proxy configuration. (see below for nested schema)
-	// Optional proxy configuration.
+	// (Attributes) Optional proxy configuration. (see below for nested schema)
 	ProxyConfig *ProxyConfigObservation `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
 
 	// (List of String) Optional scopes to request when obtaining an access token.
@@ -1102,25 +1093,24 @@ type Oauth2Observation struct {
 	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// Optional TLS configuration options for OAuth2 requests.
 	TLSConfig *Oauth2TLSConfigObservation `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
-	// (String) URL for the access token endpoint. Required when the block is set.
-	// URL for the access token endpoint. Required when the block is set.
+	// (String) URL for the access token endpoint.
+	// URL for the access token endpoint.
 	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
 }
 
 type Oauth2Parameters struct {
 
 	// (String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
-	// Client ID to use when authenticating. Required when the block is set.
+	// Client ID to use when authenticating.
 	// +kubebuilder:validation:Optional
-	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
+	ClientID *string `json:"clientId" tf:"client_id,omitempty"`
 
-	// (String, Sensitive) Client secret to use when authenticating. Required when the block is set.
-	// Client secret to use when authenticating. Required when the block is set.
+	// (String, Sensitive) Client secret to use when authenticating.
+	// Client secret to use when authenticating.
 	// +kubebuilder:validation:Optional
-	ClientSecretSecretRef *v2.SecretKeySelector `json:"clientSecretSecretRef,omitempty" tf:"-"`
+	ClientSecretSecretRef v2.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
 	// (Map of String) Optional parameters to append to the access token request.
 	// Optional parameters to append to the access token request.
@@ -1128,8 +1118,7 @@ type Oauth2Parameters struct {
 	// +mapType=granular
 	EndpointParams map[string]*string `json:"endpointParams,omitempty" tf:"endpoint_params,omitempty"`
 
-	// (Block, Optional) Optional proxy configuration. (see below for nested schema)
-	// Optional proxy configuration.
+	// (Attributes) Optional proxy configuration. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	ProxyConfig *ProxyConfigParameters `json:"proxyConfig,omitempty" tf:"proxy_config,omitempty"`
 
@@ -1139,14 +1128,13 @@ type Oauth2Parameters struct {
 	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// Optional TLS configuration options for OAuth2 requests.
 	// +kubebuilder:validation:Optional
 	TLSConfig *Oauth2TLSConfigParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
-	// (String) URL for the access token endpoint. Required when the block is set.
-	// URL for the access token endpoint. Required when the block is set.
+	// (String) URL for the access token endpoint.
+	// URL for the access token endpoint.
 	// +kubebuilder:validation:Optional
-	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
+	TokenURL *string `json:"tokenUrl" tf:"token_url,omitempty"`
 }
 
 type Oauth2TLSConfigInitParameters struct {
@@ -1656,8 +1644,8 @@ type PagerdutyV1Parameters struct {
 
 type PayloadInitParameters struct {
 
-	// (String) Custom payload template. Required when the block is set.
-	// Custom payload template. Required when the block is set.
+	// (String) Custom payload template.
+	// Custom payload template.
 	Template *string `json:"template,omitempty" tf:"template,omitempty"`
 
 	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
@@ -1668,8 +1656,8 @@ type PayloadInitParameters struct {
 
 type PayloadObservation struct {
 
-	// (String) Custom payload template. Required when the block is set.
-	// Custom payload template. Required when the block is set.
+	// (String) Custom payload template.
+	// Custom payload template.
 	Template *string `json:"template,omitempty" tf:"template,omitempty"`
 
 	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
@@ -1680,10 +1668,10 @@ type PayloadObservation struct {
 
 type PayloadParameters struct {
 
-	// (String) Custom payload template. Required when the block is set.
-	// Custom payload template. Required when the block is set.
+	// (String) Custom payload template.
+	// Custom payload template.
 	// +kubebuilder:validation:Optional
-	Template *string `json:"template,omitempty" tf:"template,omitempty"`
+	Template *string `json:"template" tf:"template,omitempty"`
 
 	// (Map of String) Optionally provide a variables to be used in the payload template. They will be available in the template as .Vars.<variable_name>.
 	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
@@ -2889,8 +2877,7 @@ type SnsV1InitParameters struct {
 	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
 	PhoneNumber *string `json:"phoneNumber,omitempty" tf:"phone_number,omitempty"`
 
-	// (Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
-	// Configures AWS's Signature Verification 4 signing process to sign requests
+	// (Attributes) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
 	Sigv4 *Sigv4InitParameters `json:"sigv4,omitempty" tf:"sigv4,omitempty"`
 
 	// (String) Optional subject. You can use templates to customize this field
@@ -2933,8 +2920,7 @@ type SnsV1Observation struct {
 	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
 	PhoneNumber *string `json:"phoneNumber,omitempty" tf:"phone_number,omitempty"`
 
-	// (Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
-	// Configures AWS's Signature Verification 4 signing process to sign requests
+	// (Attributes) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
 	Sigv4 *Sigv4Observation `json:"sigv4,omitempty" tf:"sigv4,omitempty"`
 
 	// (String) Optional subject. You can use templates to customize this field
@@ -2982,8 +2968,7 @@ type SnsV1Parameters struct {
 	// +kubebuilder:validation:Optional
 	PhoneNumber *string `json:"phoneNumber,omitempty" tf:"phone_number,omitempty"`
 
-	// (Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
-	// Configures AWS's Signature Verification 4 signing process to sign requests
+	// (Attributes) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Sigv4 *Sigv4Parameters `json:"sigv4,omitempty" tf:"sigv4,omitempty"`
 
@@ -3559,12 +3544,10 @@ type WebhookV1InitParameters struct {
 	// Whether to disable sending resolve messages. Defaults to `false`.
 	DisableResolveMessage *bool `json:"disableResolveMessage,omitempty" tf:"disable_resolve_message,omitempty"`
 
-	// (Block, Optional) HMAC signature configuration options (see below for nested schema)
-	// HMAC signature configuration options
+	// (Attributes) HMAC signature configuration options (see below for nested schema)
 	HMACConfig *HMACConfigInitParameters `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
 
-	// (Block, Optional) Common HTTP client options. (see below for nested schema)
-	// Common HTTP client options.
+	// (Attributes) Common HTTP client options. (see below for nested schema)
 	HTTPConfig *HTTPConfigInitParameters `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
 
 	// (String) HTTP Method
@@ -3584,12 +3567,10 @@ type WebhookV1InitParameters struct {
 	// Templated message to be used in the payload's "message" field.
 	Message *string `json:"message,omitempty" tf:"message,omitempty"`
 
-	// (Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
-	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+	// (Attributes) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
 	Payload *PayloadInitParameters `json:"payload,omitempty" tf:"payload,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// TLS configuration options
 	TLSConfig *WebhookV1TLSConfigInitParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
 	// (String) The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
@@ -3619,12 +3600,10 @@ type WebhookV1Observation struct {
 	// Whether to disable sending resolve messages. Defaults to `false`.
 	DisableResolveMessage *bool `json:"disableResolveMessage,omitempty" tf:"disable_resolve_message,omitempty"`
 
-	// (Block, Optional) HMAC signature configuration options (see below for nested schema)
-	// HMAC signature configuration options
+	// (Attributes) HMAC signature configuration options (see below for nested schema)
 	HMACConfig *HMACConfigObservation `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
 
-	// (Block, Optional) Common HTTP client options. (see below for nested schema)
-	// Common HTTP client options.
+	// (Attributes) Common HTTP client options. (see below for nested schema)
 	HTTPConfig *HTTPConfigObservation `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
 
 	// (String) HTTP Method
@@ -3644,12 +3623,10 @@ type WebhookV1Observation struct {
 	// Templated message to be used in the payload's "message" field.
 	Message *string `json:"message,omitempty" tf:"message,omitempty"`
 
-	// (Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
-	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+	// (Attributes) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
 	Payload *PayloadObservation `json:"payload,omitempty" tf:"payload,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// TLS configuration options
 	TLSConfig *WebhookV1TLSConfigObservation `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
 	// (String) The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
@@ -3692,13 +3669,11 @@ type WebhookV1Parameters struct {
 	// +kubebuilder:validation:Optional
 	DisableResolveMessage *bool `json:"disableResolveMessage,omitempty" tf:"disable_resolve_message,omitempty"`
 
-	// (Block, Optional) HMAC signature configuration options (see below for nested schema)
-	// HMAC signature configuration options
+	// (Attributes) HMAC signature configuration options (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	HMACConfig *HMACConfigParameters `json:"hmacConfig,omitempty" tf:"hmac_config,omitempty"`
 
-	// (Block, Optional) Common HTTP client options. (see below for nested schema)
-	// Common HTTP client options.
+	// (Attributes) Common HTTP client options. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	HTTPConfig *HTTPConfigParameters `json:"httpConfig,omitempty" tf:"http_config,omitempty"`
 
@@ -3723,13 +3698,11 @@ type WebhookV1Parameters struct {
 	// +kubebuilder:validation:Optional
 	Message *string `json:"message,omitempty" tf:"message,omitempty"`
 
-	// (Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
-	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+	// (Attributes) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Payload *PayloadParameters `json:"payload,omitempty" tf:"payload,omitempty"`
 
 	// was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-	// TLS configuration options
 	// +kubebuilder:validation:Optional
 	TLSConfig *WebhookV1TLSConfigParameters `json:"tlsConfig,omitempty" tf:"tls_config,omitempty"`
 
@@ -3824,7 +3797,7 @@ type WecomV1InitParameters struct {
 	// Message Type
 	MsgType *string `json:"msgType,omitempty" tf:"msg_type,omitempty"`
 
-	// (String, Sensitive) Secret Required when the block is set.
+	// (String, Sensitive) Secret
 	// Required if using APIAPP
 	SecretSecretRef *v2.SecretKeySelector `json:"secretSecretRef,omitempty" tf:"-"`
 
@@ -3916,7 +3889,7 @@ type WecomV1Parameters struct {
 	// +kubebuilder:validation:Optional
 	MsgType *string `json:"msgType,omitempty" tf:"msg_type,omitempty"`
 
-	// (String, Sensitive) Secret Required when the block is set.
+	// (String, Sensitive) Secret
 	// Required if using APIAPP
 	// +kubebuilder:validation:Optional
 	SecretSecretRef *v2.SecretKeySelector `json:"secretSecretRef,omitempty" tf:"-"`

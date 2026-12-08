@@ -4483,6 +4483,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.FleetManagementPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.FleetManagementPrivateConnectivityInfoDomainNames, &out.FleetManagementPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.FleetManagementPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.FleetManagementPrivateConnectivityInfoPrivateDNS, &out.FleetManagementPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4498,6 +4509,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.FleetManagementPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.FleetManagementPrivateConnectivityInfoServiceAttachment, &out.FleetManagementPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.FleetManagementPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.FleetManagementPrivateConnectivityInfoServiceName, &out.FleetManagementPrivateConnectivityInfoServiceName
@@ -4566,6 +4582,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.GraphitePrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.GraphitePrivateConnectivityInfoDomainNames, &out.GraphitePrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.GraphitePrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.GraphitePrivateConnectivityInfoPrivateDNS, &out.GraphitePrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4581,6 +4608,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.GraphitePrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.GraphitePrivateConnectivityInfoServiceAttachment, &out.GraphitePrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.GraphitePrivateConnectivityInfoServiceName != nil {
 		in, out := &in.GraphitePrivateConnectivityInfoServiceName, &out.GraphitePrivateConnectivityInfoServiceName
@@ -4665,6 +4697,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.LogsPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.LogsPrivateConnectivityInfoDomainNames, &out.LogsPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.LogsPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.LogsPrivateConnectivityInfoPrivateDNS, &out.LogsPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4680,6 +4723,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.LogsPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.LogsPrivateConnectivityInfoServiceAttachment, &out.LogsPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.LogsPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.LogsPrivateConnectivityInfoServiceName, &out.LogsPrivateConnectivityInfoServiceName
@@ -4748,6 +4796,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.OtlpPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.OtlpPrivateConnectivityInfoDomainNames, &out.OtlpPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.OtlpPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.OtlpPrivateConnectivityInfoPrivateDNS, &out.OtlpPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4763,6 +4822,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.OtlpPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.OtlpPrivateConnectivityInfoServiceAttachment, &out.OtlpPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.OtlpPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.OtlpPrivateConnectivityInfoServiceName, &out.OtlpPrivateConnectivityInfoServiceName
@@ -4796,6 +4860,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.PdcAPIPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.PdcAPIPrivateConnectivityInfoDomainNames, &out.PdcAPIPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.PdcAPIPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.PdcAPIPrivateConnectivityInfoPrivateDNS, &out.PdcAPIPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4811,6 +4886,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.PdcAPIPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.PdcAPIPrivateConnectivityInfoServiceAttachment, &out.PdcAPIPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.PdcAPIPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.PdcAPIPrivateConnectivityInfoServiceName, &out.PdcAPIPrivateConnectivityInfoServiceName
@@ -4839,6 +4919,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.PdcGatewayPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.PdcGatewayPrivateConnectivityInfoDomainNames, &out.PdcGatewayPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.PdcGatewayPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.PdcGatewayPrivateConnectivityInfoPrivateDNS, &out.PdcGatewayPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4854,6 +4945,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.PdcGatewayPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.PdcGatewayPrivateConnectivityInfoServiceAttachment, &out.PdcGatewayPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.PdcGatewayPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.PdcGatewayPrivateConnectivityInfoServiceName, &out.PdcGatewayPrivateConnectivityInfoServiceName
@@ -4897,6 +4993,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.ProfilesPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.ProfilesPrivateConnectivityInfoDomainNames, &out.ProfilesPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.ProfilesPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.ProfilesPrivateConnectivityInfoPrivateDNS, &out.ProfilesPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4912,6 +5019,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.ProfilesPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.ProfilesPrivateConnectivityInfoServiceAttachment, &out.ProfilesPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.ProfilesPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.ProfilesPrivateConnectivityInfoServiceName, &out.ProfilesPrivateConnectivityInfoServiceName
@@ -4970,6 +5082,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.PrometheusPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.PrometheusPrivateConnectivityInfoDomainNames, &out.PrometheusPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.PrometheusPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.PrometheusPrivateConnectivityInfoPrivateDNS, &out.PrometheusPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -4985,6 +5108,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.PrometheusPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.PrometheusPrivateConnectivityInfoServiceAttachment, &out.PrometheusPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.PrometheusPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.PrometheusPrivateConnectivityInfoServiceName, &out.PrometheusPrivateConnectivityInfoServiceName
@@ -5073,6 +5201,17 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 			}
 		}
 	}
+	if in.TracesPrivateConnectivityInfoDomainNames != nil {
+		in, out := &in.TracesPrivateConnectivityInfoDomainNames, &out.TracesPrivateConnectivityInfoDomainNames
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.TracesPrivateConnectivityInfoPrivateDNS != nil {
 		in, out := &in.TracesPrivateConnectivityInfoPrivateDNS, &out.TracesPrivateConnectivityInfoPrivateDNS
 		*out = new(string)
@@ -5088,6 +5227,11 @@ func (in *StackObservation) DeepCopyInto(out *StackObservation) {
 				**out = **in
 			}
 		}
+	}
+	if in.TracesPrivateConnectivityInfoServiceAttachment != nil {
+		in, out := &in.TracesPrivateConnectivityInfoServiceAttachment, &out.TracesPrivateConnectivityInfoServiceAttachment
+		*out = new(string)
+		**out = **in
 	}
 	if in.TracesPrivateConnectivityInfoServiceName != nil {
 		in, out := &in.TracesPrivateConnectivityInfoServiceName, &out.TracesPrivateConnectivityInfoServiceName

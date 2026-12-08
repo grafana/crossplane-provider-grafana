@@ -169,6 +169,13 @@
               },
               "type": "array"
             },
+            "fleetManagementPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "fleetManagementPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -179,6 +186,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "fleetManagementPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "fleetManagementPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)",
@@ -230,6 +241,13 @@
               },
               "type": "array"
             },
+            "graphitePrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Graphite (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "graphitePrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -240,6 +258,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "graphitePrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "graphitePrivateConnectivityInfoServiceName": {
               "description": "Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)",
@@ -291,6 +313,13 @@
               },
               "type": "array"
             },
+            "logsPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Logs (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "logsPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -301,6 +330,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "logsPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "logsPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Logs when using AWS PrivateLink (only for AWS stacks)",
@@ -351,6 +384,13 @@
               },
               "type": "array"
             },
+            "otlpPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for OTLP (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "otlpPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -361,6 +401,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "otlpPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "otlpPrivateConnectivityInfoServiceName": {
               "description": "Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)",
@@ -384,6 +428,13 @@
               },
               "type": "array"
             },
+            "pdcAPIPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for PDC's API (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "pdcAPIPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -394,6 +445,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "pdcAPIPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "pdcAPIPrivateConnectivityInfoServiceName": {
               "description": "Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)",
@@ -413,6 +468,13 @@
               },
               "type": "array"
             },
+            "pdcGatewayPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "pdcGatewayPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -423,6 +485,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "pdcGatewayPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "pdcGatewayPrivateConnectivityInfoServiceName": {
               "description": "Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)",
@@ -453,6 +519,13 @@
               },
               "type": "array"
             },
+            "profilesPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Profiles (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "profilesPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -463,6 +536,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "profilesPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "profilesPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)",
@@ -504,6 +581,13 @@
               },
               "type": "array"
             },
+            "prometheusPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Prometheus (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "prometheusPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -514,6 +598,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "prometheusPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "prometheusPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)",
@@ -577,6 +665,13 @@
               },
               "type": "array"
             },
+            "tracesPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Traces (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "tracesPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -587,6 +682,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "tracesPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "tracesPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Traces when using AWS PrivateLink (only for AWS stacks)",

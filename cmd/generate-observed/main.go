@@ -15,7 +15,7 @@ import (
 	"log"
 	"strings"
 
-	grafanaProvider "github.com/grafana/terraform-provider-grafana/v4/pkg/provider"
+	grafanaProvider "github.com/grafana/terraform-provider-grafana/v5/pkg/provider"
 
 	"github.com/grafana/crossplane-provider-grafana/v2/config"
 	"github.com/grafana/crossplane-provider-grafana/v2/pkg/generateobserved"
@@ -46,7 +46,7 @@ func main() {
 		CopyrightHeader: "Copyright 2026 Grafana Labs",
 		GroupSuffix:     ".grafana.o.crossplane.io",
 
-		TFProviderImport:        "github.com/grafana/terraform-provider-grafana/v4/pkg/provider",
+		TFProviderImport:        "github.com/grafana/terraform-provider-grafana/v5/pkg/provider",
 		TFFrameworkProviderFunc: "grafanaProvider.FrameworkProvider",
 		TFProviderImportAlias:   "grafanaProvider",
 

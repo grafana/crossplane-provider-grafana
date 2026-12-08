@@ -677,9 +677,9 @@ spec:
                                 If set to true, the message will be retained by the broker.
                               type: boolean
                             tlsConfig:
-                              description: |-
-                                was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                TLS configuration options
+                              description: was a map of strings. webhook_v1.tls_config
+                                is a block containing ca_certificate, client_certificate,
+                                client_key and the boolean insecure_skip_verify.
                               properties:
                                 caCertificateSecretRef:
                                   description: |-
@@ -1361,9 +1361,9 @@ spec:
                                 Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
                               type: string
                             sigv4:
-                              description: |-
-                                (Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
-                                Configures AWS's Signature Verification 4 signing process to sign requests
+                              description: (Attributes) Configures AWS's Signature
+                                Verification 4 signing process to sign requests (see
+                                below for nested schema)
                               properties:
                                 accessKeySecretRef:
                                   description: |-
@@ -1799,9 +1799,8 @@ spec:
                               type: object
                               x-kubernetes-map-type: granular
                             hmacConfig:
-                              description: |-
-                                (Block, Optional) HMAC signature configuration options (see below for nested schema)
-                                HMAC signature configuration options
+                              description: (Attributes) HMAC signature configuration
+                                options (see below for nested schema)
                               properties:
                                 header:
                                   description: |-
@@ -1810,8 +1809,8 @@ spec:
                                   type: string
                                 secretSecretRef:
                                   description: |-
-                                    (String, Sensitive) Secret Required when the block is set.
-                                    Secret Required when the block is set.
+                                    (String, Sensitive) Secret
+                                    Secret
                                   properties:
                                     key:
                                       description: The key to select.
@@ -1834,24 +1833,22 @@ spec:
                                   type: string
                               type: object
                             httpConfig:
-                              description: |-
-                                (Block, Optional) Common HTTP client options. (see below for nested schema)
-                                Common HTTP client options.
+                              description: (Attributes) Common HTTP client options.
+                                (see below for nested schema)
                               properties:
                                 oauth2:
-                                  description: |-
-                                    (Block, Optional) OAuth2 configuration options (see below for nested schema)
-                                    OAuth2 configuration options
+                                  description: (Attributes) OAuth2 configuration options
+                                    (see below for nested schema)
                                   properties:
                                     clientId:
                                       description: |-
                                         (String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
-                                        Client ID to use when authenticating. Required when the block is set.
+                                        Client ID to use when authenticating.
                                       type: string
                                     clientSecretSecretRef:
                                       description: |-
-                                        (String, Sensitive) Client secret to use when authenticating. Required when the block is set.
-                                        Client secret to use when authenticating. Required when the block is set.
+                                        (String, Sensitive) Client secret to use when authenticating.
+                                        Client secret to use when authenticating.
                                       properties:
                                         key:
                                           description: The key to select.
@@ -1876,9 +1873,8 @@ spec:
                                       type: object
                                       x-kubernetes-map-type: granular
                                     proxyConfig:
-                                      description: |-
-                                        (Block, Optional) Optional proxy configuration. (see below for nested schema)
-                                        Optional proxy configuration.
+                                      description: (Attributes) Optional proxy configuration.
+                                        (see below for nested schema)
                                       properties:
                                         noProxy:
                                           description: |-
@@ -1912,9 +1908,9 @@ spec:
                                         type: string
                                       type: array
                                     tlsConfig:
-                                      description: |-
-                                        was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                        Optional TLS configuration options for OAuth2 requests.
+                                      description: was a map of strings. webhook_v1.tls_config
+                                        is a block containing ca_certificate, client_certificate,
+                                        client_key and the boolean insecure_skip_verify.
                                       properties:
                                         caCertificateSecretRef:
                                           description: |-
@@ -1981,8 +1977,8 @@ spec:
                                       type: object
                                     tokenUrl:
                                       description: |-
-                                        (String) URL for the access token endpoint. Required when the block is set.
-                                        URL for the access token endpoint. Required when the block is set.
+                                        (String) URL for the access token endpoint.
+                                        URL for the access token endpoint.
                                       type: string
                                   type: object
                               type: object
@@ -2002,14 +1998,14 @@ spec:
                                 Templated message to be used in the payload's "message" field.
                               type: string
                             payload:
-                              description: |-
-                                (Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
-                                Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+                              description: (Attributes) Optionally provide a templated
+                                payload. Overrides 'Message' and 'Title' field. (see
+                                below for nested schema)
                               properties:
                                 template:
                                   description: |-
-                                    (String) Custom payload template. Required when the block is set.
-                                    Custom payload template. Required when the block is set.
+                                    (String) Custom payload template.
+                                    Custom payload template.
                                   type: string
                                 vars:
                                   additionalProperties:
@@ -2026,9 +2022,9 @@ spec:
                                 Templated title of the message.
                               type: string
                             tlsConfig:
-                              description: |-
-                                was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                TLS configuration options
+                              description: was a map of strings. webhook_v1.tls_config
+                                is a block containing ca_certificate, client_certificate,
+                                client_key and the boolean insecure_skip_verify.
                               properties:
                                 caCertificateSecretRef:
                                   description: |-
@@ -2143,7 +2139,7 @@ spec:
                               type: string
                             secretSecretRef:
                               description: |-
-                                (String, Sensitive) Secret Required when the block is set.
+                                (String, Sensitive) Secret
                                 Required if using APIAPP
                               properties:
                                 key:
@@ -2815,9 +2811,9 @@ spec:
                                 If set to true, the message will be retained by the broker.
                               type: boolean
                             tlsConfig:
-                              description: |-
-                                was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                TLS configuration options
+                              description: was a map of strings. webhook_v1.tls_config
+                                is a block containing ca_certificate, client_certificate,
+                                client_key and the boolean insecure_skip_verify.
                               properties:
                                 caCertificateSecretRef:
                                   description: |-
@@ -3508,9 +3504,9 @@ spec:
                                 Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
                               type: string
                             sigv4:
-                              description: |-
-                                (Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
-                                Configures AWS's Signature Verification 4 signing process to sign requests
+                              description: (Attributes) Configures AWS's Signature
+                                Verification 4 signing process to sign requests (see
+                                below for nested schema)
                               properties:
                                 accessKeySecretRef:
                                   description: |-
@@ -3956,9 +3952,8 @@ spec:
                               type: object
                               x-kubernetes-map-type: granular
                             hmacConfig:
-                              description: |-
-                                (Block, Optional) HMAC signature configuration options (see below for nested schema)
-                                HMAC signature configuration options
+                              description: (Attributes) HMAC signature configuration
+                                options (see below for nested schema)
                               properties:
                                 header:
                                   description: |-
@@ -3967,8 +3962,8 @@ spec:
                                   type: string
                                 secretSecretRef:
                                   description: |-
-                                    (String, Sensitive) Secret Required when the block is set.
-                                    Secret Required when the block is set.
+                                    (String, Sensitive) Secret
+                                    Secret
                                   properties:
                                     key:
                                       description: The key to select.
@@ -3989,26 +3984,26 @@ spec:
                                     (String) If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
                                     If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
                                   type: string
+                              required:
+                              - secretSecretRef
                               type: object
                             httpConfig:
-                              description: |-
-                                (Block, Optional) Common HTTP client options. (see below for nested schema)
-                                Common HTTP client options.
+                              description: (Attributes) Common HTTP client options.
+                                (see below for nested schema)
                               properties:
                                 oauth2:
-                                  description: |-
-                                    (Block, Optional) OAuth2 configuration options (see below for nested schema)
-                                    OAuth2 configuration options
+                                  description: (Attributes) OAuth2 configuration options
+                                    (see below for nested schema)
                                   properties:
                                     clientId:
                                       description: |-
                                         (String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
-                                        Client ID to use when authenticating. Required when the block is set.
+                                        Client ID to use when authenticating.
                                       type: string
                                     clientSecretSecretRef:
                                       description: |-
-                                        (String, Sensitive) Client secret to use when authenticating. Required when the block is set.
-                                        Client secret to use when authenticating. Required when the block is set.
+                                        (String, Sensitive) Client secret to use when authenticating.
+                                        Client secret to use when authenticating.
                                       properties:
                                         key:
                                           description: The key to select.
@@ -4033,9 +4028,8 @@ spec:
                                       type: object
                                       x-kubernetes-map-type: granular
                                     proxyConfig:
-                                      description: |-
-                                        (Block, Optional) Optional proxy configuration. (see below for nested schema)
-                                        Optional proxy configuration.
+                                      description: (Attributes) Optional proxy configuration.
+                                        (see below for nested schema)
                                       properties:
                                         noProxy:
                                           description: |-
@@ -4069,9 +4063,9 @@ spec:
                                         type: string
                                       type: array
                                     tlsConfig:
-                                      description: |-
-                                        was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                        Optional TLS configuration options for OAuth2 requests.
+                                      description: was a map of strings. webhook_v1.tls_config
+                                        is a block containing ca_certificate, client_certificate,
+                                        client_key and the boolean insecure_skip_verify.
                                       properties:
                                         caCertificateSecretRef:
                                           description: |-
@@ -4138,9 +4132,11 @@ spec:
                                       type: object
                                     tokenUrl:
                                       description: |-
-                                        (String) URL for the access token endpoint. Required when the block is set.
-                                        URL for the access token endpoint. Required when the block is set.
+                                        (String) URL for the access token endpoint.
+                                        URL for the access token endpoint.
                                       type: string
+                                  required:
+                                  - clientSecretSecretRef
                                   type: object
                               type: object
                             httpMethod:
@@ -4159,14 +4155,14 @@ spec:
                                 Templated message to be used in the payload's "message" field.
                               type: string
                             payload:
-                              description: |-
-                                (Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
-                                Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+                              description: (Attributes) Optionally provide a templated
+                                payload. Overrides 'Message' and 'Title' field. (see
+                                below for nested schema)
                               properties:
                                 template:
                                   description: |-
-                                    (String) Custom payload template. Required when the block is set.
-                                    Custom payload template. Required when the block is set.
+                                    (String) Custom payload template.
+                                    Custom payload template.
                                   type: string
                                 vars:
                                   additionalProperties:
@@ -4183,9 +4179,9 @@ spec:
                                 Templated title of the message.
                               type: string
                             tlsConfig:
-                              description: |-
-                                was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                TLS configuration options
+                              description: was a map of strings. webhook_v1.tls_config
+                                is a block containing ca_certificate, client_certificate,
+                                client_key and the boolean insecure_skip_verify.
                               properties:
                                 caCertificateSecretRef:
                                   description: |-
@@ -4300,7 +4296,7 @@ spec:
                               type: string
                             secretSecretRef:
                               description: |-
-                                (String, Sensitive) Secret Required when the block is set.
+                                (String, Sensitive) Secret
                                 Required if using APIAPP
                               properties:
                                 key:
@@ -4878,9 +4874,9 @@ spec:
                                 If set to true, the message will be retained by the broker.
                               type: boolean
                             tlsConfig:
-                              description: |-
-                                was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                TLS configuration options
+                              description: was a map of strings. webhook_v1.tls_config
+                                is a block containing ca_certificate, client_certificate,
+                                client_key and the boolean insecure_skip_verify.
                               properties:
                                 insecureSkipVerify:
                                   description: |-
@@ -5334,9 +5330,9 @@ spec:
                                 Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
                               type: string
                             sigv4:
-                              description: |-
-                                (Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)
-                                Configures AWS's Signature Verification 4 signing process to sign requests
+                              description: (Attributes) Configures AWS's Signature
+                                Verification 4 signing process to sign requests (see
+                                below for nested schema)
                               properties:
                                 profile:
                                   description: |-
@@ -5601,9 +5597,8 @@ spec:
                               type: object
                               x-kubernetes-map-type: granular
                             hmacConfig:
-                              description: |-
-                                (Block, Optional) HMAC signature configuration options (see below for nested schema)
-                                HMAC signature configuration options
+                              description: (Attributes) HMAC signature configuration
+                                options (see below for nested schema)
                               properties:
                                 header:
                                   description: |-
@@ -5617,19 +5612,17 @@ spec:
                                   type: string
                               type: object
                             httpConfig:
-                              description: |-
-                                (Block, Optional) Common HTTP client options. (see below for nested schema)
-                                Common HTTP client options.
+                              description: (Attributes) Common HTTP client options.
+                                (see below for nested schema)
                               properties:
                                 oauth2:
-                                  description: |-
-                                    (Block, Optional) OAuth2 configuration options (see below for nested schema)
-                                    OAuth2 configuration options
+                                  description: (Attributes) OAuth2 configuration options
+                                    (see below for nested schema)
                                   properties:
                                     clientId:
                                       description: |-
                                         (String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
-                                        Client ID to use when authenticating. Required when the block is set.
+                                        Client ID to use when authenticating.
                                       type: string
                                     endpointParams:
                                       additionalProperties:
@@ -5640,9 +5633,8 @@ spec:
                                       type: object
                                       x-kubernetes-map-type: granular
                                     proxyConfig:
-                                      description: |-
-                                        (Block, Optional) Optional proxy configuration. (see below for nested schema)
-                                        Optional proxy configuration.
+                                      description: (Attributes) Optional proxy configuration.
+                                        (see below for nested schema)
                                       properties:
                                         noProxy:
                                           description: |-
@@ -5676,9 +5668,9 @@ spec:
                                         type: string
                                       type: array
                                     tlsConfig:
-                                      description: |-
-                                        was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                        Optional TLS configuration options for OAuth2 requests.
+                                      description: was a map of strings. webhook_v1.tls_config
+                                        is a block containing ca_certificate, client_certificate,
+                                        client_key and the boolean insecure_skip_verify.
                                       properties:
                                         insecureSkipVerify:
                                           description: |-
@@ -5688,8 +5680,8 @@ spec:
                                       type: object
                                     tokenUrl:
                                       description: |-
-                                        (String) URL for the access token endpoint. Required when the block is set.
-                                        URL for the access token endpoint. Required when the block is set.
+                                        (String) URL for the access token endpoint.
+                                        URL for the access token endpoint.
                                       type: string
                                   type: object
                               type: object
@@ -5709,14 +5701,14 @@ spec:
                                 Templated message to be used in the payload's "message" field.
                               type: string
                             payload:
-                              description: |-
-                                (Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)
-                                Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+                              description: (Attributes) Optionally provide a templated
+                                payload. Overrides 'Message' and 'Title' field. (see
+                                below for nested schema)
                               properties:
                                 template:
                                   description: |-
-                                    (String) Custom payload template. Required when the block is set.
-                                    Custom payload template. Required when the block is set.
+                                    (String) Custom payload template.
+                                    Custom payload template.
                                   type: string
                                 vars:
                                   additionalProperties:
@@ -5733,9 +5725,9 @@ spec:
                                 Templated title of the message.
                               type: string
                             tlsConfig:
-                              description: |-
-                                was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.
-                                TLS configuration options
+                              description: was a map of strings. webhook_v1.tls_config
+                                is a block containing ca_certificate, client_certificate,
+                                client_key and the boolean insecure_skip_verify.
                               properties:
                                 insecureSkipVerify:
                                   description: |-

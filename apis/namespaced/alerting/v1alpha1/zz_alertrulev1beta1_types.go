@@ -172,8 +172,7 @@ type AlertruleV1Beta1SpecInitParameters struct {
 	// Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
 	ExecErrState *string `json:"execErrState,omitempty" tf:"exec_err_state,omitempty"`
 
-	// side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// (Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)
 	Expressions map[string]ExpressionsInitParameters `json:"expressions,omitempty" tf:"expressions,omitempty"`
 
 	// (String) The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
@@ -201,8 +200,7 @@ type AlertruleV1Beta1SpecInitParameters struct {
 	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified_routing or named_routing_tree.
 	NotificationSettings *SpecNotificationSettingsInitParameters `json:"notificationSettings,omitempty" tf:"notification_settings,omitempty"`
 
-	// (Object) Reference to the dashboard panel this alert rule is associated with, as an object with dashboard_uid (string) and panel_id (number). (see below for nested schema)
-	// Reference to the dashboard panel this alert rule is associated with, as an object with `dashboard_uid` (string) and `panel_id` (number).
+	// (Attributes) Reference to the dashboard panel this alert rule is associated with. (see below for nested schema)
 	PanelRef *PanelRefInitParameters `json:"panelRef,omitempty" tf:"panel_ref,omitempty"`
 
 	// (Boolean) Sets whether the rule should be paused or not.
@@ -229,8 +227,7 @@ type AlertruleV1Beta1SpecObservation struct {
 	// Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
 	ExecErrState *string `json:"execErrState,omitempty" tf:"exec_err_state,omitempty"`
 
-	// side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// (Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)
 	Expressions map[string]ExpressionsObservation `json:"expressions,omitempty" tf:"expressions,omitempty"`
 
 	// (String) The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
@@ -258,8 +255,7 @@ type AlertruleV1Beta1SpecObservation struct {
 	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified_routing or named_routing_tree.
 	NotificationSettings *SpecNotificationSettingsObservation `json:"notificationSettings,omitempty" tf:"notification_settings,omitempty"`
 
-	// (Object) Reference to the dashboard panel this alert rule is associated with, as an object with dashboard_uid (string) and panel_id (number). (see below for nested schema)
-	// Reference to the dashboard panel this alert rule is associated with, as an object with `dashboard_uid` (string) and `panel_id` (number).
+	// (Attributes) Reference to the dashboard panel this alert rule is associated with. (see below for nested schema)
 	PanelRef *PanelRefObservation `json:"panelRef,omitempty" tf:"panel_ref,omitempty"`
 
 	// (Boolean) Sets whether the rule should be paused or not.
@@ -288,8 +284,7 @@ type AlertruleV1Beta1SpecParameters struct {
 	// +kubebuilder:validation:Optional
 	ExecErrState *string `json:"execErrState" tf:"exec_err_state,omitempty"`
 
-	// side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// (Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Expressions map[string]ExpressionsParameters `json:"expressions" tf:"expressions,omitempty"`
 
@@ -324,8 +319,7 @@ type AlertruleV1Beta1SpecParameters struct {
 	// +kubebuilder:validation:Optional
 	NotificationSettings *SpecNotificationSettingsParameters `json:"notificationSettings,omitempty" tf:"notification_settings,omitempty"`
 
-	// (Object) Reference to the dashboard panel this alert rule is associated with, as an object with dashboard_uid (string) and panel_id (number). (see below for nested schema)
-	// Reference to the dashboard panel this alert rule is associated with, as an object with `dashboard_uid` (string) and `panel_id` (number).
+	// (Attributes) Reference to the dashboard panel this alert rule is associated with. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	PanelRef *PanelRefParameters `json:"panelRef,omitempty" tf:"panel_ref,omitempty"`
 
@@ -347,61 +341,73 @@ type AlertruleV1Beta1SpecParameters struct {
 
 type ExpressionsInitParameters struct {
 
-	// (String)
-	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid"`
+	// side expressions.
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid,omitempty"`
 
-	// (String)
-	Model *string `json:"model,omitempty" tf:"model"`
+	// (String) The query or expression model as a JSON object string, for example from jsonencode.
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
+	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String)
-	QueryType *string `json:"queryType,omitempty" tf:"query_type"`
+	// (String) The query type, if the datasource needs one.
+	// The query type, if the datasource needs one.
+	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
-	// (Object) (see below for nested schema)
-	RelativeTimeRange *RelativeTimeRangeInitParameters `json:"relativeTimeRange,omitempty" tf:"relative_time_range"`
+	// (Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)
+	RelativeTimeRange *RelativeTimeRangeInitParameters `json:"relativeTimeRange,omitempty" tf:"relative_time_range,omitempty"`
 
-	// (Boolean)
-	Source *bool `json:"source,omitempty" tf:"source"`
+	// (Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	Source *bool `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type ExpressionsObservation struct {
 
-	// (String)
+	// side expressions.
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
 	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid,omitempty"`
 
-	// (String)
+	// (String) The query or expression model as a JSON object string, for example from jsonencode.
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String)
+	// (String) The query type, if the datasource needs one.
+	// The query type, if the datasource needs one.
 	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
-	// (Object) (see below for nested schema)
+	// (Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)
 	RelativeTimeRange *RelativeTimeRangeObservation `json:"relativeTimeRange,omitempty" tf:"relative_time_range,omitempty"`
 
-	// (Boolean)
+	// (Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
 	Source *bool `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type ExpressionsParameters struct {
 
-	// (String)
+	// side expressions.
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
 	// +kubebuilder:validation:Optional
-	DatasourceUID *string `json:"datasourceUid" tf:"datasource_uid"`
+	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid,omitempty"`
 
-	// (String)
+	// (String) The query or expression model as a JSON object string, for example from jsonencode.
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
 	// +kubebuilder:validation:Optional
-	Model *string `json:"model" tf:"model"`
+	Model *string `json:"model" tf:"model,omitempty"`
 
-	// (String)
+	// (String) The query type, if the datasource needs one.
+	// The query type, if the datasource needs one.
 	// +kubebuilder:validation:Optional
-	QueryType *string `json:"queryType" tf:"query_type"`
+	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
-	// (Object) (see below for nested schema)
+	// (Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	RelativeTimeRange *RelativeTimeRangeParameters `json:"relativeTimeRange" tf:"relative_time_range"`
+	RelativeTimeRange *RelativeTimeRangeParameters `json:"relativeTimeRange,omitempty" tf:"relative_time_range,omitempty"`
 
-	// (Boolean)
+	// (Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
 	// +kubebuilder:validation:Optional
-	Source *bool `json:"source" tf:"source"`
+	Source *bool `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type NotificationSettingsNamedRoutingTreeInitParameters struct {
@@ -528,58 +534,70 @@ type NotificationSettingsSimplifiedRoutingParameters struct {
 
 type PanelRefInitParameters struct {
 
-	// (String)
+	// (String) The UID of the dashboard.
+	// The UID of the dashboard.
 	DashboardUID *string `json:"dashboardUid,omitempty" tf:"dashboard_uid,omitempty"`
 
-	// (Number)
+	// (Number) The ID of the panel in the dashboard.
+	// The ID of the panel in the dashboard.
 	PanelID *float64 `json:"panelId,omitempty" tf:"panel_id,omitempty"`
 }
 
 type PanelRefObservation struct {
 
-	// (String)
+	// (String) The UID of the dashboard.
+	// The UID of the dashboard.
 	DashboardUID *string `json:"dashboardUid,omitempty" tf:"dashboard_uid,omitempty"`
 
-	// (Number)
+	// (Number) The ID of the panel in the dashboard.
+	// The ID of the panel in the dashboard.
 	PanelID *float64 `json:"panelId,omitempty" tf:"panel_id,omitempty"`
 }
 
 type PanelRefParameters struct {
 
-	// (String)
+	// (String) The UID of the dashboard.
+	// The UID of the dashboard.
 	// +kubebuilder:validation:Optional
-	DashboardUID *string `json:"dashboardUid,omitempty" tf:"dashboard_uid,omitempty"`
+	DashboardUID *string `json:"dashboardUid" tf:"dashboard_uid,omitempty"`
 
-	// (Number)
+	// (Number) The ID of the panel in the dashboard.
+	// The ID of the panel in the dashboard.
 	// +kubebuilder:validation:Optional
-	PanelID *float64 `json:"panelId,omitempty" tf:"panel_id,omitempty"`
+	PanelID *float64 `json:"panelId" tf:"panel_id,omitempty"`
 }
 
 type RelativeTimeRangeInitParameters struct {
 
-	// (String)
+	// (String) How far back the range starts, as a duration (for example 10m).
+	// How far back the range starts, as a duration (for example `10m`).
 	From *string `json:"from,omitempty" tf:"from,omitempty"`
 
-	// (String)
+	// (String) How far back the range ends, as a duration (for example 0s).
+	// How far back the range ends, as a duration (for example `0s`).
 	To *string `json:"to,omitempty" tf:"to,omitempty"`
 }
 
 type RelativeTimeRangeObservation struct {
 
-	// (String)
+	// (String) How far back the range starts, as a duration (for example 10m).
+	// How far back the range starts, as a duration (for example `10m`).
 	From *string `json:"from,omitempty" tf:"from,omitempty"`
 
-	// (String)
+	// (String) How far back the range ends, as a duration (for example 0s).
+	// How far back the range ends, as a duration (for example `0s`).
 	To *string `json:"to,omitempty" tf:"to,omitempty"`
 }
 
 type RelativeTimeRangeParameters struct {
 
-	// (String)
+	// (String) How far back the range starts, as a duration (for example 10m).
+	// How far back the range starts, as a duration (for example `10m`).
 	// +kubebuilder:validation:Optional
 	From *string `json:"from" tf:"from,omitempty"`
 
-	// (String)
+	// (String) How far back the range ends, as a duration (for example 0s).
+	// How far back the range ends, as a duration (for example `0s`).
 	// +kubebuilder:validation:Optional
 	To *string `json:"to" tf:"to,omitempty"`
 }

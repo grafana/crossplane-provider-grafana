@@ -10,7 +10,7 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/crossplane/upjet/v2/pkg/types/name"
-	grafanaProvider "github.com/grafana/terraform-provider-grafana/v4/pkg/provider"
+	grafanaProvider "github.com/grafana/terraform-provider-grafana/v5/pkg/provider"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 )
 

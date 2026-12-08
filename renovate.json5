@@ -44,7 +44,7 @@
       // competing one.
       enabled: false,
       matchPackageNames: [
-        'github.com/grafana/terraform-provider-grafana/v4',
+        'github.com/grafana/terraform-provider-grafana/v5',
       ],
     },
     {

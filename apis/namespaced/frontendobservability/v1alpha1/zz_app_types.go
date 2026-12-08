@@ -27,6 +27,10 @@ type AppInitParameters struct {
 	// +kubebuilder:validation:Optional
 	CloudStackSelector *v2.NamespacedSelector `json:"cloudStackSelector,omitempty" tf:"-"`
 
+	// (String) The backend the Frontend Observability App's telemetry is queried from. One of loki or pinot. Defaults to the value stored by the API (loki for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	Datasource *string `json:"datasource,omitempty" tf:"datasource,omitempty"`
+
 	// (Map of String) The extra attributes to append in each signal.
 	// The extra attributes to append in each signal.
 	// +mapType=granular
@@ -59,6 +63,10 @@ type AppObservation struct {
 	// (String) The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 	// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 	CollectorEndpoint *string `json:"collectorEndpoint,omitempty" tf:"collector_endpoint,omitempty"`
+
+	// (String) The backend the Frontend Observability App's telemetry is queried from. One of loki or pinot. Defaults to the value stored by the API (loki for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	Datasource *string `json:"datasource,omitempty" tf:"datasource,omitempty"`
 
 	// (Map of String) The extra attributes to append in each signal.
 	// The extra attributes to append in each signal.
@@ -96,6 +104,11 @@ type AppParameters struct {
 	// Selector for a Stack in cloud to populate stackId.
 	// +kubebuilder:validation:Optional
 	CloudStackSelector *v2.NamespacedSelector `json:"cloudStackSelector,omitempty" tf:"-"`
+
+	// (String) The backend the Frontend Observability App's telemetry is queried from. One of loki or pinot. Defaults to the value stored by the API (loki for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	// +kubebuilder:validation:Optional
+	Datasource *string `json:"datasource,omitempty" tf:"datasource,omitempty"`
 
 	// (Map of String) The extra attributes to append in each signal.
 	// The extra attributes to append in each signal.
