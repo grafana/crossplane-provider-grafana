@@ -198,8 +198,8 @@ type FilterParameters struct {
 
 type StackInitParameters struct {
 
-	// (String, Sensitive) A Grafana Cloud Access Policy token with the following scopes: stacks:read, metrics:read, metrics:write. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
-	// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
+	// graph:write, metrics:read, metrics:write. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.
+	// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.
 	CloudAccessPolicyTokenSecretRef v2.SecretKeySelector `json:"cloudAccessPolicyTokenSecretRef" tf:"-"`
 
 	// detection. Use this when your metrics use non-standard label names (e.g., a custom environment label). (see below for nested schema)
@@ -235,8 +235,8 @@ type StackObservation struct {
 
 type StackParameters struct {
 
-	// (String, Sensitive) A Grafana Cloud Access Policy token with the following scopes: stacks:read, metrics:read, metrics:write. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
-	// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
+	// graph:write, metrics:read, metrics:write. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.
+	// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.
 	// +kubebuilder:validation:Optional
 	CloudAccessPolicyTokenSecretRef v2.SecretKeySelector `json:"cloudAccessPolicyTokenSecretRef" tf:"-"`
 
@@ -278,7 +278,7 @@ type StackStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Stack is the Schema for the Stacks API. Manages the Asserts Stack configuration. This resource configures the Asserts stack with the required API tokens for integration with Grafana Cloud services. It performs the full onboarding flow: Provisions API tokensConfigures datasets (auto-detected or manually specified)Enables the stack By default, datasets are auto-configured based on detected metrics. To manually configure datasets (e.g., when using non-standard label names), use the dataset block. The cloud_access_policy_token is used internally for GCom API access, Mimir metrics authentication, and assertion detector webhook authentication. Create a Cloud Access Policy with the following scopes: stacks:read, metrics:read, metrics:write. The grafana_token is a Grafana Service Account token used for installing dashboards and Grafana Managed Alerts.
+// Stack is the Schema for the Stacks API. Manages the Asserts Stack configuration. This resource configures the Asserts stack with the required API tokens for integration with Grafana Cloud services. It performs the full onboarding flow: Provisions API tokensConfigures datasets (auto-detected or manually specified)Enables the stack By default, datasets are auto-configured based on detected metrics. To manually configure datasets (e.g., when using non-standard label names), use the dataset block. The cloud_access_policy_token is used internally for GCom API access, Mimir metrics authentication, and assertion detector webhook authentication. Create a Cloud Access Policy with the following scopes: stacks:read, asserts-graph:write, metrics:read, metrics:write. The asserts-graph:write scope permits graph instance creation during onboarding; stacks:read alone does not permit this operation. The grafana_token is a Grafana Service Account token used for installing dashboards and Grafana Managed Alerts.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

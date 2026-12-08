@@ -83,40 +83,40 @@
                     "additionalProperties": false,
                     "properties": {
                       "datasourceUid": {
-                        "description": "(String)",
+                        "description": "side expressions.\nThe UID of the datasource to run the query against. Use `__expr__` for server-side expressions.",
                         "type": "string"
                       },
                       "model": {
-                        "description": "(String)",
+                        "description": "(String) The query or expression model as a JSON object string, for example from jsonencode.\nThe query or expression model as a JSON object string, for example from `jsonencode`.",
                         "type": "string"
                       },
                       "queryType": {
-                        "description": "(String)",
+                        "description": "(String) The query type, if the datasource needs one.\nThe query type, if the datasource needs one.",
                         "type": "string"
                       },
                       "relativeTimeRange": {
                         "additionalProperties": false,
-                        "description": "(Object) (see below for nested schema)",
+                        "description": "(Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)",
                         "properties": {
                           "from": {
-                            "description": "(String)",
+                            "description": "(String) How far back the range starts, as a duration (for example 10m).\nHow far back the range starts, as a duration (for example `10m`).",
                             "type": "string"
                           },
                           "to": {
-                            "description": "(String)",
+                            "description": "(String) How far back the range ends, as a duration (for example 0s).\nHow far back the range ends, as a duration (for example `0s`).",
                             "type": "string"
                           }
                         },
                         "type": "object"
                       },
                       "source": {
-                        "description": "(Boolean)",
+                        "description": "(Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).\nWhether this expression is the rule's condition (alert rules) or the recorded value (recording rules).",
                         "type": "boolean"
                       }
                     },
                     "type": "object"
                   },
-                  "description": "side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)\nThe stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.",
+                  "description": "(Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)",
                   "type": "object"
                 },
                 "for": {
@@ -207,14 +207,14 @@
                 },
                 "panelRef": {
                   "additionalProperties": false,
-                  "description": "(Object) Reference to the dashboard panel this alert rule is associated with, as an object with dashboard_uid (string) and panel_id (number). (see below for nested schema)\nReference to the dashboard panel this alert rule is associated with, as an object with `dashboard_uid` (string) and `panel_id` (number).",
+                  "description": "(Attributes) Reference to the dashboard panel this alert rule is associated with. (see below for nested schema)",
                   "properties": {
                     "dashboardUid": {
-                      "description": "(String)",
+                      "description": "(String) The UID of the dashboard.\nThe UID of the dashboard.",
                       "type": "string"
                     },
                     "panelId": {
-                      "description": "(Number)",
+                      "description": "(Number) The ID of the panel in the dashboard.\nThe ID of the panel in the dashboard.",
                       "type": "number"
                     }
                   },
@@ -304,40 +304,40 @@
                     "additionalProperties": false,
                     "properties": {
                       "datasourceUid": {
-                        "description": "(String)",
+                        "description": "side expressions.\nThe UID of the datasource to run the query against. Use `__expr__` for server-side expressions.",
                         "type": "string"
                       },
                       "model": {
-                        "description": "(String)",
+                        "description": "(String) The query or expression model as a JSON object string, for example from jsonencode.\nThe query or expression model as a JSON object string, for example from `jsonencode`.",
                         "type": "string"
                       },
                       "queryType": {
-                        "description": "(String)",
+                        "description": "(String) The query type, if the datasource needs one.\nThe query type, if the datasource needs one.",
                         "type": "string"
                       },
                       "relativeTimeRange": {
                         "additionalProperties": false,
-                        "description": "(Object) (see below for nested schema)",
+                        "description": "(Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)",
                         "properties": {
                           "from": {
-                            "description": "(String)",
+                            "description": "(String) How far back the range starts, as a duration (for example 10m).\nHow far back the range starts, as a duration (for example `10m`).",
                             "type": "string"
                           },
                           "to": {
-                            "description": "(String)",
+                            "description": "(String) How far back the range ends, as a duration (for example 0s).\nHow far back the range ends, as a duration (for example `0s`).",
                             "type": "string"
                           }
                         },
                         "type": "object"
                       },
                       "source": {
-                        "description": "(Boolean)",
+                        "description": "(Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).\nWhether this expression is the rule's condition (alert rules) or the recorded value (recording rules).",
                         "type": "boolean"
                       }
                     },
                     "type": "object"
                   },
-                  "description": "side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)\nThe stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.",
+                  "description": "(Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)",
                   "type": "object"
                 },
                 "for": {
@@ -428,14 +428,14 @@
                 },
                 "panelRef": {
                   "additionalProperties": false,
-                  "description": "(Object) Reference to the dashboard panel this alert rule is associated with, as an object with dashboard_uid (string) and panel_id (number). (see below for nested schema)\nReference to the dashboard panel this alert rule is associated with, as an object with `dashboard_uid` (string) and `panel_id` (number).",
+                  "description": "(Attributes) Reference to the dashboard panel this alert rule is associated with. (see below for nested schema)",
                   "properties": {
                     "dashboardUid": {
-                      "description": "(String)",
+                      "description": "(String) The UID of the dashboard.\nThe UID of the dashboard.",
                       "type": "string"
                     },
                     "panelId": {
-                      "description": "(Number)",
+                      "description": "(Number) The ID of the panel in the dashboard.\nThe ID of the panel in the dashboard.",
                       "type": "number"
                     }
                   },
@@ -637,40 +637,40 @@
                     "additionalProperties": false,
                     "properties": {
                       "datasourceUid": {
-                        "description": "(String)",
+                        "description": "side expressions.\nThe UID of the datasource to run the query against. Use `__expr__` for server-side expressions.",
                         "type": "string"
                       },
                       "model": {
-                        "description": "(String)",
+                        "description": "(String) The query or expression model as a JSON object string, for example from jsonencode.\nThe query or expression model as a JSON object string, for example from `jsonencode`.",
                         "type": "string"
                       },
                       "queryType": {
-                        "description": "(String)",
+                        "description": "(String) The query type, if the datasource needs one.\nThe query type, if the datasource needs one.",
                         "type": "string"
                       },
                       "relativeTimeRange": {
                         "additionalProperties": false,
-                        "description": "(Object) (see below for nested schema)",
+                        "description": "(Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)",
                         "properties": {
                           "from": {
-                            "description": "(String)",
+                            "description": "(String) How far back the range starts, as a duration (for example 10m).\nHow far back the range starts, as a duration (for example `10m`).",
                             "type": "string"
                           },
                           "to": {
-                            "description": "(String)",
+                            "description": "(String) How far back the range ends, as a duration (for example 0s).\nHow far back the range ends, as a duration (for example `0s`).",
                             "type": "string"
                           }
                         },
                         "type": "object"
                       },
                       "source": {
-                        "description": "(Boolean)",
+                        "description": "(Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).\nWhether this expression is the rule's condition (alert rules) or the recorded value (recording rules).",
                         "type": "boolean"
                       }
                     },
                     "type": "object"
                   },
-                  "description": "side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)\nThe stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.",
+                  "description": "(Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)",
                   "type": "object"
                 },
                 "for": {
@@ -761,14 +761,14 @@
                 },
                 "panelRef": {
                   "additionalProperties": false,
-                  "description": "(Object) Reference to the dashboard panel this alert rule is associated with, as an object with dashboard_uid (string) and panel_id (number). (see below for nested schema)\nReference to the dashboard panel this alert rule is associated with, as an object with `dashboard_uid` (string) and `panel_id` (number).",
+                  "description": "(Attributes) Reference to the dashboard panel this alert rule is associated with. (see below for nested schema)",
                   "properties": {
                     "dashboardUid": {
-                      "description": "(String)",
+                      "description": "(String) The UID of the dashboard.\nThe UID of the dashboard.",
                       "type": "string"
                     },
                     "panelId": {
-                      "description": "(Number)",
+                      "description": "(Number) The ID of the panel in the dashboard.\nThe ID of the panel in the dashboard.",
                       "type": "number"
                     }
                   },

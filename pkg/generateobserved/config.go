@@ -69,7 +69,7 @@ type Config struct {
 
 	// TFProviderImport is the Go import path for the TF provider package,
 	// used in generated factory files.
-	// e.g. "github.com/grafana/terraform-provider-grafana/v4/pkg/provider"
+	// e.g. "github.com/grafana/terraform-provider-grafana/v5/pkg/provider"
 	TFProviderImport string
 
 	// TFFrameworkProviderFunc is the expression to call FrameworkProvider in

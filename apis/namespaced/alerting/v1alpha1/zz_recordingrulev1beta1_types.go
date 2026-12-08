@@ -15,29 +15,35 @@ import (
 
 type ExpressionsRelativeTimeRangeInitParameters struct {
 
-	// (String)
+	// (String) How far back the range starts, as a duration (for example 10m).
+	// How far back the range starts, as a duration (for example `10m`).
 	From *string `json:"from,omitempty" tf:"from,omitempty"`
 
-	// (String)
+	// (String) How far back the range ends, as a duration (for example 0s).
+	// How far back the range ends, as a duration (for example `0s`).
 	To *string `json:"to,omitempty" tf:"to,omitempty"`
 }
 
 type ExpressionsRelativeTimeRangeObservation struct {
 
-	// (String)
+	// (String) How far back the range starts, as a duration (for example 10m).
+	// How far back the range starts, as a duration (for example `10m`).
 	From *string `json:"from,omitempty" tf:"from,omitempty"`
 
-	// (String)
+	// (String) How far back the range ends, as a duration (for example 0s).
+	// How far back the range ends, as a duration (for example `0s`).
 	To *string `json:"to,omitempty" tf:"to,omitempty"`
 }
 
 type ExpressionsRelativeTimeRangeParameters struct {
 
-	// (String)
+	// (String) How far back the range starts, as a duration (for example 10m).
+	// How far back the range starts, as a duration (for example `10m`).
 	// +kubebuilder:validation:Optional
 	From *string `json:"from" tf:"from,omitempty"`
 
-	// (String)
+	// (String) How far back the range ends, as a duration (for example 0s).
+	// How far back the range ends, as a duration (for example `0s`).
 	// +kubebuilder:validation:Optional
 	To *string `json:"to" tf:"to,omitempty"`
 }
@@ -192,8 +198,7 @@ type RecordingruleV1Beta1Parameters struct {
 
 type RecordingruleV1Beta1SpecInitParameters struct {
 
-	// side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// (Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)
 	Expressions map[string]SpecExpressionsInitParameters `json:"expressions,omitempty" tf:"expressions,omitempty"`
 
 	// value pairs to attach to the recorded metric.
@@ -224,8 +229,7 @@ type RecordingruleV1Beta1SpecInitParameters struct {
 
 type RecordingruleV1Beta1SpecObservation struct {
 
-	// side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// (Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)
 	Expressions map[string]SpecExpressionsObservation `json:"expressions,omitempty" tf:"expressions,omitempty"`
 
 	// value pairs to attach to the recorded metric.
@@ -256,8 +260,7 @@ type RecordingruleV1Beta1SpecObservation struct {
 
 type RecordingruleV1Beta1SpecParameters struct {
 
-	// side expressions), query_type, relative_time_range (an object with from and to durations) and source. Exactly one expression must set source = true. Every field must be set; use null for unused fields. (see below for nested schema)
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasource_uid` (the datasource to run against; `__expr__` for server-side expressions), `query_type`, `relative_time_range` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// (Attributes Map) The stages of the rule, keyed by reference ID. Exactly one expression must set source = true. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Expressions map[string]SpecExpressionsParameters `json:"expressions" tf:"expressions,omitempty"`
 
@@ -317,61 +320,73 @@ type RecordingruleV1Beta1SpecTriggerParameters struct {
 
 type SpecExpressionsInitParameters struct {
 
-	// (String)
-	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid"`
+	// side expressions.
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid,omitempty"`
 
-	// (String)
-	Model *string `json:"model,omitempty" tf:"model"`
+	// (String) The query or expression model as a JSON object string, for example from jsonencode.
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
+	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String)
-	QueryType *string `json:"queryType,omitempty" tf:"query_type"`
+	// (String) The query type, if the datasource needs one.
+	// The query type, if the datasource needs one.
+	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
-	// (Object) (see below for nested schema)
-	RelativeTimeRange *ExpressionsRelativeTimeRangeInitParameters `json:"relativeTimeRange,omitempty" tf:"relative_time_range"`
+	// (Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)
+	RelativeTimeRange *ExpressionsRelativeTimeRangeInitParameters `json:"relativeTimeRange,omitempty" tf:"relative_time_range,omitempty"`
 
-	// (Boolean)
-	Source *bool `json:"source,omitempty" tf:"source"`
+	// (Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	Source *bool `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type SpecExpressionsObservation struct {
 
-	// (String)
+	// side expressions.
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
 	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid,omitempty"`
 
-	// (String)
+	// (String) The query or expression model as a JSON object string, for example from jsonencode.
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (String)
+	// (String) The query type, if the datasource needs one.
+	// The query type, if the datasource needs one.
 	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
-	// (Object) (see below for nested schema)
+	// (Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)
 	RelativeTimeRange *ExpressionsRelativeTimeRangeObservation `json:"relativeTimeRange,omitempty" tf:"relative_time_range,omitempty"`
 
-	// (Boolean)
+	// (Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
 	Source *bool `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type SpecExpressionsParameters struct {
 
-	// (String)
+	// side expressions.
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
 	// +kubebuilder:validation:Optional
-	DatasourceUID *string `json:"datasourceUid" tf:"datasource_uid"`
+	DatasourceUID *string `json:"datasourceUid,omitempty" tf:"datasource_uid,omitempty"`
 
-	// (String)
+	// (String) The query or expression model as a JSON object string, for example from jsonencode.
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
 	// +kubebuilder:validation:Optional
-	Model *string `json:"model" tf:"model"`
+	Model *string `json:"model" tf:"model,omitempty"`
 
-	// (String)
+	// (String) The query type, if the datasource needs one.
+	// The query type, if the datasource needs one.
 	// +kubebuilder:validation:Optional
-	QueryType *string `json:"queryType" tf:"query_type"`
+	QueryType *string `json:"queryType,omitempty" tf:"query_type,omitempty"`
 
-	// (Object) (see below for nested schema)
+	// (Attributes) The time range to query, relative to the evaluation time. (see below for nested schema)
 	// +kubebuilder:validation:Optional
-	RelativeTimeRange *ExpressionsRelativeTimeRangeParameters `json:"relativeTimeRange" tf:"relative_time_range"`
+	RelativeTimeRange *ExpressionsRelativeTimeRangeParameters `json:"relativeTimeRange,omitempty" tf:"relative_time_range,omitempty"`
 
-	// (Boolean)
+	// (Boolean) Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
 	// +kubebuilder:validation:Optional
-	Source *bool `json:"source" tf:"source"`
+	Source *bool `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 // RecordingruleV1Beta1Spec defines the desired state of RecordingruleV1Beta1

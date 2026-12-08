@@ -51,6 +51,13 @@ var AppSpec = tfdatasource.Spec{
 				}
 			}
 
+			{
+				var v *string
+				if diags := state.GetAttribute(ctx, path.Root("datasource"), &v); !diags.HasError() && v != nil {
+					cr.Status.AtProvider.Datasource = v
+				}
+			}
+
 			// TODO: complex type map[string]string for extra_log_attributes
 
 			// TODO: complex type map[string]string for settings
@@ -65,6 +72,9 @@ var AppSpec = tfdatasource.Spec{
 		}
 		if cr.Status.AtProvider.CollectorEndpoint != nil {
 			cd["collector_endpoint"] = []byte(*cr.Status.AtProvider.CollectorEndpoint)
+		}
+		if cr.Status.AtProvider.Datasource != nil {
+			cd["datasource"] = []byte(*cr.Status.AtProvider.Datasource)
 		}
 		return cd
 	},

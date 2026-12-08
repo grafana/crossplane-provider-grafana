@@ -124,6 +124,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for fleet_management_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for fleet_management_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("fleet_management_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoPrivateDNS = &s
@@ -131,6 +133,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for fleet_management_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("fleet_management_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("fleet_management_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -191,6 +199,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for graphite_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for graphite_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("graphite_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.GraphitePrivateConnectivityInfoPrivateDNS = &s
@@ -198,6 +208,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for graphite_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("graphite_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.GraphitePrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("graphite_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -254,6 +270,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for logs_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for logs_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("logs_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.LogsPrivateConnectivityInfoPrivateDNS = &s
@@ -261,6 +279,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for logs_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("logs_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.LogsPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("logs_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -322,6 +346,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for otlp_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for otlp_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("otlp_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.OtlpPrivateConnectivityInfoPrivateDNS = &s
@@ -329,6 +355,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for otlp_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("otlp_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.OtlpPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("otlp_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -346,6 +378,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for pdc_api_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for pdc_api_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("pdc_api_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoPrivateDNS = &s
@@ -353,6 +387,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for pdc_api_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("pdc_api_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("pdc_api_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -364,6 +404,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for pdc_gateway_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for pdc_gateway_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("pdc_gateway_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoPrivateDNS = &s
@@ -371,6 +413,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for pdc_gateway_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("pdc_gateway_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("pdc_gateway_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -400,6 +448,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for profiles_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for profiles_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("profiles_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.ProfilesPrivateConnectivityInfoPrivateDNS = &s
@@ -407,6 +457,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for profiles_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("profiles_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.ProfilesPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("profiles_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -455,6 +511,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for prometheus_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for prometheus_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("prometheus_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.PrometheusPrivateConnectivityInfoPrivateDNS = &s
@@ -462,6 +520,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for prometheus_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("prometheus_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.PrometheusPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("prometheus_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -540,6 +604,8 @@ var StackSpec = tfdatasource.Spec{
 
 			// TODO: complex type []string for traces_private_connectivity_info_availability_zones
 
+			// TODO: complex type []string for traces_private_connectivity_info_domain_names
+
 			if v, ok := d.GetOk("traces_private_connectivity_info_private_dns"); ok {
 				if s, ok := v.(string); ok {
 					cr.Status.AtProvider.TracesPrivateConnectivityInfoPrivateDNS = &s
@@ -547,6 +613,12 @@ var StackSpec = tfdatasource.Spec{
 			}
 
 			// TODO: complex type []string for traces_private_connectivity_info_regions
+
+			if v, ok := d.GetOk("traces_private_connectivity_info_service_attachment"); ok {
+				if s, ok := v.(string); ok {
+					cr.Status.AtProvider.TracesPrivateConnectivityInfoServiceAttachment = &s
+				}
+			}
 
 			if v, ok := d.GetOk("traces_private_connectivity_info_service_name"); ok {
 				if s, ok := v.(string); ok {
@@ -632,6 +704,9 @@ var StackSpec = tfdatasource.Spec{
 		if cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoPrivateDNS != nil {
 			cd["fleet_management_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoPrivateDNS)
 		}
+		if cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoServiceAttachment != nil {
+			cd["fleet_management_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoServiceAttachment)
+		}
 		if cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoServiceName != nil {
 			cd["fleet_management_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.FleetManagementPrivateConnectivityInfoServiceName)
 		}
@@ -662,6 +737,9 @@ var StackSpec = tfdatasource.Spec{
 		if cr.Status.AtProvider.GraphitePrivateConnectivityInfoPrivateDNS != nil {
 			cd["graphite_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.GraphitePrivateConnectivityInfoPrivateDNS)
 		}
+		if cr.Status.AtProvider.GraphitePrivateConnectivityInfoServiceAttachment != nil {
+			cd["graphite_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.GraphitePrivateConnectivityInfoServiceAttachment)
+		}
 		if cr.Status.AtProvider.GraphitePrivateConnectivityInfoServiceName != nil {
 			cd["graphite_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.GraphitePrivateConnectivityInfoServiceName)
 		}
@@ -688,6 +766,9 @@ var StackSpec = tfdatasource.Spec{
 		}
 		if cr.Status.AtProvider.LogsPrivateConnectivityInfoPrivateDNS != nil {
 			cd["logs_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.LogsPrivateConnectivityInfoPrivateDNS)
+		}
+		if cr.Status.AtProvider.LogsPrivateConnectivityInfoServiceAttachment != nil {
+			cd["logs_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.LogsPrivateConnectivityInfoServiceAttachment)
 		}
 		if cr.Status.AtProvider.LogsPrivateConnectivityInfoServiceName != nil {
 			cd["logs_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.LogsPrivateConnectivityInfoServiceName)
@@ -719,6 +800,9 @@ var StackSpec = tfdatasource.Spec{
 		if cr.Status.AtProvider.OtlpPrivateConnectivityInfoPrivateDNS != nil {
 			cd["otlp_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.OtlpPrivateConnectivityInfoPrivateDNS)
 		}
+		if cr.Status.AtProvider.OtlpPrivateConnectivityInfoServiceAttachment != nil {
+			cd["otlp_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.OtlpPrivateConnectivityInfoServiceAttachment)
+		}
 		if cr.Status.AtProvider.OtlpPrivateConnectivityInfoServiceName != nil {
 			cd["otlp_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.OtlpPrivateConnectivityInfoServiceName)
 		}
@@ -728,11 +812,17 @@ var StackSpec = tfdatasource.Spec{
 		if cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoPrivateDNS != nil {
 			cd["pdc_api_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoPrivateDNS)
 		}
+		if cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoServiceAttachment != nil {
+			cd["pdc_api_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoServiceAttachment)
+		}
 		if cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoServiceName != nil {
 			cd["pdc_api_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.PdcAPIPrivateConnectivityInfoServiceName)
 		}
 		if cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoPrivateDNS != nil {
 			cd["pdc_gateway_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoPrivateDNS)
+		}
+		if cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoServiceAttachment != nil {
+			cd["pdc_gateway_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoServiceAttachment)
 		}
 		if cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoServiceName != nil {
 			cd["pdc_gateway_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.PdcGatewayPrivateConnectivityInfoServiceName)
@@ -748,6 +838,9 @@ var StackSpec = tfdatasource.Spec{
 		}
 		if cr.Status.AtProvider.ProfilesPrivateConnectivityInfoPrivateDNS != nil {
 			cd["profiles_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.ProfilesPrivateConnectivityInfoPrivateDNS)
+		}
+		if cr.Status.AtProvider.ProfilesPrivateConnectivityInfoServiceAttachment != nil {
+			cd["profiles_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.ProfilesPrivateConnectivityInfoServiceAttachment)
 		}
 		if cr.Status.AtProvider.ProfilesPrivateConnectivityInfoServiceName != nil {
 			cd["profiles_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.ProfilesPrivateConnectivityInfoServiceName)
@@ -772,6 +865,9 @@ var StackSpec = tfdatasource.Spec{
 		}
 		if cr.Status.AtProvider.PrometheusPrivateConnectivityInfoPrivateDNS != nil {
 			cd["prometheus_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.PrometheusPrivateConnectivityInfoPrivateDNS)
+		}
+		if cr.Status.AtProvider.PrometheusPrivateConnectivityInfoServiceAttachment != nil {
+			cd["prometheus_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.PrometheusPrivateConnectivityInfoServiceAttachment)
 		}
 		if cr.Status.AtProvider.PrometheusPrivateConnectivityInfoServiceName != nil {
 			cd["prometheus_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.PrometheusPrivateConnectivityInfoServiceName)
@@ -811,6 +907,9 @@ var StackSpec = tfdatasource.Spec{
 		}
 		if cr.Status.AtProvider.TracesPrivateConnectivityInfoPrivateDNS != nil {
 			cd["traces_private_connectivity_info_private_dns"] = []byte(*cr.Status.AtProvider.TracesPrivateConnectivityInfoPrivateDNS)
+		}
+		if cr.Status.AtProvider.TracesPrivateConnectivityInfoServiceAttachment != nil {
+			cd["traces_private_connectivity_info_service_attachment"] = []byte(*cr.Status.AtProvider.TracesPrivateConnectivityInfoServiceAttachment)
 		}
 		if cr.Status.AtProvider.TracesPrivateConnectivityInfoServiceName != nil {
 			cd["traces_private_connectivity_info_service_name"] = []byte(*cr.Status.AtProvider.TracesPrivateConnectivityInfoServiceName)

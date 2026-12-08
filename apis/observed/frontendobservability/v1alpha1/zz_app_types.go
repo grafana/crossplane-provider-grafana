@@ -31,6 +31,9 @@ type AppObservation struct {
 	// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 	CollectorEndpoint *string `json:"collectorEndpoint,omitempty"`
 
+	// The backend the Frontend Observability App's telemetry is queried from (`loki` or `pinot`).
+	Datasource *string `json:"datasource,omitempty"`
+
 	// The extra attributes to append in each signal.
 	ExtraLogAttributes map[string]string `json:"extraLogAttributes,omitempty"`
 

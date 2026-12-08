@@ -7,7 +7,7 @@ Copyright 2026 Grafana Labs
 package enterprise
 
 import (
-	grafanaProvider "github.com/grafana/terraform-provider-grafana/v4/pkg/provider"
+	grafanaProvider "github.com/grafana/terraform-provider-grafana/v5/pkg/provider"
 )
 
 var legacyProvider = grafanaProvider.Provider("crossplane")

@@ -5566,11 +5566,7 @@ func (in *HMACConfigInitParameters) DeepCopyInto(out *HMACConfigInitParameters) 
 		*out = new(string)
 		**out = **in
 	}
-	if in.SecretSecretRef != nil {
-		in, out := &in.SecretSecretRef, &out.SecretSecretRef
-		*out = new(v2.SecretKeySelector)
-		**out = **in
-	}
+	out.SecretSecretRef = in.SecretSecretRef
 	if in.TimestampHeader != nil {
 		in, out := &in.TimestampHeader, &out.TimestampHeader
 		*out = new(string)
@@ -5621,11 +5617,7 @@ func (in *HMACConfigParameters) DeepCopyInto(out *HMACConfigParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.SecretSecretRef != nil {
-		in, out := &in.SecretSecretRef, &out.SecretSecretRef
-		*out = new(v2.SecretKeySelector)
-		**out = **in
-	}
+	out.SecretSecretRef = in.SecretSecretRef
 	if in.TimestampHeader != nil {
 		in, out := &in.TimestampHeader, &out.TimestampHeader
 		*out = new(string)
@@ -10388,11 +10380,7 @@ func (in *Oauth2InitParameters) DeepCopyInto(out *Oauth2InitParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.ClientSecretSecretRef != nil {
-		in, out := &in.ClientSecretSecretRef, &out.ClientSecretSecretRef
-		*out = new(v2.SecretKeySelector)
-		**out = **in
-	}
+	out.ClientSecretSecretRef = in.ClientSecretSecretRef
 	if in.EndpointParams != nil {
 		in, out := &in.EndpointParams, &out.EndpointParams
 		*out = make(map[string]*string, len(*in))
@@ -10517,11 +10505,7 @@ func (in *Oauth2Parameters) DeepCopyInto(out *Oauth2Parameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.ClientSecretSecretRef != nil {
-		in, out := &in.ClientSecretSecretRef, &out.ClientSecretSecretRef
-		*out = new(v2.SecretKeySelector)
-		**out = **in
-	}
+	out.ClientSecretSecretRef = in.ClientSecretSecretRef
 	if in.EndpointParams != nil {
 		in, out := &in.EndpointParams, &out.EndpointParams
 		*out = make(map[string]*string, len(*in))

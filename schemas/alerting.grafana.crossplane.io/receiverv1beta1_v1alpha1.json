@@ -629,7 +629,7 @@
                       },
                       "tlsConfig": {
                         "additionalProperties": false,
-                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nTLS configuration options",
+                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                         "properties": {
                           "caCertificateSecretRef": {
                             "additionalProperties": false,
@@ -1316,7 +1316,7 @@
                       },
                       "sigv4": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)\nConfigures AWS's Signature Verification 4 signing process to sign requests",
+                        "description": "(Attributes) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)",
                         "properties": {
                           "accessKeySecretRef": {
                             "additionalProperties": false,
@@ -1771,7 +1771,7 @@
                       },
                       "hmacConfig": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) HMAC signature configuration options (see below for nested schema)\nHMAC signature configuration options",
+                        "description": "(Attributes) HMAC signature configuration options (see below for nested schema)",
                         "properties": {
                           "header": {
                             "description": "(String) The header in which the HMAC signature will be included.\nThe header in which the HMAC signature will be included.",
@@ -1779,7 +1779,7 @@
                           },
                           "secretSecretRef": {
                             "additionalProperties": false,
-                            "description": "(String, Sensitive) Secret Required when the block is set.\nSecret Required when the block is set.",
+                            "description": "(String, Sensitive) Secret\nSecret",
                             "properties": {
                               "key": {
                                 "description": "The key to select.",
@@ -1810,19 +1810,19 @@
                       },
                       "httpConfig": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Common HTTP client options. (see below for nested schema)\nCommon HTTP client options.",
+                        "description": "(Attributes) Common HTTP client options. (see below for nested schema)",
                         "properties": {
                           "oauth2": {
                             "additionalProperties": false,
-                            "description": "(Block, Optional) OAuth2 configuration options (see below for nested schema)\nOAuth2 configuration options",
+                            "description": "(Attributes) OAuth2 configuration options (see below for nested schema)",
                             "properties": {
                               "clientId": {
-                                "description": "(String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.\nClient ID to use when authenticating. Required when the block is set.",
+                                "description": "(String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.\nClient ID to use when authenticating.",
                                 "type": "string"
                               },
                               "clientSecretSecretRef": {
                                 "additionalProperties": false,
-                                "description": "(String, Sensitive) Client secret to use when authenticating. Required when the block is set.\nClient secret to use when authenticating. Required when the block is set.",
+                                "description": "(String, Sensitive) Client secret to use when authenticating.\nClient secret to use when authenticating.",
                                 "properties": {
                                   "key": {
                                     "description": "The key to select.",
@@ -1854,7 +1854,7 @@
                               },
                               "proxyConfig": {
                                 "additionalProperties": false,
-                                "description": "(Block, Optional) Optional proxy configuration. (see below for nested schema)\nOptional proxy configuration.",
+                                "description": "(Attributes) Optional proxy configuration. (see below for nested schema)",
                                 "properties": {
                                   "noProxy": {
                                     "description": "separated list of addresses that should not use a proxy.\nComma-separated list of addresses that should not use a proxy.",
@@ -1888,7 +1888,7 @@
                               },
                               "tlsConfig": {
                                 "additionalProperties": false,
-                                "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nOptional TLS configuration options for OAuth2 requests.",
+                                "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                                 "properties": {
                                   "caCertificateSecretRef": {
                                     "additionalProperties": false,
@@ -1970,7 +1970,7 @@
                                 "type": "object"
                               },
                               "tokenUrl": {
-                                "description": "(String) URL for the access token endpoint. Required when the block is set.\nURL for the access token endpoint. Required when the block is set.",
+                                "description": "(String) URL for the access token endpoint.\nURL for the access token endpoint.",
                                 "type": "string"
                               }
                             },
@@ -1993,10 +1993,10 @@
                       },
                       "payload": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)\nOptionally provide a templated payload. Overrides 'Message' and 'Title' field.",
+                        "description": "(Attributes) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)",
                         "properties": {
                           "template": {
-                            "description": "(String) Custom payload template. Required when the block is set.\nCustom payload template. Required when the block is set.",
+                            "description": "(String) Custom payload template.\nCustom payload template.",
                             "type": "string"
                           },
                           "vars": {
@@ -2016,7 +2016,7 @@
                       },
                       "tlsConfig": {
                         "additionalProperties": false,
-                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nTLS configuration options",
+                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                         "properties": {
                           "caCertificateSecretRef": {
                             "additionalProperties": false,
@@ -2141,7 +2141,7 @@
                       },
                       "secretSecretRef": {
                         "additionalProperties": false,
-                        "description": "(String, Sensitive) Secret Required when the block is set.\nRequired if using APIAPP",
+                        "description": "(String, Sensitive) Secret\nRequired if using APIAPP",
                         "properties": {
                           "key": {
                             "description": "The key to select.",
@@ -2827,7 +2827,7 @@
                       },
                       "tlsConfig": {
                         "additionalProperties": false,
-                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nTLS configuration options",
+                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                         "properties": {
                           "caCertificateSecretRef": {
                             "additionalProperties": false,
@@ -3527,7 +3527,7 @@
                       },
                       "sigv4": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)\nConfigures AWS's Signature Verification 4 signing process to sign requests",
+                        "description": "(Attributes) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)",
                         "properties": {
                           "accessKeySecretRef": {
                             "additionalProperties": false,
@@ -3997,7 +3997,7 @@
                       },
                       "hmacConfig": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) HMAC signature configuration options (see below for nested schema)\nHMAC signature configuration options",
+                        "description": "(Attributes) HMAC signature configuration options (see below for nested schema)",
                         "properties": {
                           "header": {
                             "description": "(String) The header in which the HMAC signature will be included.\nThe header in which the HMAC signature will be included.",
@@ -4005,7 +4005,7 @@
                           },
                           "secretSecretRef": {
                             "additionalProperties": false,
-                            "description": "(String, Sensitive) Secret Required when the block is set.\nSecret Required when the block is set.",
+                            "description": "(String, Sensitive) Secret\nSecret",
                             "properties": {
                               "key": {
                                 "description": "The key to select.",
@@ -4032,23 +4032,26 @@
                             "type": "string"
                           }
                         },
+                        "required": [
+                          "secretSecretRef"
+                        ],
                         "type": "object"
                       },
                       "httpConfig": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Common HTTP client options. (see below for nested schema)\nCommon HTTP client options.",
+                        "description": "(Attributes) Common HTTP client options. (see below for nested schema)",
                         "properties": {
                           "oauth2": {
                             "additionalProperties": false,
-                            "description": "(Block, Optional) OAuth2 configuration options (see below for nested schema)\nOAuth2 configuration options",
+                            "description": "(Attributes) OAuth2 configuration options (see below for nested schema)",
                             "properties": {
                               "clientId": {
-                                "description": "(String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.\nClient ID to use when authenticating. Required when the block is set.",
+                                "description": "(String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.\nClient ID to use when authenticating.",
                                 "type": "string"
                               },
                               "clientSecretSecretRef": {
                                 "additionalProperties": false,
-                                "description": "(String, Sensitive) Client secret to use when authenticating. Required when the block is set.\nClient secret to use when authenticating. Required when the block is set.",
+                                "description": "(String, Sensitive) Client secret to use when authenticating.\nClient secret to use when authenticating.",
                                 "properties": {
                                   "key": {
                                     "description": "The key to select.",
@@ -4080,7 +4083,7 @@
                               },
                               "proxyConfig": {
                                 "additionalProperties": false,
-                                "description": "(Block, Optional) Optional proxy configuration. (see below for nested schema)\nOptional proxy configuration.",
+                                "description": "(Attributes) Optional proxy configuration. (see below for nested schema)",
                                 "properties": {
                                   "noProxy": {
                                     "description": "separated list of addresses that should not use a proxy.\nComma-separated list of addresses that should not use a proxy.",
@@ -4114,7 +4117,7 @@
                               },
                               "tlsConfig": {
                                 "additionalProperties": false,
-                                "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nOptional TLS configuration options for OAuth2 requests.",
+                                "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                                 "properties": {
                                   "caCertificateSecretRef": {
                                     "additionalProperties": false,
@@ -4196,10 +4199,13 @@
                                 "type": "object"
                               },
                               "tokenUrl": {
-                                "description": "(String) URL for the access token endpoint. Required when the block is set.\nURL for the access token endpoint. Required when the block is set.",
+                                "description": "(String) URL for the access token endpoint.\nURL for the access token endpoint.",
                                 "type": "string"
                               }
                             },
+                            "required": [
+                              "clientSecretSecretRef"
+                            ],
                             "type": "object"
                           }
                         },
@@ -4219,10 +4225,10 @@
                       },
                       "payload": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)\nOptionally provide a templated payload. Overrides 'Message' and 'Title' field.",
+                        "description": "(Attributes) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)",
                         "properties": {
                           "template": {
-                            "description": "(String) Custom payload template. Required when the block is set.\nCustom payload template. Required when the block is set.",
+                            "description": "(String) Custom payload template.\nCustom payload template.",
                             "type": "string"
                           },
                           "vars": {
@@ -4242,7 +4248,7 @@
                       },
                       "tlsConfig": {
                         "additionalProperties": false,
-                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nTLS configuration options",
+                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                         "properties": {
                           "caCertificateSecretRef": {
                             "additionalProperties": false,
@@ -4367,7 +4373,7 @@
                       },
                       "secretSecretRef": {
                         "additionalProperties": false,
-                        "description": "(String, Sensitive) Secret Required when the block is set.\nRequired if using APIAPP",
+                        "description": "(String, Sensitive) Secret\nRequired if using APIAPP",
                         "properties": {
                           "key": {
                             "description": "The key to select.",
@@ -4913,7 +4919,7 @@
                       },
                       "tlsConfig": {
                         "additionalProperties": false,
-                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nTLS configuration options",
+                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                         "properties": {
                           "insecureSkipVerify": {
                             "description": "(Boolean) Do not verify the broker's certificate chain and host name.\nDo not verify the broker's certificate chain and host name.",
@@ -5312,7 +5318,7 @@
                       },
                       "sigv4": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)\nConfigures AWS's Signature Verification 4 signing process to sign requests",
+                        "description": "(Attributes) Configures AWS's Signature Verification 4 signing process to sign requests (see below for nested schema)",
                         "properties": {
                           "profile": {
                             "description": "(String) Named AWS profile used to authenticate\nNamed AWS profile used to authenticate",
@@ -5551,7 +5557,7 @@
                       },
                       "hmacConfig": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) HMAC signature configuration options (see below for nested schema)\nHMAC signature configuration options",
+                        "description": "(Attributes) HMAC signature configuration options (see below for nested schema)",
                         "properties": {
                           "header": {
                             "description": "(String) The header in which the HMAC signature will be included.\nThe header in which the HMAC signature will be included.",
@@ -5566,14 +5572,14 @@
                       },
                       "httpConfig": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Common HTTP client options. (see below for nested schema)\nCommon HTTP client options.",
+                        "description": "(Attributes) Common HTTP client options. (see below for nested schema)",
                         "properties": {
                           "oauth2": {
                             "additionalProperties": false,
-                            "description": "(Block, Optional) OAuth2 configuration options (see below for nested schema)\nOAuth2 configuration options",
+                            "description": "(Attributes) OAuth2 configuration options (see below for nested schema)",
                             "properties": {
                               "clientId": {
-                                "description": "(String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.\nClient ID to use when authenticating. Required when the block is set.",
+                                "description": "(String) The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.\nClient ID to use when authenticating.",
                                 "type": "string"
                               },
                               "endpointParams": {
@@ -5586,7 +5592,7 @@
                               },
                               "proxyConfig": {
                                 "additionalProperties": false,
-                                "description": "(Block, Optional) Optional proxy configuration. (see below for nested schema)\nOptional proxy configuration.",
+                                "description": "(Attributes) Optional proxy configuration. (see below for nested schema)",
                                 "properties": {
                                   "noProxy": {
                                     "description": "separated list of addresses that should not use a proxy.\nComma-separated list of addresses that should not use a proxy.",
@@ -5620,7 +5626,7 @@
                               },
                               "tlsConfig": {
                                 "additionalProperties": false,
-                                "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nOptional TLS configuration options for OAuth2 requests.",
+                                "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                                 "properties": {
                                   "insecureSkipVerify": {
                                     "description": "(Boolean) Do not verify the broker's certificate chain and host name.\nDo not verify the server's certificate chain and host name.",
@@ -5630,7 +5636,7 @@
                                 "type": "object"
                               },
                               "tokenUrl": {
-                                "description": "(String) URL for the access token endpoint. Required when the block is set.\nURL for the access token endpoint. Required when the block is set.",
+                                "description": "(String) URL for the access token endpoint.\nURL for the access token endpoint.",
                                 "type": "string"
                               }
                             },
@@ -5653,10 +5659,10 @@
                       },
                       "payload": {
                         "additionalProperties": false,
-                        "description": "(Block, Optional) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)\nOptionally provide a templated payload. Overrides 'Message' and 'Title' field.",
+                        "description": "(Attributes) Optionally provide a templated payload. Overrides 'Message' and 'Title' field. (see below for nested schema)",
                         "properties": {
                           "template": {
-                            "description": "(String) Custom payload template. Required when the block is set.\nCustom payload template. Required when the block is set.",
+                            "description": "(String) Custom payload template.\nCustom payload template.",
                             "type": "string"
                           },
                           "vars": {
@@ -5676,7 +5682,7 @@
                       },
                       "tlsConfig": {
                         "additionalProperties": false,
-                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.\nTLS configuration options",
+                        "description": "was a map of strings. webhook_v1.tls_config is a block containing ca_certificate, client_certificate, client_key and the boolean insecure_skip_verify.",
                         "properties": {
                           "insecureSkipVerify": {
                             "description": "(Boolean) Do not verify the broker's certificate chain and host name.\nDo not verify the server's certificate chain and host name.",

@@ -116,7 +116,7 @@ jobs:
           VERSION: ${{ steps.params.outputs.version }}
           BRANCH: ${{ steps.params.outputs.branch }}
         run: |
-          go get "github.com/grafana/terraform-provider-grafana/v4@${VERSION}"
+          go get "github.com/grafana/terraform-provider-grafana/v5@${VERSION}"
 
           git add go.mod go.sum
           ./.github/workflows/scripts/create-signed-commit.sh "$BRANCH" \
