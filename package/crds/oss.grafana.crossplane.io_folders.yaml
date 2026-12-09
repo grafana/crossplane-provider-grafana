@@ -34,8 +34,10 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Folder is the Schema for the Folders API. Official documentation
-          https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/HTTP
+        description: Folder is the Schema for the Folders API. To set the owning team
+          without changing folder permissions, use the grafana_folder_owner resource
+          https://registry.io/providers/grafana/grafana/latest/docs/resources/folder_owner.
+          Official documentation https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/HTTP
           API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/
         properties:
           apiVersion:

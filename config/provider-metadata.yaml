@@ -1,5 +1,60 @@
 name: grafana/grafana
 resources:
+    grafana_adaptive_traces_policy:
+        subCategory: Adaptive Traces
+        description: 'Manages a Grafana Cloud Adaptive Traces sampling policy. Each resource manages one policy, identified by the UUID that the API assigns, and can be imported with it. Policies that the API creates itself, such as those of type anomaly, are never read, adopted or deleted by this resource. Notes:'
+        name: grafana_adaptive_traces_policy
+        title: grafana_adaptive_traces_policy Resource - terraform-provider-grafana
+        examples:
+            - name: errors
+              manifest: |-
+                {
+                  "body": "${jsonencode({\n    status_codes = [\"ERROR\"]\n  })}",
+                  "name": "Keep all traces with errors",
+                  "type": "status_code"
+                }
+            - name: diversity
+              manifest: |-
+                {
+                  "body": "${jsonencode({})}",
+                  "name": "Sample unique traces",
+                  "type": "diversity"
+                }
+            - name: latency
+              manifest: |-
+                {
+                  "body": "${jsonencode({\n    threshold_ms = 8000\n  })}",
+                  "name": "Sample slow traces",
+                  "type": "latency"
+                }
+            - name: volumetric
+              manifest: |-
+                {
+                  "body": "${jsonencode({\n    sampling_percentage = 5\n  })}",
+                  "name": "Sample 5 percent of traces by volume",
+                  "type": "volumetric"
+                }
+            - name: drop_health_checks
+              manifest: |-
+                {
+                  "body": "${jsonencode({\n    drop_sub_policy = [\n      {\n        name = \"health-checks\"\n        type = \"string_attribute\"\n        string_attribute = {\n          key    = \"url.path\"\n          values = [\"/health\", \"/metrics\"]\n        }\n      }\n    ]\n  })}",
+                  "depends_on": [
+                    "${grafana_adaptive_traces_policy.errors}"
+                  ],
+                  "name": "Drop health check traces",
+                  "type": "drop"
+                }
+        argumentDocs:
+            body: (String) The type-specific body of the policy, as a JSON object string. Use jsonencode() to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one.
+            diversity: policy and one active volumetric policy are allowed per stack.
+            drop: policy discards the traces that match all of its sub-policies, where an and policy keeps them. The API accepts one only while a policy of another type, other than anomaly, exists. Use depends_on to create it after, and destroy it before, the policies it relies on.
+            id: (String) The ID of the policy, a UUID assigned by the API.
+            name: (String) The name of the policy.
+            type: '(String) The type of the policy. It can be changed in place. Allowed values: always_sample, and, boolean_attribute, bytes_limiting, composite, diversity, drop, latency, numeric_attribute, ottl_condition, probabilistic, rate_limiting, span_count, status_code, string_attribute, trace_flags, trace_state, volumetric.'
+            version_created_at: (String) When the current version of the policy was created, as an RFC 3339 timestamp.
+            version_created_by: (String) The user that created the current version of the policy.
+        importStatements:
+            - terraform import grafana_adaptive_traces_policy.name "{{ id }}"
     grafana_agento11y_collection:
         subCategory: Agent Observability
         description: 'Manages a Grafana Agent Observability collection: a named group of saved conversations. Rule actions add matching conversations to a collection, so use this resource to reference a collection from grafana_agento11y_rule_action without hardcoding a server-generated ID. Terraform does not manage collection membership. Rule actions and the Agent Observability UI add and remove members. Requires a Grafana instance with the grafana-agento11y-app plugin installed. Writes require a user or service account with the grafana-agento11y-app.eval:write permission, which only the Admin basic role grants by default.'
@@ -5996,7 +6051,7 @@ resources:
             - terraform import grafana_fleet_management_pipeline.name "{{ name }}"
     grafana_folder:
         subCategory: Grafana OSS
-        description: Official documentation https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/
+        description: To set the owning team without changing folder permissions, use the grafana_folder_owner resource https://registry.terraform.io/providers/grafana/grafana/latest/docs/resources/folder_owner. Official documentation https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/
         name: grafana_folder
         title: grafana_folder Resource - terraform-provider-grafana
         examples:
@@ -6035,6 +6090,42 @@ resources:
             - |-
               terraform import grafana_folder.name "{{ uid }}"
               terraform import grafana_folder.name "{{ orgID }}:{{ uid }}"
+    grafana_folder_owner:
+        subCategory: Grafana OSS
+        description: Manages the owning team of an existing Grafana folder, not its permissions or team membership. Requires the folder.grafana.app/v1beta1 API and folder storage that persists owner references (legacy storage does not). The folder and team must belong to the same organization or Cloud stack. On self-hosted Grafana, service accounts use their own organization. With basic auth, set org_id to the folder's org_id when managing a non-default organization. Configure only one owner resource per folder. Import existing attachments. If a create fails, check whether Grafana attached the expected team before importing. A Team reference from another API group must be resolved first because Grafana's folder header does not distinguish API groups. Reassign the team in place; do not use create_before_destroy to replace an attachment on the same folder. Destroying this resource detaches the team last applied or imported, but leaves a team assigned outside Terraform in place. It does not delete the folder or team.
+        name: grafana_folder_owner
+        title: grafana_folder_owner Resource - terraform-provider-grafana
+        examples:
+            - name: security
+              manifest: |-
+                {
+                  "folder_uid": "${grafana_folder.security.uid}",
+                  "org_id": "${grafana_folder.security.org_id}",
+                  "team_uid": "${grafana_team.security.team_uid}"
+                }
+              references:
+                folder_uid: grafana_folder.security.uid
+                org_id: grafana_folder.security.org_id
+                team_uid: grafana_team.security.team_uid
+              dependencies:
+                grafana_folder.security: |-
+                    {
+                      "title": "Security dashboards"
+                    }
+                grafana_team.security: |-
+                    {
+                      "name": "Security"
+                    }
+        argumentDocs:
+            folder_uid: (String) UID of the folder to manage.
+            id: (String) The org-qualified folder UID.
+            namespace: (String) Grafana namespace in which this attachment was created or imported.
+            org_id: (String) The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+            team_uid: (String) UID of an existing team in the folder's organization (use grafana_team.security.team_uid, not .id or .team_id). Before attaching or changing the owner, the provider checks that it can read a team with this UID.
+        importStatements:
+            - |-
+              terraform import grafana_folder_owner.name "{{ folderUID }}"
+              terraform import grafana_folder_owner.name "{{ orgID }}:{{ folderUID }}"
     grafana_folder_permission:
         subCategory: Grafana OSS
         description: Manages the entire set of permissions for a folder. Permissions that aren't specified when applying this resource will be removed. Official documentation https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/HTTP API https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/folder_permissions/

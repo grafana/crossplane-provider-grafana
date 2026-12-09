@@ -9,6 +9,7 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
+	policy "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/adaptivetraces/policy"
 	collection "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/agento11y/collection"
 	evaluationrule "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/agento11y/evaluationrule"
 	evaluator "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/agento11y/evaluator"
@@ -120,6 +121,7 @@ import (
 	datasource "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/datasource"
 	datasourceconfig "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/datasourceconfig"
 	folder "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/folder"
+	folderowner "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/folderowner"
 	folderpermission "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/folderpermission"
 	folderpermissionitem "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/folderpermissionitem"
 	librarypanel "github.com/grafana/crossplane-provider-grafana/v2/internal/controller/cluster/oss/librarypanel"
@@ -151,6 +153,7 @@ import (
 // the supplied manager.
 func Setup(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		policy.Setup,
 		collection.Setup,
 		evaluationrule.Setup,
 		evaluator.Setup,
@@ -262,6 +265,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		datasource.Setup,
 		datasourceconfig.Setup,
 		folder.Setup,
+		folderowner.Setup,
 		folderpermission.Setup,
 		folderpermissionitem.Setup,
 		librarypanel.Setup,
@@ -299,6 +303,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 // the supplied manager gated.
 func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		policy.SetupGated,
 		collection.SetupGated,
 		evaluationrule.SetupGated,
 		evaluator.SetupGated,
@@ -410,6 +415,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		datasource.SetupGated,
 		datasourceconfig.SetupGated,
 		folder.SetupGated,
+		folderowner.SetupGated,
 		folderpermission.SetupGated,
 		folderpermissionitem.SetupGated,
 		librarypanel.SetupGated,
@@ -446,6 +452,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 // SetupWebhookWithManager registers conversion webhooks for all resource kinds in the group.
 func SetupWebhookWithManager(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
+		policy.SetupWebhookWithManager,
 		collection.SetupWebhookWithManager,
 		evaluationrule.SetupWebhookWithManager,
 		evaluator.SetupWebhookWithManager,
@@ -557,6 +564,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		datasource.SetupWebhookWithManager,
 		datasourceconfig.SetupWebhookWithManager,
 		folder.SetupWebhookWithManager,
+		folderowner.SetupWebhookWithManager,
 		folderpermission.SetupWebhookWithManager,
 		folderpermissionitem.SetupWebhookWithManager,
 		librarypanel.SetupWebhookWithManager,
