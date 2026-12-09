@@ -3,10 +3,29 @@
   extends: [
     'config:recommended',
   ],
+  // Major update configuration
+  major: {
+    labels: [
+      'update-major',
+    ],
+  },
+  // Minor update configuration
+  minor: {
+    labels: [
+      'update-minor',
+    ],
+  },
+  // Patch update configuration
+  patch: {
+    labels: [
+      'update-patch',
+    ],
+  },
   packageRules: [
     {
-      // Auto-merge patch updates
+      // Auto-merge minor and patch updates
       matchUpdateTypes: [
+        'minor',
         'patch',
       ],
       automerge: true,
