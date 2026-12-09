@@ -1,0 +1,17 @@
+apiVersion: adaptivetraces.grafana.m.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: adaptivetraces/v1alpha1/policy
+  labels:
+    testing.upbound.io/example-name: errors
+  name: errors
+  namespace: upbound-system
+spec:
+  forProvider:
+    body: |-
+      ${jsonencode({
+          status_codes = ["ERROR"]
+        })}
+    name: Keep all traces with errors
+    type: status_code

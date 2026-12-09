@@ -112,6 +112,7 @@ type CategoryInfo struct {
 // Category string values match common.ResourceCategory constants from the
 // upstream Terraform provider.
 var CategoryConfig = map[string]CategoryInfo{
+	"Adaptive Traces":        {"adaptivetraces", 2},
 	"Agent Observability":    {"agento11y", 1},
 	"Alerting":               {"alerting", 0},
 	"Grafana Assistant":      {"assistant", 1},

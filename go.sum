@@ -278,8 +278,8 @@ github.com/grafana/synthetic-monitoring-agent v0.72.0 h1:pVR//z47l5f2faQ+gh0Qzn3
 github.com/grafana/synthetic-monitoring-agent v0.72.0/go.mod h1:alk4FPQ7Kw9yD9J4iBKz1ji6uXVRwDwNtT04UCl5mX4=
 github.com/grafana/synthetic-monitoring-api-go-client v0.21.0 h1:zc0AhqK9A3zHKeCihC9W6UXOvf1JGd2bTATu0O+zu+A=
 github.com/grafana/synthetic-monitoring-api-go-client v0.21.0/go.mod h1:8rr8kWYUR6Lz8N8oheTjD/nhoQHO9yjU57ZgsS4GZng=
-github.com/grafana/terraform-provider-grafana/v5 v5.1.0 h1:XtXc1SQUjbpTCAA8VjJdvrn4aiBJdaBcdpxO7TfN6jI=
-github.com/grafana/terraform-provider-grafana/v5 v5.1.0/go.mod h1:1vd1tvLKoDJNPVflEhnonFtCuw43x151CAypgSJtmdE=
+github.com/grafana/terraform-provider-grafana/v5 v5.2.0 h1:3pEDPxuOUdzEhRVJ9F6GCqjd7U742jpKwzhZqfSNtVo=
+github.com/grafana/terraform-provider-grafana/v5 v5.2.0/go.mod h1:cVqKgmE4s2Rb8LG0+cDPULMMMymKq+mm3KtB7rwqOno=
 github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.1 h1:E4CBXV5a/63B3ugXigjU28gr4HHM/BuMa1DtOYWhEz8=
 github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.1/go.mod h1:4c5LkgQnrWyJl9pvs2+nPRS12n3g/93FAQg8IzhEgnY=
 github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4 h1:9ZJYjPEJpcleIKcqysXOo14NLQYwu23fzmKRFpIjPjc=

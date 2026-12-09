@@ -1,0 +1,43 @@
+apiVersion: oss.grafana.crossplane.io/v1alpha1
+kind: FolderOwner
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oss/v1alpha1/folderowner
+  labels:
+    testing.upbound.io/example-name: security
+  name: security
+spec:
+  forProvider:
+    folderUid: ${grafana_folder.security.uid}
+    organizationSelector:
+      matchLabels:
+        testing.upbound.io/example-name: security
+    teamUid: ${grafana_team.security.team_uid}
+
+---
+
+apiVersion: oss.grafana.crossplane.io/v1alpha1
+kind: Folder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oss/v1alpha1/folderowner
+  labels:
+    testing.upbound.io/example-name: security
+  name: security
+spec:
+  forProvider:
+    title: Security dashboards
+
+---
+
+apiVersion: oss.grafana.crossplane.io/v1alpha1
+kind: Team
+metadata:
+  annotations:
+    meta.upbound.io/example-id: oss/v1alpha1/folderowner
+  labels:
+    testing.upbound.io/example-name: security
+  name: security
+spec:
+  forProvider:
+    name: Security

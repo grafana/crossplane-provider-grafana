@@ -43,6 +43,9 @@ func (tr *DataSourceConfig) Hub() {}
 func (tr *Folder) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *FolderOwner) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *FolderPermission) Hub() {}
 
 // Hub marks this type as a conversion hub.
