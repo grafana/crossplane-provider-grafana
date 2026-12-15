@@ -1585,8 +1585,8 @@ type TCPInitParameters struct {
 	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IPVersion *string `json:"ipVersion,omitempty" tf:"ip_version,omitempty"`
 
-	// (Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)
-	// The query sent in the TCP probe and the expected associated response.
+	// (Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)
+	// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
 	QueryResponse []QueryResponseInitParameters `json:"queryResponse,omitempty" tf:"query_response,omitempty"`
 
 	// (String) Source IP address.
@@ -1608,8 +1608,8 @@ type TCPObservation struct {
 	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IPVersion *string `json:"ipVersion,omitempty" tf:"ip_version,omitempty"`
 
-	// (Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)
-	// The query sent in the TCP probe and the expected associated response.
+	// (Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)
+	// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
 	QueryResponse []QueryResponseObservation `json:"queryResponse,omitempty" tf:"query_response,omitempty"`
 
 	// (String) Source IP address.
@@ -1632,8 +1632,8 @@ type TCPParameters struct {
 	// +kubebuilder:validation:Optional
 	IPVersion *string `json:"ipVersion,omitempty" tf:"ip_version,omitempty"`
 
-	// (Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)
-	// The query sent in the TCP probe and the expected associated response.
+	// (Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)
+	// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
 	// +kubebuilder:validation:Optional
 	QueryResponse []QueryResponseParameters `json:"queryResponse,omitempty" tf:"query_response,omitempty"`
 
