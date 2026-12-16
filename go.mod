@@ -8,7 +8,7 @@ require (
 	github.com/crossplane/crossplane-runtime/v2 v2.5.0
 	github.com/crossplane/crossplane-tools v0.0.0-20260719180100-659f1dc036c5
 	github.com/crossplane/crossplane/apis/v2 v2.5.0
-	github.com/crossplane/upjet/v2 v2.2.0
+	github.com/crossplane/upjet/v2 v2.5.1-0.20261215150106-760f17e7ad31
 	github.com/google/go-cmp v0.7.0
 	github.com/grafana/synthetic-monitoring-agent v0.72.1
 	github.com/grafana/synthetic-monitoring-api-go-client v0.21.2
@@ -270,5 +270,3 @@ require (
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 )
-
-replace github.com/crossplane/upjet/v2 => github.com/Duologic/upjet/v2 v2.0.0-20260914131034-bb838d7f3c87
