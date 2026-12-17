@@ -3847,6 +3847,17 @@ func (in *ScheduleInitParameters) DeepCopyInto(out *ScheduleInitParameters) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.EnabledReports != nil {
+		in, out := &in.EnabledReports, &out.EnabledReports
+		*out = make([]*float64, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(float64)
+				**out = **in
+			}
+		}
+	}
 	if in.IcalURLOverrides != nil {
 		in, out := &in.IcalURLOverrides, &out.IcalURLOverrides
 		*out = new(string)
@@ -3864,9 +3875,29 @@ func (in *ScheduleInitParameters) DeepCopyInto(out *ScheduleInitParameters) {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.MentionOncallNext != nil {
+		in, out := &in.MentionOncallNext, &out.MentionOncallNext
+		*out = new(bool)
+		**out = **in
+	}
+	if in.MentionOncallStart != nil {
+		in, out := &in.MentionOncallStart, &out.MentionOncallStart
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
+		**out = **in
+	}
+	if in.NotifyEmptyOncall != nil {
+		in, out := &in.NotifyEmptyOncall, &out.NotifyEmptyOncall
+		*out = new(float64)
+		**out = **in
+	}
+	if in.NotifyOncallShiftFreq != nil {
+		in, out := &in.NotifyOncallShiftFreq, &out.NotifyOncallShiftFreq
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Shifts != nil {
@@ -3976,6 +4007,17 @@ func (in *ScheduleObservation) DeepCopyInto(out *ScheduleObservation) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.EnabledReports != nil {
+		in, out := &in.EnabledReports, &out.EnabledReports
+		*out = make([]*float64, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(float64)
+				**out = **in
+			}
+		}
+	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
 		*out = new(string)
@@ -3998,9 +4040,29 @@ func (in *ScheduleObservation) DeepCopyInto(out *ScheduleObservation) {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.MentionOncallNext != nil {
+		in, out := &in.MentionOncallNext, &out.MentionOncallNext
+		*out = new(bool)
+		**out = **in
+	}
+	if in.MentionOncallStart != nil {
+		in, out := &in.MentionOncallStart, &out.MentionOncallStart
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
+		**out = **in
+	}
+	if in.NotifyEmptyOncall != nil {
+		in, out := &in.NotifyEmptyOncall, &out.NotifyEmptyOncall
+		*out = new(float64)
+		**out = **in
+	}
+	if in.NotifyOncallShiftFreq != nil {
+		in, out := &in.NotifyOncallShiftFreq, &out.NotifyOncallShiftFreq
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Shifts != nil {
@@ -4056,6 +4118,17 @@ func (in *ScheduleParameters) DeepCopyInto(out *ScheduleParameters) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.EnabledReports != nil {
+		in, out := &in.EnabledReports, &out.EnabledReports
+		*out = make([]*float64, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(float64)
+				**out = **in
+			}
+		}
+	}
 	if in.IcalURLOverrides != nil {
 		in, out := &in.IcalURLOverrides, &out.IcalURLOverrides
 		*out = new(string)
@@ -4073,9 +4146,29 @@ func (in *ScheduleParameters) DeepCopyInto(out *ScheduleParameters) {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
+	if in.MentionOncallNext != nil {
+		in, out := &in.MentionOncallNext, &out.MentionOncallNext
+		*out = new(bool)
+		**out = **in
+	}
+	if in.MentionOncallStart != nil {
+		in, out := &in.MentionOncallStart, &out.MentionOncallStart
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
+		**out = **in
+	}
+	if in.NotifyEmptyOncall != nil {
+		in, out := &in.NotifyEmptyOncall, &out.NotifyEmptyOncall
+		*out = new(float64)
+		**out = **in
+	}
+	if in.NotifyOncallShiftFreq != nil {
+		in, out := &in.NotifyOncallShiftFreq, &out.NotifyOncallShiftFreq
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Shifts != nil {

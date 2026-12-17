@@ -6092,7 +6092,7 @@ resources:
               terraform import grafana_folder.name "{{ orgID }}:{{ uid }}"
     grafana_folder_owner:
         subCategory: Grafana OSS
-        description: Manages the owning team of an existing Grafana folder, not its permissions or team membership. Requires the folder.grafana.app/v1beta1 API and folder storage that persists owner references (legacy storage does not). The folder and team must belong to the same organization or Cloud stack. On self-hosted Grafana, service accounts use their own organization. With basic auth, set org_id to the folder's org_id when managing a non-default organization. Configure only one owner resource per folder. Import existing attachments. If a create fails, check whether Grafana attached the expected team before importing. A Team reference from another API group must be resolved first because Grafana's folder header does not distinguish API groups. Reassign the team in place; do not use create_before_destroy to replace an attachment on the same folder. Destroying this resource detaches the team last applied or imported, but leaves a team assigned outside Terraform in place. It does not delete the folder or team.
+        description: Manages the owning team of an existing Grafana folder, not its permissions or team membership. Requires the folder.grafana.app/v1beta1 API and folder storage that persists owner references (legacy storage does not). The folder and team must belong to the same organization or Cloud stack. On self-hosted Grafana, service accounts use their own organization. With basic auth, use the numeric org_id for a non-default organization. When switching from a token to basic auth, use that org ID instead of the token's 0 alias; refresh uses the namespace already saved in state. A reassignment writes a unique terraform.grafana.com/folder-owner-operation annotation with the owner change. If the response is lost, the provider reads the folder once and only accepts a matching operation and owner. If it cannot confirm the write, verify the live owner before reimporting. Configure only one owner resource per folder. Import existing attachments. If a create fails, check whether Grafana attached the expected team before importing. A Team reference from another API group must be resolved first because Grafana's folder header does not distinguish API groups. Reassign the team in place; do not use create_before_destroy to replace an attachment on the same folder. Destroying this resource detaches the team last applied or imported, but leaves a team assigned outside Terraform in place. It does not delete the folder or team.
         name: grafana_folder_owner
         title: grafana_folder_owner Resource - terraform-provider-grafana
         examples:
@@ -7771,28 +7771,46 @@ resources:
             - name: example_schedule
               manifest: |-
                 {
+                  "enabled_reports": [
+                    1
+                  ],
                   "labels": [
                     {
                       "key": "env",
                       "value": "prod"
                     }
                   ],
+                  "mention_oncall_next": false,
+                  "mention_oncall_start": true,
                   "name": "Example Web Schedule",
+                  "notify_empty_oncall": 3,
+                  "notify_oncall_shift_freq": 1,
+                  "slack": [
+                    {
+                      "channel_id": "${data.grafana_oncall_slack_channel.example_slack_channel.slack_id}"
+                    }
+                  ],
                   "team_id": "${data.grafana_oncall_team.my_team.id}",
                   "time_zone": "America/New_York",
                   "type": "web"
                 }
               references:
+                slack.channel_id: data.grafana_oncall_slack_channel.example_slack_channel.slack_id
                 team_id: data.grafana_oncall_team.my_team.id
         argumentDocs:
             channel_id: (String) Slack channel id. Reminder about schedule shifts will be directed to this channel in Slack.
             enable_web_overrides: (Boolean) Enable overrides via web UI (it will ignore ical_url_overrides).
+            enabled_reports: (Set of Number) The Slack reports to post to the schedule's Slack channel. 1 is the gaps report (periods with no one on-call) and 2 is the empty shifts report (shifts without valid users). Set to [] to disable both. Only takes effect when the schedule has a Slack channel. The API default is [1, 2].
             ical_url_overrides: (String) The URL of external iCal calendar which override primary events.
             ical_url_primary: (String) The URL of the external calendar iCal file.
             id: (String) The ID of this resource.
             key: (String)
             labels: (Set of Object) Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set labels = [] to clear them. (see below for nested schema)
+            mention_oncall_next: (Boolean) Whether shift notifications mention the users on-call for the next shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is false.
+            mention_oncall_start: (Boolean) Whether shift notifications mention the users on-call for the current shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is true.
             name: (String) The schedule's name.
+            notify_empty_oncall: (Number) What to post to the schedule's Slack channel when no one is on-call. 0 notifies everyone in the channel, 1 mentions the person from the previous shift, 2 posts a message about the empty shift without mentions and 3 does nothing. 2 and 3 also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 0.
+            notify_oncall_shift_freq: (Number) How often to post on-call shift notifications to the schedule's Slack channel. 0 is never and 1 is each shift. 0 also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 1.
             shifts: (Set of String) The list of ID's of on-call shifts.
             slack: '(Block List, Max: 1) The Slack-specific settings for a schedule. (see below for nested schema)'
             team_id: (String) The ID of the OnCall team (using the grafana_oncall_team datasource).
@@ -10134,7 +10152,7 @@ resources:
             proxy_url: (String) Proxy URL.
             ptr_lookup: (Boolean) Reverse lookup hostnames from IP addresses Defaults to true.
             query_fields: (Block Set) Query fields to send with the request (see below for nested schema)
-            query_response: (Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)
+            query_response: (Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)
             record_type: (String) One of ANY, A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT. Defaults to A.
             regexp: (String) Regex that header value should match.
             request: '(Block Set, Max: 1) An individual MultiHTTP request (see below for nested schema)'

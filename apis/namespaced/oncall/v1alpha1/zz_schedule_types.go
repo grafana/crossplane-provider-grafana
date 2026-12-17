@@ -48,6 +48,11 @@ type ScheduleInitParameters struct {
 	// Enable overrides via web UI (it will ignore ical_url_overrides).
 	EnableWebOverrides *bool `json:"enableWebOverrides,omitempty" tf:"enable_web_overrides,omitempty"`
 
+	// call) and 2 is the empty shifts report (shifts without valid users). Set to [] to disable both. Only takes effect when the schedule has a Slack channel. The API default is [1, 2].
+	// The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+	// +listType=set
+	EnabledReports []*float64 `json:"enabledReports,omitempty" tf:"enabled_reports,omitempty"`
+
 	// (String) The URL of external iCal calendar which override primary events.
 	// The URL of external iCal calendar which override primary events.
 	IcalURLOverrides *string `json:"icalUrlOverrides,omitempty" tf:"ical_url_overrides,omitempty"`
@@ -60,9 +65,25 @@ type ScheduleInitParameters struct {
 	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
 	Labels []LabelsInitParameters `json:"labels,omitempty" tf:"labels,omitempty"`
 
+	// call for the next shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is false.
+	// Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+	MentionOncallNext *bool `json:"mentionOncallNext,omitempty" tf:"mention_oncall_next,omitempty"`
+
+	// call for the current shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is true.
+	// Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+	MentionOncallStart *bool `json:"mentionOncallStart,omitempty" tf:"mention_oncall_start,omitempty"`
+
 	// (String) The schedule's name.
 	// The schedule's name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// call. 0 notifies everyone in the channel, 1 mentions the person from the previous shift, 2 posts a message about the empty shift without mentions and 3 does nothing. 2 and 3 also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 0.
+	// What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+	NotifyEmptyOncall *float64 `json:"notifyEmptyOncall,omitempty" tf:"notify_empty_oncall,omitempty"`
+
+	// call shift notifications to the schedule's Slack channel. 0 is never and 1 is each shift. 0 also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 1.
+	// How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+	NotifyOncallShiftFreq *float64 `json:"notifyOncallShiftFreq,omitempty" tf:"notify_oncall_shift_freq,omitempty"`
 
 	// call shifts.
 	// The list of ID's of on-call shifts.
@@ -115,6 +136,11 @@ type ScheduleObservation struct {
 	// Enable overrides via web UI (it will ignore ical_url_overrides).
 	EnableWebOverrides *bool `json:"enableWebOverrides,omitempty" tf:"enable_web_overrides,omitempty"`
 
+	// call) and 2 is the empty shifts report (shifts without valid users). Set to [] to disable both. Only takes effect when the schedule has a Slack channel. The API default is [1, 2].
+	// The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+	// +listType=set
+	EnabledReports []*float64 `json:"enabledReports,omitempty" tf:"enabled_reports,omitempty"`
+
 	// (String) The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
@@ -130,9 +156,25 @@ type ScheduleObservation struct {
 	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
 	Labels []LabelsObservation `json:"labels,omitempty" tf:"labels,omitempty"`
 
+	// call for the next shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is false.
+	// Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+	MentionOncallNext *bool `json:"mentionOncallNext,omitempty" tf:"mention_oncall_next,omitempty"`
+
+	// call for the current shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is true.
+	// Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+	MentionOncallStart *bool `json:"mentionOncallStart,omitempty" tf:"mention_oncall_start,omitempty"`
+
 	// (String) The schedule's name.
 	// The schedule's name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// call. 0 notifies everyone in the channel, 1 mentions the person from the previous shift, 2 posts a message about the empty shift without mentions and 3 does nothing. 2 and 3 also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 0.
+	// What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+	NotifyEmptyOncall *float64 `json:"notifyEmptyOncall,omitempty" tf:"notify_empty_oncall,omitempty"`
+
+	// call shift notifications to the schedule's Slack channel. 0 is never and 1 is each shift. 0 also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 1.
+	// How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+	NotifyOncallShiftFreq *float64 `json:"notifyOncallShiftFreq,omitempty" tf:"notify_oncall_shift_freq,omitempty"`
 
 	// call shifts.
 	// The list of ID's of on-call shifts.
@@ -163,6 +205,12 @@ type ScheduleParameters struct {
 	// +kubebuilder:validation:Optional
 	EnableWebOverrides *bool `json:"enableWebOverrides,omitempty" tf:"enable_web_overrides,omitempty"`
 
+	// call) and 2 is the empty shifts report (shifts without valid users). Set to [] to disable both. Only takes effect when the schedule has a Slack channel. The API default is [1, 2].
+	// The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	EnabledReports []*float64 `json:"enabledReports,omitempty" tf:"enabled_reports,omitempty"`
+
 	// (String) The URL of external iCal calendar which override primary events.
 	// The URL of external iCal calendar which override primary events.
 	// +kubebuilder:validation:Optional
@@ -178,10 +226,30 @@ type ScheduleParameters struct {
 	// +kubebuilder:validation:Optional
 	Labels []LabelsParameters `json:"labels,omitempty" tf:"labels,omitempty"`
 
+	// call for the next shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is false.
+	// Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+	// +kubebuilder:validation:Optional
+	MentionOncallNext *bool `json:"mentionOncallNext,omitempty" tf:"mention_oncall_next,omitempty"`
+
+	// call for the current shift (true) or list them without a mention (false). Only takes effect when the schedule has a Slack channel. The API default is true.
+	// Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+	// +kubebuilder:validation:Optional
+	MentionOncallStart *bool `json:"mentionOncallStart,omitempty" tf:"mention_oncall_start,omitempty"`
+
 	// (String) The schedule's name.
 	// The schedule's name.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// call. 0 notifies everyone in the channel, 1 mentions the person from the previous shift, 2 posts a message about the empty shift without mentions and 3 does nothing. 2 and 3 also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 0.
+	// What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+	// +kubebuilder:validation:Optional
+	NotifyEmptyOncall *float64 `json:"notifyEmptyOncall,omitempty" tf:"notify_empty_oncall,omitempty"`
+
+	// call shift notifications to the schedule's Slack channel. 0 is never and 1 is each shift. 0 also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is 1.
+	// How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+	// +kubebuilder:validation:Optional
+	NotifyOncallShiftFreq *float64 `json:"notifyOncallShiftFreq,omitempty" tf:"notify_oncall_shift_freq,omitempty"`
 
 	// call shifts.
 	// The list of ID's of on-call shifts.

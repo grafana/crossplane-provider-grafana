@@ -886,8 +886,8 @@ spec:
                                 type: string
                               queryResponse:
                                 description: |-
-                                  (Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)
-                                  The query sent in the TCP probe and the expected associated response.
+                                  (Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)
+                                  The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
                                 items:
                                   properties:
                                     expect:
@@ -1825,8 +1825,8 @@ spec:
                                 type: string
                               queryResponse:
                                 description: |-
-                                  (Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)
-                                  The query sent in the TCP probe and the expected associated response.
+                                  (Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)
+                                  The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
                                 items:
                                   properties:
                                     expect:
@@ -2710,8 +2710,8 @@ spec:
                                 type: string
                               queryResponse:
                                 description: |-
-                                  (Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)
-                                  The query sent in the TCP probe and the expected associated response.
+                                  (Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)
+                                  The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
                                 items:
                                   properties:
                                     expect:

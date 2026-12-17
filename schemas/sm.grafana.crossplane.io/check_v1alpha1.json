@@ -846,7 +846,7 @@
                           "type": "string"
                         },
                         "queryResponse": {
-                          "description": "(Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)\nThe query sent in the TCP probe and the expected associated response.",
+                          "description": "(Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)\nThe query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.",
                           "items": {
                             "additionalProperties": false,
                             "properties": {
@@ -1793,7 +1793,7 @@
                           "type": "string"
                         },
                         "queryResponse": {
-                          "description": "(Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)\nThe query sent in the TCP probe and the expected associated response.",
+                          "description": "(Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)\nThe query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.",
                           "items": {
                             "additionalProperties": false,
                             "properties": {
@@ -2671,7 +2671,7 @@
                           "type": "string"
                         },
                         "queryResponse": {
-                          "description": "(Block Set) The query sent in the TCP probe and the expected associated response. (see below for nested schema)\nThe query sent in the TCP probe and the expected associated response.",
+                          "description": "(Block List) The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined. (see below for nested schema)\nThe query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.",
                           "items": {
                             "additionalProperties": false,
                             "properties": {
