@@ -10,7 +10,7 @@ require (
 	github.com/crossplane/crossplane/apis/v2 v2.5.0
 	github.com/crossplane/upjet/v2 v2.5.1-0.20261215150106-760f17e7ad31
 	github.com/google/go-cmp v0.7.0
-	github.com/grafana/synthetic-monitoring-agent v0.72.1
+	github.com/grafana/synthetic-monitoring-agent v0.73.0
 	github.com/grafana/synthetic-monitoring-api-go-client v0.21.3
 	github.com/grafana/terraform-provider-grafana/v5 v5.3.0
 	github.com/hashicorp/terraform-json v0.29.0
@@ -191,7 +191,7 @@ require (
 	github.com/prometheus/client_model v0.6.3 // indirect
 	github.com/prometheus/common v0.74.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
-	github.com/puzpuzpuz/xsync/v4 v4.5.0 // indirect
+	github.com/puzpuzpuz/xsync/v4 v4.5.1 // indirect
 	github.com/rs/zerolog v1.35.1 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
 	github.com/spf13/afero v1.15.0 // indirect
