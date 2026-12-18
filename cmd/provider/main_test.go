@@ -45,19 +45,23 @@ func TestSecretCacheClientOptions(t *testing.T) {
 				mu.Unlock()
 				w.Header().Set("Content-Type", "application/json")
 				if r.Method == http.MethodGet && r.URL.Path == "/api/v1/namespaces/provider-system/secrets/credentials" {
-					_ = json.NewEncoder(w).Encode(&corev1.Secret{
+					if err := json.NewEncoder(w).Encode(&corev1.Secret{
 						TypeMeta:   metav1.TypeMeta{APIVersion: "v1", Kind: "Secret"},
 						ObjectMeta: metav1.ObjectMeta{Name: "credentials", Namespace: "provider-system"},
 						Data:       map[string][]byte{"credentials": []byte("test-value")},
-					})
+					}); err != nil {
+						t.Errorf("encode secret response: %v", err)
+					}
 					return
 				}
 				w.WriteHeader(http.StatusForbidden)
-				_ = json.NewEncoder(w).Encode(&metav1.Status{
+				if err := json.NewEncoder(w).Encode(&metav1.Status{
 					TypeMeta: metav1.TypeMeta{APIVersion: "v1", Kind: "Status"},
 					Status:   metav1.StatusFailure, Reason: metav1.StatusReasonForbidden,
 					Code: http.StatusForbidden, Message: "request is not authorized",
-				})
+				}); err != nil {
+					t.Errorf("encode forbidden response: %v", err)
+				}
 			}))
 			defer server.Close()
 
