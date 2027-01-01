@@ -57,11 +57,14 @@ func main() {
 
 		enableSecretCache = app.Flag("enable-secret-cache", "Enable caching of Secret objects. Disable to read Secrets directly from the API server.").Default("true").Envar("ENABLE_SECRET_CACHE").Bool()
 
+		injectedIdentityAllowedURLs = app.Flag("injected-identity-allowed-url", "HTTPS URL of a Grafana instance that ProviderConfigs using the InjectedIdentity credentials source may send the provider's service account token to. Matched exactly, ignoring trailing slashes. Repeat for multiple URLs. InjectedIdentity is disabled when unset.").Strings()
+
 		enableManagementPolicies = app.Flag("enable-management-policies", "Enable support for Management Policies.").Default("true").Envar("ENABLE_MANAGEMENT_POLICIES").Bool()
 		enableSafeStart          = app.Flag("safe-start", "Enable SafeStart gated controller initialization (phased rollout). ").Default("false").Envar("ENABLE_SAFE_START").Bool()
 	)
 
 	kingpin.MustParse(app.Parse(os.Args[1:]))
+	kingpin.FatalIfError(clients.SetInjectedIdentityAllowedURLs(*injectedIdentityAllowedURLs), "Cannot configure injected identity")
 	log.Default().SetOutput(io.Discard)
 
 	level := zap.Level(zapcore.InfoLevel)

@@ -6,7 +6,6 @@ package clients
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
@@ -230,16 +229,8 @@ func TerraformSetupBuilder() terraform.SetupFn {
 			return ps, fmt.Errorf("unknown managed resource type %T", mg)
 		}
 
-		data, err := resource.CommonCredentialExtractor(ctx, credSpec.Credentials.Source, client, credSpec.Credentials.CommonCredentialSelectors)
+		creds, err := extractCredentials(ctx, client, &credSpec)
 		if err != nil {
-			return ps, errors.Wrap(err, errExtractCredentials)
-		}
-		creds := map[string]string{}
-		if err := json.Unmarshal(data, &creds); err != nil {
-			return ps, errors.Wrap(err, errUnmarshalCredentials)
-		}
-
-		if err := mergeStackSecret(ctx, client, &credSpec, creds); err != nil {
 			return ps, err
 		}
 
@@ -266,17 +257,8 @@ func ExtractModernConfig(ctx context.Context, c client.Client, mg resource.Moder
 		return nil, nil, err
 	}
 
-	data, err := resource.CommonCredentialExtractor(ctx, cfg.Credentials.Source, c, cfg.Credentials.CommonCredentialSelectors)
+	creds, err := extractCredentials(ctx, c, cfg)
 	if err != nil {
-		return nil, nil, errors.Wrap(err, errExtractCredentials)
-	}
-
-	creds := map[string]string{}
-	if err := json.Unmarshal(data, &creds); err != nil {
-		return nil, nil, errors.Wrap(err, errUnmarshalCredentials)
-	}
-
-	if err := mergeStackSecret(ctx, c, cfg, creds); err != nil {
 		return nil, nil, err
 	}
 

@@ -31,6 +31,8 @@ You can see the API reference [here](https://marketplace.upbound.io/providers/gr
 
 For information on configuring provider credentials and ProviderConfig secret fields, see the [ProviderConfig Secret Fields documentation](docs/providerconfig-secret-fields.md).
 
+To authenticate to a self-hosted Grafana with the provider's Kubernetes service account instead of a stored credential, see [Injected Identity](docs/injected-identity.md).
+
 ## Signature Verification
 
 Published packages are cryptographically signed. See [docs/signature-verification.md](docs/signature-verification.md) for verification instructions.

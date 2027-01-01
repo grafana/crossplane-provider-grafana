@@ -1,0 +1,43 @@
+# Replaces the DeploymentRuntimeConfig created by `make local-deploy`.
+# PROVIDER_IMAGE is substituted by injected-identity.sh.
+apiVersion: pkg.crossplane.io/v1beta1
+kind: DeploymentRuntimeConfig
+metadata:
+  name: runtimeconfig-provider-grafana
+spec:
+  serviceAccountTemplate:
+    metadata:
+      name: provider-grafana
+  deploymentTemplate:
+    spec:
+      selector: {}
+      template:
+        spec:
+          containers:
+            - name: package-runtime
+              image: PROVIDER_IMAGE
+              args:
+                - --debug
+                - --injected-identity-allowed-url=https://grafana.injected-identity.svc/grafana
+              env:
+                - name: SSL_CERT_FILE
+                  value: /etc/grafana-ca/ca.crt
+              volumeMounts:
+                - name: grafana-token
+                  mountPath: /var/run/secrets/grafana
+                  readOnly: true
+                - name: grafana-ca
+                  mountPath: /etc/grafana-ca
+                  readOnly: true
+          volumes:
+            - name: grafana-token
+              projected:
+                sources:
+                  - serviceAccountToken:
+                      path: token
+                      audience: grafana
+                      # The shortest lifetime that Kubernetes allows.
+                      expirationSeconds: 600
+            - name: grafana-ca
+              configMap:
+                name: grafana-ca

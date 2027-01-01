@@ -1,0 +1,99 @@
+# Cluster-scoped ProviderConfig
+apiVersion: grafana.crossplane.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: injected-identity
+spec:
+  url: https://grafana.injected-identity.svc/grafana
+  credentials:
+    source: InjectedIdentity
+---
+apiVersion: oss.grafana.crossplane.io/v1alpha1
+kind: Folder
+metadata:
+  name: injected-identity
+spec:
+  forProvider:
+    title: Cluster-scoped ProviderConfig
+  providerConfigRef:
+    name: injected-identity
+---
+# ClusterProviderConfig
+apiVersion: grafana.m.crossplane.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: injected-identity
+spec:
+  url: https://grafana.injected-identity.svc/grafana
+  credentials:
+    source: InjectedIdentity
+---
+apiVersion: oss.grafana.m.crossplane.io/v1alpha1
+kind: Folder
+metadata:
+  name: clusterproviderconfig
+  namespace: injected-identity
+spec:
+  forProvider:
+    title: ClusterProviderConfig
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: injected-identity
+---
+# Namespaced ProviderConfig
+apiVersion: grafana.m.crossplane.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: allowed
+  namespace: injected-identity
+spec:
+  url: https://grafana.injected-identity.svc/grafana/
+  credentials:
+    source: InjectedIdentity
+---
+apiVersion: oss.grafana.m.crossplane.io/v1alpha1
+kind: Folder
+metadata:
+  name: providerconfig
+  namespace: injected-identity
+spec:
+  forProvider:
+    title: Namespaced ProviderConfig
+  providerConfigRef:
+    kind: ProviderConfig
+    name: allowed
+---
+# Observed resource
+apiVersion: oss.grafana.o.crossplane.io/v1alpha1
+kind: FolderSet
+metadata:
+  name: observed
+  namespace: injected-identity
+spec:
+  forProvider: {}
+  providerConfigRef:
+    kind: ProviderConfig
+    name: allowed
+---
+# ProviderConfig with a URL that is not in the allowlist
+apiVersion: grafana.m.crossplane.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: disallowed
+  namespace: injected-identity
+spec:
+  url: https://evil.example.com
+  credentials:
+    source: InjectedIdentity
+---
+apiVersion: oss.grafana.m.crossplane.io/v1alpha1
+kind: Folder
+metadata:
+  name: disallowed
+  namespace: injected-identity
+spec:
+  forProvider:
+    title: Disallowed
+  providerConfigRef:
+    kind: ProviderConfig
+    name: disallowed
