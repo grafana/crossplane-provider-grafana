@@ -230,6 +230,13 @@ e2e: local-deploy uptest
 e2e-oss:
 	@find examples/oss -name '*.yaml' -exec make e2e UPTEST_EXAMPLE_LIST={} \;
 
+# Injected identity e2e test: authenticate to a local Grafana with the provider's
+# service account token. Takes over 12 minutes, to cover the token rotation.
+e2e-injected-identity: local-deploy
+	@$(INFO) running injected identity e2e test
+	@KUBECTL=$(KUBECTL) bash cluster/test/injected-identity.sh || $(FAIL)
+	@$(OK) running injected identity e2e test
+
 # Cloud e2e tests: test compositions against a pre-existing Grafana Cloud stack.
 # Requires env vars: GRAFANA_SA_TOKEN, GRAFANA_CLOUD_ACCESS_POLICY_TOKEN, GRAFANA_STACK_SLUG, GRAFANA_TEST_USER
 UPTEST_CLOUD_EXAMPLE_LIST ?= $(shell find examples/cloud -name '*.yaml' -path '*/v1alpha1/*' 2>/dev/null | sort | tr '\n' ',')

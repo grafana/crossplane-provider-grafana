@@ -1,0 +1,80 @@
+# A Grafana that is served over HTTPS from a subpath, and that accepts the
+# provider's service account token. See docs/injected-identity.md.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana
+  namespace: injected-identity
+data:
+  grafana.ini: |
+    [server]
+    protocol = https
+    http_port = 3000
+    cert_file = /tls/tls.crt
+    cert_key = /tls/tls.key
+    root_url = https://grafana.injected-identity.svc/grafana/
+    serve_from_sub_path = true
+
+    [auth.jwt]
+    enabled = true
+    header_name = Authorization
+    jwk_set_url = https://kubernetes.default.svc/openid/v1/jwks
+    jwk_set_bearer_token_file = /var/run/secrets/kubernetes.io/serviceaccount/token
+    tls_client_ca = /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    expect_claims = {"iss": "https://kubernetes.default.svc.cluster.local", "aud": "grafana", "sub": "system:serviceaccount:upbound-system:provider-grafana"}
+    username_claim = sub
+    auto_sign_up = true
+    role_attribute_path = sub == 'system:serviceaccount:upbound-system:provider-grafana' && 'Admin'
+    role_attribute_strict = true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: injected-identity
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:12.3.0
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /grafana/api/health
+              port: 3000
+              scheme: HTTPS
+          volumeMounts:
+            - name: config
+              mountPath: /etc/grafana/grafana.ini
+              subPath: grafana.ini
+            - name: tls
+              mountPath: /tls
+      volumes:
+        - name: config
+          configMap:
+            name: grafana
+        - name: tls
+          secret:
+            secretName: grafana-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: injected-identity
+spec:
+  selector:
+    app: grafana
+  ports:
+    - protocol: TCP
+      port: 443
+      targetPort: 3000
